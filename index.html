@@ -883,6 +883,7 @@
   /* ===== v3.7 CHANNEL LIST: header/tabs/search stay fixed, only the rows scroll ===== */
   #channelListOverlay { overflow: hidden; }
   #channelListContainer { position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+  .ch-row.dpad-focus .ch-col-num, .ch-row.dpad-focus .ch-col-cat { color: #FFFFFF !important; }
   .remote-hint { font-size: 11px; font-weight: normal; color: #FFFFFF; opacity: 0.9; }
 </style>
 </head>
@@ -1345,6 +1346,7 @@
   var volumeTimer = null;
   var remoteBarTimer = null;
   var waitBoxTimer = null;
+  var OSD_ALWAYS = false; try { OSD_ALWAYS = /[?&]bar=1(&|$)/.test(window.location.search || ''); } catch (eQ) {}
   var dialBuffer = '';
   var dialTimer = null;
   var currentVolume = 80;
@@ -1603,8 +1605,7 @@
       if (statusMsg) statusMsg.innerHTML = 'Smoothing buffer for CH ' + ch.num + '...';
       if (waitBoxTimer) clearTimeout(waitBoxTimer);
       waitBoxTimer = setTimeout(function() {
-        document.body.className = document.body.className.replace(/\bosd-off\b/g, '');
-        if (statusBox) statusBox.style.display = 'block';
+        if (statusBox) statusBox.style.setProperty('display', 'block', 'important');
       }, 3000);
 
       if (stallRecoveryTimer) clearTimeout(stallRecoveryTimer);
@@ -1741,7 +1742,11 @@
     var bootBar = document.getElementById('bootBarFill');
     if (bootBar) bootBar.style.width = '100%';
     finishBoot();
-    showRemoteBarTemporarily(2500);
+    if (OSD_ALWAYS) showRemoteBarTemporarily(2500);
+    else {
+      if (document.body.className.indexOf('osd-off') === -1) document.body.className += ' osd-off';
+      var rb0 = document.getElementById('remoteBar'); if (rb0) rb0.style.display = 'none';
+    }
 
     // Non-blocking background sync after initial stream starts
     setTimeout(function() {
@@ -2398,9 +2403,9 @@
       statusTitle.innerHTML = 'Tuning CH ' + ch.num + ' - ' + esc(ch.name);
       statusMsg.innerHTML = 'Acquiring satellite stream...';
     }
-    showOsdChrome();
-    statusBox.style.display = 'block';
-    scheduleOsdHide(9000); // failsafe: hide even if stream never starts
+    statusBox.setAttribute('data-err', '0');
+    statusBox.style.display = 'none'; // v3.8: tuning card stays hidden; only stall/error show it
+    if (OSD_ALWAYS) showOsdChrome();
 
     currentAudioLabel = (ch.lang || formatLangName(stbSettings.prefLang) || 'Hindi') + ' / Stereo';
     selectedSubTrack = -1;
@@ -2447,7 +2452,8 @@
           markChannelDead(ch, 'hls_fatal');
           statusTitle.innerHTML = 'Signal Weak / Offline - Hidden';
           statusMsg.innerHTML = 'Channel ' + ch.num + ' hidden. Switching next...';
-          statusBox.style.display = 'block';
+          statusBox.setAttribute('data-err', '1');
+          statusBox.style.setProperty('display', 'block', 'important');
           setTimeout(function() {
             if (channels.length > 1) nextChannel();
           }, 900);
@@ -2478,7 +2484,8 @@
       markChannelDead(ch, 'video_error');
       statusTitle.innerHTML = 'No Signal (E04-4) - Hidden';
       statusMsg.innerHTML = esc(ch.name) + ' hidden from list. Switching...';
-      statusBox.style.display = 'block';
+      statusBox.setAttribute('data-err', '1');
+      statusBox.style.setProperty('display', 'block', 'important');
       setTimeout(function() {
         if (channels.length > 1) nextChannel();
       }, 900);
@@ -2739,6 +2746,7 @@
   }
   function scheduleOsdHide(ms) {
     if (osdHideTimer) clearTimeout(osdHideTimer);
+    if (OSD_ALWAYS) return;
     osdHideTimer = setTimeout(function() {
       if (isAnyOverlayOpen()) return;
       if (document.body.className.indexOf('osd-off') === -1) document.body.className += ' osd-off';
@@ -3356,13 +3364,14 @@
 
       // If typing inside Search/PIN input, allow Up/Down to exit input into list
       if (activeTag === 'INPUT' || activeTag === 'SELECT') {
-        if (isElementTrulyVisible('channelListOverlay') && (isDown || isUp || isOk)) {
+        var isEnterKey = (code === 13 || code === 23 || code === 66 || keyName === 'enter' || keyName === 'select');
+        if (isElementTrulyVisible('channelListOverlay') && (isDown || isUp || isEnterKey)) {
           try { document.activeElement.blur(); } catch (eBlur2) {}
           dpadListIndex = 0;
           highlightChannelListRow();
           return false;
         }
-        if (isDown || isUp || isOk) {
+        if (isDown || isUp || isEnterKey) {
           try { document.activeElement.blur(); } catch (eBlur) {}
           allowTyping = false;
           return false;
