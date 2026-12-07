@@ -1,7 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
 <title>dishTV HD - Set-Top Box</title>
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <!-- Lightweight ES5-compatible HLS.js fallback for browsers without native HLS support -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@0.14.17/dist/hls.min.js"></script>
 <style>
@@ -16,6 +24,7 @@
   html, body {
     width: 100%;
     height: 100%;
+    min-height: 100vh;
     overflow: hidden;
     background-color: #050A14;
     color: #FFFFFF;
@@ -24,6 +33,11 @@
     user-select: none;
     -webkit-user-select: none;
   }
+
+  /* Fullscreen container & child sizing so browser UI stays hidden */
+  :-webkit-full-screen { width: 100% !important; height: 100% !important; }
+  :-moz-full-screen { width: 100% !important; height: 100% !important; }
+  :fullscreen { width: 100% !important; height: 100% !important; }
 
   /* Color Theme: DishTV Orange #F26522 & Deep Navy #0B162C */
   .bg-navy { background-color: #0B162C; }
@@ -34,6 +48,14 @@
   .text-yellow { color: #FFD200; }
   .text-green { color: #2ECC71; }
   .text-muted { color: #9BB0D3; }
+
+  /* D-Pad Remote Focus Ring (Clear Highlight on TV / STB Remote) */
+  .dpad-focus {
+    outline: 3px solid #FFD200 !important;
+    background-color: #F26522 !important;
+    color: #FFFFFF !important;
+    border-color: #FFD200 !important;
+  }
 
   /* 1. BOOT / WELCOME SPLASH SCREEN */
   #bootScreen {
@@ -148,7 +170,7 @@
     position: absolute;
     top: 12px;
     left: 14px;
-    background-color: rgba(11, 22, 44, 0.75);
+    background-color: rgba(11, 22, 44, 0.78);
     border-left: 4px solid #F26522;
     padding: 4px 10px;
     border-radius: 4px;
@@ -322,7 +344,7 @@
     margin: 5px 0;
   }
   .prog-progress-fill {
-    width: 62%;
+    width: 50%;
     height: 100%;
     background-color: #F26522;
   }
@@ -346,8 +368,16 @@
     height: 100%;
     background-color: #2ECC71;
   }
+  .color-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 3px;
+  }
 
-  /* 4. COMPACT VIRTUAL REMOTE BAR (BOTTOM) */
+  /* 4. COMPACT VIRTUAL REMOTE BAR (AUTO-HIDES IN FULLSCREEN, TAP TO SHOW) */
   #remoteBar {
     position: fixed;
     bottom: 0;
@@ -368,7 +398,7 @@
     color: #FFFFFF;
     border: 1px solid #2E4B85;
     border-radius: 5px;
-    padding: 6px 9px;
+    padding: 6px 8px;
     margin: 0 2px;
     font-size: 12px;
     font-weight: bold;
@@ -386,6 +416,11 @@
   .rem-btn-green {
     background-color: #1E8449;
     border-color: #2ECC71;
+  }
+  .rem-btn-yellow {
+    background-color: #B7950B;
+    border-color: #FFD200;
+    color: #FFFFFF;
   }
 
   /* On-Screen Touch Numpad Popup */
@@ -415,6 +450,67 @@
   }
   .num-key:active {
     background-color: #F26522;
+  }
+
+  /* DISHTV CLASSIC AUDIO / SUBTITLE LANGUAGE POPUP (YELLOW KEY / LANG BTN) */
+  #audioLangModal {
+    position: fixed;
+    top: 18%;
+    left: 50%;
+    width: 320px;
+    margin-left: -160px;
+    background-color: #0B162C;
+    border: 2px solid #F26522;
+    border-radius: 8px;
+    z-index: 85;
+    display: none;
+    overflow: hidden;
+  }
+  .lang-modal-head {
+    background-color: #F26522;
+    color: #FFFFFF;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 14px;
+    overflow: hidden;
+  }
+  .lang-modal-body {
+    padding: 10px 12px;
+  }
+  .lang-sec-title {
+    font-size: 11px;
+    font-weight: bold;
+    color: #FFD200;
+    margin: 6px 0 4px 0;
+    text-transform: uppercase;
+  }
+  .lang-opt-row {
+    background-color: #14264B;
+    border: 1px solid #2A467E;
+    border-radius: 5px;
+    padding: 7px 10px;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .lang-opt-row.active-lang {
+    border-color: #2ECC71;
+    background-color: #193463;
+  }
+  .lang-check {
+    float: right;
+    color: #2ECC71;
+    font-weight: bold;
+  }
+  .lang-modal-foot {
+    background-color: #070E1D;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: #9BB0D3;
+    border-top: 1px solid #1C325E;
+    text-align: center;
   }
 
   /* 5. OVERLAY WINDOWS (MENU, CHANNEL LIST, EPG, SETTINGS, SCAN, ACCOUNT) */
@@ -610,7 +706,7 @@
   }
   .epg-cell-ch {
     display: table-cell;
-    width: 32%;
+    width: 30%;
     padding: 7px;
     font-weight: bold;
     font-size: 12px;
@@ -620,7 +716,7 @@
   }
   .epg-cell-now {
     display: table-cell;
-    width: 36%;
+    width: 38%;
     padding: 7px;
     font-size: 12px;
     background-color: #F26522;
@@ -635,6 +731,12 @@
     font-size: 12px;
     color: #CBD8F0;
     vertical-align: middle;
+  }
+  .epg-time-tag {
+    display: block;
+    font-size: 10px;
+    opacity: 0.9;
+    margin-top: 2px;
   }
 
   /* Settings Cards & Forms */
@@ -758,8 +860,8 @@
     position: fixed;
     top: 56px;
     left: 50%;
-    width: 260px;
-    margin-left: -130px;
+    width: 270px;
+    margin-left: -135px;
     background-color: #F26522;
     color: #FFFFFF;
     border: 1px solid #FFFFFF;
@@ -776,21 +878,21 @@
 <body>
 
   <!-- 1. BOOT / WELCOME SPLASH SCREEN -->
-  <div id="bootScreen" onclick="finishBoot()">
+  <div id="bootScreen" onclick="requestAppFullscreen(true); finishBoot();">
     <div class="boot-logo">dishTV <span>HD</span></div>
     <div class="boot-text">Initializing Set-Top Box...</div>
     <div class="boot-bar-wrap">
       <div class="boot-bar-fill" id="bootBarFill"></div>
     </div>
-    <div class="boot-sub">VC No: 0154 8829 410 | Checking Satellite Signal...</div>
+    <div class="boot-sub">VC No: 0154 8829 410 | Syncing Live EPG &amp; Remote Control...</div>
   </div>
 
   <!-- 2. MAIN LIVE TV VIEWPORT -->
   <div id="tvViewport">
-    <div id="topCornerBadge">dishTV HD | <span id="clockCorner">--:--</span></div>
+    <div id="topCornerBadge">dishTV HD | <span id="clockCorner">--:--</span> | <span id="epgLiveBadge" style="color:#2ECC71;">EPG SYNC</span></div>
 
-    <div id="videoContainer" onclick="showInfoBanner()">
-      <video id="tvVideo" class="aspect-fit" playsinline webkit-playsinline autoplay></video>
+    <div id="videoContainer" onclick="onViewportTap()">
+      <video id="tvVideo" class="aspect-fit" preload="auto" playsinline webkit-playsinline autoplay></video>
     </div>
 
     <!-- Stream Status / Error OSD -->
@@ -831,15 +933,16 @@
             <div class="osd-logo-box" id="osdLogoBox">TV</div>
           </div>
           <div class="osd-col-prog">
-            <div class="prog-row"><span class="prog-tag">NOW</span> <span id="osdNowTitle">Live Broadcast</span></div>
+            <div class="prog-row"><span class="prog-tag">NOW</span> <span id="osdNowTitle">Live Broadcast</span> <span id="osdNowTime" style="font-size:11px; color:#FFD200;"></span></div>
             <div class="prog-progress-bg"><div class="prog-progress-fill" id="osdProgBar"></div></div>
-            <div class="prog-row" style="margin-bottom:0; color:#B8C9E6;"><span class="prog-tag" style="color:#9BB0D3;">NEXT</span> <span id="osdNextTitle">Upcoming Program</span></div>
+            <div class="prog-row" style="margin-bottom:0; color:#B8C9E6;"><span class="prog-tag" style="color:#9BB0D3;">NEXT</span> <span id="osdNextTitle">Upcoming Program</span> <span id="osdNextTime" style="font-size:11px; color:#9BB0D3;"></span></div>
           </div>
         </div>
       </div>
       <div class="osd-footer">
-        <span>Audio: <b style="color:#FFF;">Hindi / Stereo</b></span>
-        <span style="margin-left:10px;">Sig: <span class="sig-mini-bar"><span class="sig-mini-fill" id="osdSigFill" style="width:88%;"></span></span></span>
+        <span>Audio: <b style="color:#FFF;" id="osdAudioLang">Hindi / Stereo</b></span>
+        <span style="margin-left:8px;"><span class="color-dot" style="background:#FFD200;"></span><b style="color:#FFD200;">LANG</b></span>
+        <span style="margin-left:8px;">Sig: <span class="sig-mini-bar"><span class="sig-mini-fill" id="osdSigFill" style="width:88%;"></span></span></span>
         <span style="float:right;" id="osdClockText">07:20 PM</span>
       </div>
     </div>
@@ -850,6 +953,7 @@
     <button class="rem-btn rem-btn-orange" onclick="toggleOverlay('menuOverlay')">MENU</button>
     <button class="rem-btn" onclick="openChannelList()">OK / LIST</button>
     <button class="rem-btn" onclick="openEpgGuide()">GUIDE</button>
+    <button class="rem-btn rem-btn-yellow" onclick="openAudioLangModal()">LANG</button>
     <button class="rem-btn" onclick="prevChannel()">CH -</button>
     <button class="rem-btn" onclick="nextChannel()">CH +</button>
     <button class="rem-btn" onclick="showInfoBanner()">INFO</button>
@@ -858,6 +962,7 @@
     <button class="rem-btn" onclick="changeVolume(10)">VOL +</button>
     <button class="rem-btn" onclick="toggleMute()">MUTE</button>
     <button class="rem-btn rem-btn-green" onclick="toggleNumpad()">0-9</button>
+    <button class="rem-btn rem-btn-orange" id="fullScreenBtn" onclick="toggleAppFullscreen()">FULL</button>
   </div>
 
   <!-- ON-SCREEN TOUCH NUMPAD -->
@@ -876,6 +981,21 @@
     <button class="num-key" style="font-size:12px; background:#F26522;" onclick="toggleNumpad()">OK</button>
   </div>
 
+  <!-- DISHTV AUDIO & SUBTITLE LANGUAGE POPUP -->
+  <div id="audioLangModal">
+    <div class="lang-modal-head">
+      Audio &amp; Subtitle Language
+      <button class="close-btn" style="float:right;" onclick="closeAudioLangModal()">EXIT</button>
+    </div>
+    <div class="lang-modal-body">
+      <div class="lang-sec-title">Audio Track (Multi-Language)</div>
+      <div id="audioTracksContainer"></div>
+      <div class="lang-sec-title" style="margin-top:10px;">Subtitles / CC</div>
+      <div id="subtitleTracksContainer"></div>
+    </div>
+    <div class="lang-modal-foot">Remote: Up/Down to Select &bull; OK to Apply &bull; Exit to Close</div>
+  </div>
+
   <!-- 5A. DISHTV MAIN MENU OVERLAY (6 TILES) -->
   <div id="menuOverlay" class="stb-overlay">
     <div class="win-header">
@@ -886,33 +1006,33 @@
       </div>
     </div>
     <div class="win-body">
-      <div class="menu-tile-wrap">
-        <div class="menu-tile" onclick="openEpgGuide()">
+      <div class="menu-tile-wrap" id="mainMenuGrid">
+        <div class="menu-tile dpad-item" onclick="openEpgGuide()">
           <div class="tile-icon">[ EPG ]</div>
-          <div class="tile-title">Program Guide</div>
-          <div class="tile-desc">7-Day Schedule &amp; Now/Next</div>
+          <div class="tile-title">Live Program Guide</div>
+          <div class="tile-desc">Real-Time Now / Next Schedule</div>
         </div>
-        <div class="menu-tile" onclick="openChannelList()">
+        <div class="menu-tile dpad-item" onclick="openChannelList()">
           <div class="tile-icon">[ TV ]</div>
           <div class="tile-title">Channel List &amp; Search</div>
           <div class="tile-desc">All Genres &amp; Lock Channels</div>
         </div>
-        <div class="menu-tile" onclick="openFavoritesOnly()">
+        <div class="menu-tile dpad-item" onclick="openFavoritesOnly()">
           <div class="tile-icon">[ &#9829; ]</div>
           <div class="tile-title">Favorites Manager</div>
           <div class="tile-desc">Your Saved Star Channels</div>
         </div>
-        <div class="menu-tile" onclick="openSettings()">
+        <div class="menu-tile dpad-item" onclick="openSettings()">
           <div class="tile-icon">[ SET ]</div>
           <div class="tile-title">System Settings</div>
-          <div class="tile-desc">Display, PIN Lock &amp; M3U Setup</div>
+          <div class="tile-desc">Language, Display, PIN &amp; EPG</div>
         </div>
-        <div class="menu-tile" onclick="openSignalScan()">
+        <div class="menu-tile dpad-item" onclick="openSignalScan()">
           <div class="tile-icon">[ SAT ]</div>
           <div class="tile-title">Signal &amp; Auto Scan</div>
           <div class="tile-desc">Transponder Scan &amp; Signal Test</div>
         </div>
-        <div class="menu-tile" onclick="openAccountInfo()">
+        <div class="menu-tile dpad-item" onclick="openAccountInfo()">
           <div class="tile-icon">[ VC ]</div>
           <div class="tile-title">My Account / VC Info</div>
           <div class="tile-desc">Package, Diagnostics &amp; Status</div>
@@ -948,20 +1068,21 @@
   <!-- 5C. CLASSIC EPG PROGRAM GUIDE OVERLAY -->
   <div id="epgOverlay" class="stb-overlay">
     <div class="win-header">
-      dishTV Program Guide (EPG)
+      dishTV Live Program Guide (EPG)
       <div class="win-header-right">
+        <button class="close-btn" onclick="refreshLiveEpgNow()">SYNC LIVE</button>
         <button class="close-btn" onclick="closeAllOverlays()">EXIT</button>
       </div>
     </div>
     <div class="win-body">
       <div class="epg-synopsis">
-        <div style="font-weight:bold; color:#FFD200;" id="epgSelectedTitle">Select a channel to tune</div>
-        <div style="font-size:12px; color:#E2ECFF; margin-top:3px;" id="epgSelectedDesc">Tap any row below to watch live broadcast immediately.</div>
+        <div style="font-weight:bold; color:#FFD200;" id="epgSelectedTitle">Live EPG Status: <span id="epgFeedStatus">Checking XMLTV Feed...</span></div>
+        <div style="font-size:12px; color:#E2ECFF; margin-top:3px;" id="epgSelectedDesc">Use Remote Up/Down &amp; OK or tap any row to watch live.</div>
       </div>
       <div class="epg-grid-row" style="background:#14264B; font-weight:bold;">
         <div class="epg-cell-ch">Channel</div>
         <div class="epg-cell-now" style="background:#14264B; color:#FFD200;">NOW PLAYING</div>
-        <div class="epg-cell-next" style="color:#FFD200;">NEXT (+30m)</div>
+        <div class="epg-cell-next" style="color:#FFD200;">NEXT SHOW</div>
       </div>
       <div id="epgListContainer"></div>
     </div>
@@ -976,9 +1097,26 @@
       </div>
     </div>
     <div class="win-body">
-      <!-- Display & OSD Settings -->
+      <!-- Language & Display Settings -->
       <div class="set-card">
-        <div class="set-card-title">1. Display &amp; OSD Settings</div>
+        <div class="set-card-title">1. Language, Display &amp; Fullscreen Settings</div>
+        <div class="set-row">
+          <label class="set-label">Preferred Audio Language (Auto-Select):</label>
+          <select id="setPrefLang" class="set-select" onchange="saveSettingsFromUI()">
+            <option value="hi">Hindi (Default)</option>
+            <option value="en">English</option>
+            <option value="mr">Marathi</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="bn">Bengali</option>
+            <option value="gu">Gujarati</option>
+            <option value="pa">Punjabi</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <label class="set-label">Screen Mode &amp; Browser Toolbar:</label>
+          <button class="action-btn" onclick="toggleAppFullscreen()">Toggle Fullscreen (Hide Toolbar)</button>
+        </div>
         <div class="set-row">
           <label class="set-label">TV Screen Aspect Ratio:</label>
           <select id="setAspectRatio" class="set-select" onchange="saveSettingsFromUI()">
@@ -1023,9 +1161,9 @@
         </div>
       </div>
 
-      <!-- Playlist & Auto Scan Setup -->
+      <!-- Playlist & Live EPG Setup -->
       <div class="set-card">
-        <div class="set-card-title">3. Playlist &amp; Satellite M3U Setup</div>
+        <div class="set-card-title">3. Playlist M3U &amp; Live EPG XMLTV Setup</div>
         <div class="set-row">
           <label class="set-label">IPTV M3U Playlist URL:</label>
           <input type="text" id="setM3uUrl" class="set-input" placeholder="https://...">
@@ -1036,11 +1174,30 @@
           </div>
         </div>
         <div class="set-row">
+          <label class="set-label">Live EPG XMLTV Feed URL:</label>
+          <input type="text" id="setEpgUrl" class="set-input" placeholder="https://...xml">
+          <div style="margin-top:4px;">
+            <button class="action-btn-sec" onclick="setPresetEpg('https://iptv-org.github.io/epg/guides/in.xml')">India XMLTV</button>
+            <button class="action-btn-sec" onclick="refreshLiveEpgNow()">Sync EPG Now</button>
+          </div>
+        </div>
+        <div class="set-row">
           <label class="set-label">Channel Scan Mode:</label>
           <select id="setFilterWorking" class="set-select" onchange="saveSettingsFromUI()">
             <option value="false">Load All Channels from M3U</option>
             <option value="true">Prioritize Verified HTTPS Streams</option>
           </select>
+        </div>
+        <div class="set-row">
+          <label class="set-label">Dead / Non-Playing Channels Filter:</label>
+          <select id="setHideDeadChannels" class="set-select" onchange="onHideDeadSettingChange()">
+            <option value="true" selected>Hide Dead / Non-Playing Channels (Recommended)</option>
+            <option value="false">Show All Channels Including Offline</option>
+          </select>
+          <div style="margin-top:4px;">
+            <button class="action-btn-sec" onclick="testAndFilterWorkingStreams()">Test &amp; Hide Dead Now</button>
+            <button class="action-btn-sec" onclick="unhideAllDeadChannels()">Unhide All Channels (<span id="deadChCountBadge">0</span>)</button>
+          </div>
         </div>
         <button class="action-btn" onclick="openSignalScan(); startAutoScan();">Save &amp; Start Auto Scan</button>
       </div>
@@ -1103,9 +1260,10 @@
       </div>
       <div class="set-card">
         <div class="set-card-title">Hardware &amp; Android 4 Compatibility Info</div>
-        <p style="margin-bottom:6px;">STB Firmware: <b>STB-Android4-ES5-v2.6</b></p>
+        <p style="margin-bottom:6px;">STB Firmware: <b>STB-Android4-ES5-v3.4-HTTPS-CORS-BYPASS</b></p>
         <p style="margin-bottom:6px;">Native HLS Engine: <b id="diagHlsSupport">Checking...</b></p>
         <p style="margin-bottom:6px;">Total Loaded Channels: <b id="diagTotalCh">0</b></p>
+        <p style="margin-bottom:6px;">Live EPG Programs Indexed: <b id="diagEpgCount">0</b></p>
         <p style="margin-bottom:6px;">Screen Resolution: <b id="diagScreenRes">--</b></p>
       </div>
     </div>
@@ -1128,18 +1286,21 @@
 <script type="text/javascript">
   /* ============================================================================
      STRICT ES5 JAVASCRIPT FOR ANDROID 4 (KITKAT / JELLY BEAN) COMPATIBILITY
-     No const, let, arrow functions, template literals, fetch, or ES6+ methods.
+     Full D-Pad / TV Remote Control + Real Live XMLTV EPG + Audio/Subtitle Picker
      ============================================================================ */
 
-  // Default Settings Object
   var defaultSettings = {
     aspectRatio: 'fit',
     bannerTimeout: 5000,
     osdOpacity: '1',
     parentalEnabled: true,
     parentalPin: '0000',
+    prefLang: 'hi',
     m3uUrl: 'https://iptv-org.github.io/iptv/countries/in.m3u',
-    filterWorking: false
+    epgUrl: 'https://iptv-org.github.io/epg/guides/in.xml',
+    filterWorking: false,
+    hideDeadChannels: true,
+    autoSkipDead: true
   };
 
   var stbSettings = {};
@@ -1150,10 +1311,27 @@
   var lockedMap = {};
   var pendingLockedChannelIndex = -1;
 
+  // Live EPG Map keyed by normalized channel key
+  var liveEpgMap = {};
+  var totalEpgProgrammes = 0;
+  var epgSourceLabel = 'Fallback Schedule';
+
+  // D-Pad Remote Navigation State
+  var dpadMenuIndex = 0;
+  var dpadListIndex = 0;
+  var dpadEpgIndex = 0;
+  var dpadLangIndex = 0;
+  var langItemsCache = [];
+
+  // Audio & Subtitle Track State
+  var currentAudioLabel = 'Hindi / Stereo';
+  var selectedSubTrack = -1;
+
   // Player & OSD Timers
   var hlsPlayer = null;
   var bannerTimer = null;
   var volumeTimer = null;
+  var remoteBarTimer = null;
   var dialBuffer = '';
   var dialTimer = null;
   var currentVolume = 80;
@@ -1162,53 +1340,398 @@
   var toastTimer = null;
   var userTuned = false;
 
-  // Escape text from remote playlists before inserting into HTML
+  var LANG_NAMES = {
+    hi: 'Hindi',
+    hin: 'Hindi',
+    en: 'English',
+    eng: 'English',
+    mr: 'Marathi',
+    mar: 'Marathi',
+    ta: 'Tamil',
+    tam: 'Tamil',
+    te: 'Telugu',
+    tel: 'Telugu',
+    bn: 'Bengali',
+    ben: 'Bengali',
+    gu: 'Gujarati',
+    guj: 'Gujarati',
+    pa: 'Punjabi',
+    pan: 'Punjabi',
+    kn: 'Kannada',
+    kan: 'Kannada',
+    ml: 'Malayalam',
+    mal: 'Malayalam'
+  };
+
+  function formatLangName(codeOrName) {
+    if (!codeOrName) return 'Hindi';
+    var low = String(codeOrName).toLowerCase().replace(/^\s+|\s+$/g, '');
+    if (LANG_NAMES[low]) return LANG_NAMES[low];
+    return codeOrName.charAt(0).toUpperCase() + codeOrName.slice(1);
+  }
+
   function esc(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  // Built-in Reliable Indian & Public HLS Fallback Channels (Always works offline/CORS fallback)
-  var builtInChannels = [
-    { num: 101, name: 'DD National HD', cat: 'Entertainment', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/2e9e32a4-c4f7-49c3-96d6-c4e3660c7e3f/2.m3u8', now: 'Samachar & Prime Drama', next: 'Bharat Ek Khoj' },
-    { num: 102, name: 'DD News India', cat: 'News', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/5658844c-9895-4729-b2d3-138a66c71722/2.m3u8', now: '24x7 National News Live', next: 'Headlines Tonight' },
-    { num: 103, name: 'India Today HD', cat: 'News', res: 'HD', logo: '', url: 'https://indiatodaylive.akamaized.net/hls/live/2014320/indiatoday/indiatodaylive/playlist.m3u8', now: 'News Today at Prime Time', next: 'India First Report' },
-    { num: 104, name: 'Aaj Tak Live', cat: 'News', res: 'HD', logo: '', url: 'https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8', now: 'Khabardar Special Bulletin', next: '10 Tak Non-Stop' },
-    { num: 105, name: 'NDTV 24x7', cat: 'News', res: 'SD', logo: '', url: 'https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/master.m3u8', now: 'Left, Right & Centre', next: 'The 9 O Clock News' },
-    { num: 106, name: '9XM Bollywood Music', cat: 'Music', res: 'HD', logo: '', url: 'https://d2q8p4pe5spbak.cloudfront.net/bpk-tv/9XM/9XM.isml/index.m3u8', now: 'Bade Chote Non-Stop Hits', next: 'Superhit Bollywood Beats' },
-    { num: 107, name: 'B4U Movies India', cat: 'Movies', res: 'SD', logo: '', url: 'https://cdnb4u.wiseplayout.com/B4U_Movies/master.m3u8', now: 'Blockbuster Hindi Cinema', next: 'Classic Bollywood Night' },
-    { num: 108, name: 'B4U Music', cat: 'Music', res: 'SD', logo: '', url: 'https://cdnb4u.wiseplayout.com/B4U_Music/master.m3u8', now: 'Top 20 Chartbusters', next: 'Solid Hits' },
-    { num: 109, name: 'DD Sports', cat: 'Sports', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/53482441-5625-445e-968d-490801c3a500/2.m3u8', now: 'Live Cricket & Sports Arena', next: 'Sports Highlights' },
-    { num: 110, name: 'Big Buck Bunny 24/7', cat: 'Kids', res: 'HD', logo: '', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', now: 'Animated Kids Adventure', next: 'Cartoon Fun Hour' }
+  function normalizeKey(str) {
+    return String(str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  var CORS_PROXY_LIST = [
+    '',
+    'https://corsproxy.io/?',
+    'https://api.allorigins.win/raw?url=',
+    'https://api.codetabs.com/v1/proxy?quest='
   ];
 
-  // Initialization on Window Load
+  // Auto-upgrade http:// URLs when page is loaded on https:// to avoid Mixed Content block
+  function adaptStreamProtocol(url) {
+    if (!url) return '';
+    var pageIsHttps = (window.location && window.location.protocol === 'https:');
+    if (pageIsHttps && url.indexOf('http://') === 0) {
+      return 'https://' + url.substring(7);
+    }
+    return url;
+  }
+
+  function buildProxiedUrl(proxyPrefix, rawUrl) {
+    if (!proxyPrefix) return rawUrl;
+    if (proxyPrefix.indexOf('codetabs') !== -1) {
+      return proxyPrefix + encodeURIComponent(rawUrl);
+    }
+    return proxyPrefix + encodeURIComponent(rawUrl);
+  }
+
+  // Create HLS.js instance with automatic CORS proxy fallback if direct stream XHR gets blocked
+  function createCorsSafeHlsPlayer(useProxyMode) {
+    if (typeof Hls === 'undefined' || !Hls.isSupported()) return null;
+    var cfg = {
+      maxBufferLength: 6,
+      maxMaxBufferLength: 15,
+      startLevel: -1,
+      enableWorker: true,
+      xhrSetup: function(xhr, url) {
+        try { xhr.withCredentials = false; } catch (e) {}
+        if (useProxyMode && url && url.indexOf('corsproxy.io') === -1 && url.indexOf('allorigins.win') === -1) {
+          var proxied = 'https://corsproxy.io/?' + encodeURIComponent(url);
+          try { xhr.open('GET', proxied, true); } catch (e2) {}
+        }
+      }
+    };
+    return new Hls(cfg);
+  }
+
+
+  var deadChannelsMap = {};
+  var stallRecoveryTimer = null;
+  var healthCheckRunning = false;
+
+  function loadDeadMap() {
+    try {
+      var raw = localStorage.getItem('dishtv_stb_dead_ch');
+      if (raw) deadChannelsMap = JSON.parse(raw) || {};
+    } catch (e) {}
+  }
+
+  function saveDeadMap() {
+    try {
+      localStorage.setItem('dishtv_stb_dead_ch', JSON.stringify(deadChannelsMap));
+    } catch (e) {}
+    updateDeadCountBadge();
+  }
+
+  function updateDeadCountBadge() {
+    var badge = document.getElementById('deadChCountBadge');
+    if (!badge) return;
+    var count = 0;
+    for (var k in deadChannelsMap) {
+      if (deadChannelsMap.hasOwnProperty(k)) count++;
+    }
+    badge.innerHTML = count;
+  }
+
+  function unhideAllDeadChannels() {
+    deadChannelsMap = {};
+    try { localStorage.removeItem('dishtv_stb_dead_ch'); } catch (e) {}
+    updateDeadCountBadge();
+    renderChannelList();
+    showToast('All Hidden Channels Restored!');
+  }
+
+
+  function markChannelDead(ch, reason) {
+    if (!ch || !ch.url) return;
+    deadChannelsMap[ch.url] = reason || 'failed';
+    saveDeadMap();
+    if (stbSettings.hideDeadChannels !== false) {
+      renderChannelList();
+    }
+  }
+
+  function onHideDeadSettingChange() {
+    saveSettingsFromUI();
+    renderChannelList();
+    showToast(stbSettings.hideDeadChannels ? 'Hiding Non-Playing Channels' : 'Showing All Channels');
+  }
+
+  function isChannelVisibleInList(ch) {
+    if (!ch) return false;
+    if (stbSettings.hideDeadChannels !== false && deadChannelsMap[ch.url]) {
+      return false;
+    }
+    return true;
+  }
+
+  // Test streams quickly in batches and hide any stream URL that fails or times out
+  function testAndFilterWorkingStreams() {
+    saveSettingsFromUI();
+    if (healthCheckRunning) {
+      showToast('Stream test already running...');
+      return;
+    }
+    healthCheckRunning = true;
+    showToast('Testing channels & hiding dead streams...');
+
+    var probeVideo = document.createElement('video');
+    probeVideo.muted = true;
+    probeVideo.playsInline = true;
+    probeVideo.setAttribute('playsinline', '');
+    probeVideo.setAttribute('webkit-playsinline', '');
+
+    var maxProbe = Math.min(channels.length, 40);
+    var idx = 0;
+    var hiddenNow = 0;
+
+    function checkNext() {
+      if (idx >= maxProbe) {
+        healthCheckRunning = false;
+        try { probeVideo.src = ''; } catch (e0) {}
+        renderChannelList();
+        showToast('Done! Hidden ' + hiddenNow + ' non-playing streams');
+        return;
+      }
+
+      var ch = channels[idx++];
+      if (!ch || !ch.url) {
+        checkNext();
+        return;
+      }
+
+      var settled = false;
+      var timer = setTimeout(function() {
+        if (!settled) {
+          settled = true;
+          if (!deadChannelsMap[ch.url]) {
+            deadChannelsMap[ch.url] = 'timeout';
+            hiddenNow++;
+          }
+          checkNext();
+        }
+      }, 2500);
+
+      function markAlive() {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          if (deadChannelsMap[ch.url]) {
+            delete deadChannelsMap[ch.url];
+          }
+          checkNext();
+        }
+      }
+
+      var triedProxyProbe = false;
+      function markFailed() {
+        if (settled) return;
+        if (!triedProxyProbe) {
+          triedProxyProbe = true;
+          try {
+            probeVideo.src = 'https://corsproxy.io/?' + encodeURIComponent(adaptStreamProtocol(ch.url));
+            probeVideo.load();
+            return;
+          } catch (eProxy) {}
+        }
+        settled = true;
+        clearTimeout(timer);
+        if (!deadChannelsMap[ch.url]) {
+          deadChannelsMap[ch.url] = 'error';
+          hiddenNow++;
+        }
+        checkNext();
+      }
+
+      probeVideo.onloadedmetadata = markAlive;
+      probeVideo.oncanplay = markAlive;
+      probeVideo.onerror = markFailed;
+
+      try {
+        probeVideo.src = ch.url;
+        probeVideo.load();
+      } catch (e1) {
+        markFailed();
+      }
+    }
+
+    checkNext();
+  }
+
+  // Anti-lag stall & buffer recovery for smooth continuous playback
+  function armAntiLagWatchdog(video, ch) {
+    if (stallRecoveryTimer) clearTimeout(stallRecoveryTimer);
+
+    video.onwaiting = function() {
+      var statusBox = document.getElementById('streamStatusBox');
+      var statusTitle = document.getElementById('statusTitle');
+      var statusMsg = document.getElementById('statusMsg');
+      if (statusTitle) statusTitle.innerHTML = 'Stabilizing Stream...';
+      if (statusMsg) statusMsg.innerHTML = 'Smoothing buffer for CH ' + ch.num + '...';
+      if (statusBox) statusBox.style.display = 'block';
+
+      if (stallRecoveryTimer) clearTimeout(stallRecoveryTimer);
+      stallRecoveryTimer = setTimeout(function() {
+        try {
+          if (video.buffered && video.buffered.length > 0) {
+            var endBuf = video.buffered.end(video.buffered.length - 1);
+            if (endBuf > video.currentTime + 0.5) {
+              video.currentTime = Math.max(0, endBuf - 0.5);
+            }
+          }
+          video.play();
+        } catch (e) {}
+      }, 2500);
+    };
+
+    video.onstalled = function() {
+      if (stallRecoveryTimer) clearTimeout(stallRecoveryTimer);
+      stallRecoveryTimer = setTimeout(function() {
+        try {
+          video.play();
+        } catch (e) {}
+      }, 2500);
+    };
+  }
+
+
+  // Fast parallel WebView + HTTPS/CORS fetch helper (races direct URL + 3 CORS proxies)
+  function fetchExternalText(url, timeoutMs, onSuccess, onFail) {
+    var cleanUrl = String(url || '').replace(/^\s+|\s+$/g, '');
+    if (!cleanUrl) {
+      if (onFail) onFail();
+      return;
+    }
+    var targets = [];
+    for (var p = 0; p < CORS_PROXY_LIST.length; p++) {
+      targets.push(buildProxiedUrl(CORS_PROXY_LIST[p], cleanUrl));
+    }
+    var settled = false;
+    var failedCount = 0;
+    var xhrs = [];
+
+    function abortOthers(winnerIdx) {
+      for (var k = 0; k < xhrs.length; k++) {
+        if (k !== winnerIdx && xhrs[k]) {
+          try { xhrs[k].abort(); } catch (e) {}
+        }
+      }
+    }
+
+    for (var i = 0; i < targets.length; i++) {
+      (function(idx, targetUrl) {
+        var xhr = new XMLHttpRequest();
+        xhrs[idx] = xhr;
+        try {
+          xhr.open('GET', targetUrl, true);
+          xhr.timeout = timeoutMs || 9000;
+        } catch (e0) {
+          failedCount++;
+          if (failedCount >= targets.length && !settled) {
+            settled = true;
+            if (onFail) onFail();
+          }
+          return;
+        }
+
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4 && !settled) {
+            if (xhr.status === 200 && xhr.responseText && xhr.responseText.length > 10) {
+              settled = true;
+              abortOthers(idx);
+              if (onSuccess) onSuccess(xhr.responseText);
+            } else {
+              failedCount++;
+              if (failedCount >= targets.length && !settled) {
+                settled = true;
+                if (onFail) onFail();
+              }
+            }
+          }
+        };
+        xhr.onerror = function() {
+          if (!settled) {
+            failedCount++;
+            if (failedCount >= targets.length) {
+              settled = true;
+              if (onFail) onFail();
+            }
+          }
+        };
+        xhr.ontimeout = xhr.onerror;
+
+        try {
+          xhr.send();
+        } catch (e1) {
+          xhr.onerror();
+        }
+      })(i, targets[i]);
+    }
+  }
+
+
+  var builtInChannels = [
+    { num: 101, name: 'DD National HD', tvgId: 'DDNational.in', lang: 'Hindi', cat: 'Entertainment', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/2e9e32a4-c4f7-49c3-96d6-c4e3660c7e3f/2.m3u8', now: 'Samachar & Prime Drama', next: 'Bharat Ek Khoj' },
+    { num: 102, name: 'DD News India', tvgId: 'DDNews.in', lang: 'Hindi', cat: 'News', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/5658844c-9895-4729-b2d3-138a66c71722/2.m3u8', now: '24x7 National News Live', next: 'Headlines Tonight' },
+    { num: 103, name: 'India Today HD', tvgId: 'IndiaToday.in', lang: 'English', cat: 'News', res: 'HD', logo: '', url: 'https://indiatodaylive.akamaized.net/hls/live/2014320/indiatoday/indiatodaylive/playlist.m3u8', now: 'News Today at Prime Time', next: 'India First Report' },
+    { num: 104, name: 'Aaj Tak Live', tvgId: 'AajTak.in', lang: 'Hindi', cat: 'News', res: 'HD', logo: '', url: 'https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8', now: 'Khabardar Special Bulletin', next: '10 Tak Non-Stop' },
+    { num: 105, name: 'NDTV 24x7', tvgId: 'NDTV24x7.in', lang: 'English', cat: 'News', res: 'SD', logo: '', url: 'https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/master.m3u8', now: 'Left, Right & Centre', next: 'The 9 O Clock News' },
+    { num: 106, name: '9XM Bollywood Music', tvgId: '9XM.in', lang: 'Hindi', cat: 'Music', res: 'HD', logo: '', url: 'https://d2q8p4pe5spbak.cloudfront.net/bpk-tv/9XM/9XM.isml/index.m3u8', now: 'Bade Chote Non-Stop Hits', next: 'Superhit Bollywood Beats' },
+    { num: 107, name: 'B4U Movies India', tvgId: 'B4UMovies.in', lang: 'Hindi', cat: 'Movies', res: 'SD', logo: '', url: 'https://cdnb4u.wiseplayout.com/B4U_Movies/master.m3u8', now: 'Blockbuster Hindi Cinema', next: 'Classic Bollywood Night' },
+    { num: 108, name: 'B4U Music', tvgId: 'B4UMusic.in', lang: 'Hindi', cat: 'Music', res: 'SD', logo: '', url: 'https://cdnb4u.wiseplayout.com/B4U_Music/master.m3u8', now: 'Top 20 Chartbusters', next: 'Solid Hits' },
+    { num: 109, name: 'DD Sports', tvgId: 'DDSports.in', lang: 'Hindi / English', cat: 'Sports', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/53482441-5625-445e-968d-490801c3a500/2.m3u8', now: 'Live Cricket & Sports Arena', next: 'Sports Highlights' },
+    { num: 110, name: 'Big Buck Bunny 24/7', tvgId: '', lang: 'English', cat: 'Kids', res: 'HD', logo: '', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', now: 'Animated Kids Adventure', next: 'Cartoon Fun Hour' }
+  ];
+
   window.onload = function() {
     loadSavedState();
     applyVisualSettings();
     updateClock();
-    setInterval(updateClock, 15000);
+    setInterval(function() {
+      updateClock();
+      applyLiveEpgToChannels();
+    }, 30000);
     startSignalFluctuation();
     setupKeyboardAndRemote();
+    bindFullscreenListeners();
 
-    // Animate Boot Splash Bar
-    var bootBar = document.getElementById('bootBarFill');
-    var progress = 0;
-    var bootTimer = setInterval(function() {
-      progress += 20;
-      if (bootBar) bootBar.style.width = progress + '%';
-      if (progress >= 100) {
-        clearInterval(bootTimer);
-        setTimeout(finishBoot, 350);
-      }
-    }, 280);
-
-    // Load cached channels or fetch default Indian M3U
     if (channels.length === 0) {
       channels = builtInChannels.slice(0);
-      fetchM3uPlaylist(stbSettings.m3uUrl, true);
     }
+    applyLiveEpgToChannels();
+
+    // Instant Boot: hide splash & start playback immediately without waiting 1.8s
+    var bootBar = document.getElementById('bootBarFill');
+    if (bootBar) bootBar.style.width = '100%';
+    finishBoot();
+
+    // Non-blocking background sync after initial stream starts
+    setTimeout(function() {
+      if (!localStorage.getItem('dishtv_stb_channels')) {
+        fetchM3uPlaylist(stbSettings.m3uUrl, true);
+      }
+      fetchLiveEpgXml(stbSettings.epgUrl, true);
+    }, 500);
   };
 
   function finishBoot() {
@@ -1217,6 +1740,491 @@
       bootEl.style.display = 'none';
       tuneToChannelIndex(0, false);
     }
+  }
+
+  /* ============================================================================
+     FULLSCREEN & AUTO-HIDE REMOTE BAR
+     ============================================================================ */
+  function isAppFullscreen() {
+    return !!(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement
+    );
+  }
+
+  function showRemoteBarTemporarily() {
+    var bar = document.getElementById('remoteBar');
+    if (!bar) return;
+    bar.style.display = 'block';
+    if (remoteBarTimer) clearTimeout(remoteBarTimer);
+    if (isAppFullscreen() && !isAnyOverlayOpen()) {
+      remoteBarTimer = setTimeout(function() {
+        if (isAppFullscreen() && !isAnyOverlayOpen()) {
+          bar.style.display = 'none';
+        }
+      }, 4500);
+    }
+  }
+
+  function onViewportTap() {
+    requestAppFullscreen(true);
+    showRemoteBarTemporarily();
+    showInfoBanner();
+  }
+
+  function requestAppFullscreen(silent) {
+    if (isAppFullscreen()) return;
+    var target = document.documentElement;
+    try {
+      if (target.requestFullscreen) {
+        var r1 = target.requestFullscreen();
+        if (r1 && r1.catch) r1.catch(function() {});
+      } else if (target.webkitRequestFullscreen) {
+        target.webkitRequestFullscreen();
+      } else if (target.mozRequestFullScreen) {
+        target.mozRequestFullScreen();
+      } else if (target.msRequestFullscreen) {
+        target.msRequestFullscreen();
+      }
+      setTimeout(function() {
+        try { window.scrollTo(0, 1); } catch (e) {}
+      }, 150);
+      if (!silent) showToast('Fullscreen Enabled');
+    } catch (e) {
+      if (!silent) showToast('Fullscreen not supported here');
+    }
+  }
+
+  function exitAppFullscreen(silent) {
+    try {
+      if (document.exitFullscreen) {
+        var r1 = document.exitFullscreen();
+        if (r1 && r1.catch) r1.catch(function() {});
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.mozCancelFullScreen) {
+        document.mozCancelFullScreen();
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+      if (!silent) showToast('Exited Fullscreen');
+    } catch (e) {}
+  }
+
+  function toggleAppFullscreen() {
+    if (isAppFullscreen()) {
+      exitAppFullscreen(false);
+    } else {
+      requestAppFullscreen(false);
+    }
+  }
+
+  function updateFullscreenButtonLabel() {
+    var btn = document.getElementById('fullScreenBtn');
+    if (btn) btn.innerHTML = isAppFullscreen() ? 'EXIT FS' : 'FULL';
+    showRemoteBarTemporarily();
+  }
+
+  function bindFullscreenListeners() {
+    var events = ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'];
+    for (var i = 0; i < events.length; i++) {
+      try {
+        document.addEventListener(events[i], updateFullscreenButtonLabel, false);
+      } catch (e) {}
+    }
+  }
+
+  /* ============================================================================
+     DISHTV MULTI-LANGUAGE AUDIO & SUBTITLE SELECTOR
+     ============================================================================ */
+  function openAudioLangModal() {
+    closeAllOverlays();
+    showRemoteBarTemporarily();
+    renderAudioLangOptions();
+    document.getElementById('audioLangModal').style.display = 'block';
+    dpadLangIndex = 0;
+    highlightLangRow();
+  }
+
+  function closeAudioLangModal() {
+    document.getElementById('audioLangModal').style.display = 'none';
+  }
+
+  function renderAudioLangOptions() {
+    var ch = channels[currentChannelIndex] || {};
+    var audioBox = document.getElementById('audioTracksContainer');
+    var subBox = document.getElementById('subtitleTracksContainer');
+    var audioHtml = '';
+    var subHtml = '';
+    langItemsCache = [];
+
+    // 1. Check real HLS.js multi-audio tracks first
+    if (hlsPlayer && hlsPlayer.audioTracks && hlsPlayer.audioTracks.length > 0) {
+      for (var i = 0; i < hlsPlayer.audioTracks.length; i++) {
+        var tr = hlsPlayer.audioTracks[i];
+        var label = tr.name || formatLangName(tr.lang) || ('Audio Track ' + (i + 1));
+        var isActive = (hlsPlayer.audioTrack === i);
+        if (isActive) currentAudioLabel = label + ' / Stereo';
+        var itemIdx = langItemsCache.length;
+        langItemsCache.push({ type: 'hlsAudio', index: i, label: label });
+        audioHtml += '<div class="lang-opt-row' + (isActive ? ' active-lang' : '') + '" onclick="selectLanguageOption(' + itemIdx + ')">';
+        audioHtml += esc(label) + ' (Stereo)' + (isActive ? '<span class="lang-check">&#10004; ACTIVE</span>' : '');
+        audioHtml += '</div>';
+      }
+    } else {
+      // Fallback: Channel metadata / Preferred language options
+      var baseLang = ch.lang || formatLangName(stbSettings.prefLang) || 'Hindi';
+      var presets = [baseLang];
+      if (baseLang.indexOf('Hindi') === -1) presets.push('Hindi');
+      if (baseLang.indexOf('English') === -1) presets.push('English');
+
+      for (var p = 0; p < presets.length; p++) {
+        var pLabel = presets[p];
+        var pActive = (currentAudioLabel.indexOf(pLabel) !== -1);
+        var pIdx = langItemsCache.length;
+        langItemsCache.push({ type: 'presetAudio', label: pLabel });
+        audioHtml += '<div class="lang-opt-row' + (pActive ? ' active-lang' : '') + '" onclick="selectLanguageOption(' + pIdx + ')">';
+        audioHtml += esc(pLabel) + ' / Stereo' + (pActive ? '<span class="lang-check">&#10004; ACTIVE</span>' : '');
+        audioHtml += '</div>';
+      }
+    }
+
+    // 2. Subtitles / Closed Captions
+    var offIdx = langItemsCache.length;
+    langItemsCache.push({ type: 'subOff', label: 'Off' });
+    subHtml += '<div class="lang-opt-row' + (selectedSubTrack === -1 ? ' active-lang' : '') + '" onclick="selectLanguageOption(' + offIdx + ')">';
+    subHtml += 'Subtitles Off' + (selectedSubTrack === -1 ? '<span class="lang-check">&#10004;</span>' : '');
+    subHtml += '</div>';
+
+    if (hlsPlayer && hlsPlayer.subtitleTracks && hlsPlayer.subtitleTracks.length > 0) {
+      for (var s = 0; s < hlsPlayer.subtitleTracks.length; s++) {
+        var st = hlsPlayer.subtitleTracks[s];
+        var sLabel = st.name || formatLangName(st.lang) || ('Subtitle ' + (s + 1));
+        var sActive = (hlsPlayer.subtitleTrack === s);
+        var sIdx = langItemsCache.length;
+        langItemsCache.push({ type: 'hlsSub', index: s, label: sLabel });
+        subHtml += '<div class="lang-opt-row' + (sActive ? ' active-lang' : '') + '" onclick="selectLanguageOption(' + sIdx + ')">';
+        subHtml += esc(sLabel) + (sActive ? '<span class="lang-check">&#10004;</span>' : '');
+        subHtml += '</div>';
+      }
+    }
+
+    audioBox.innerHTML = audioHtml;
+    subBox.innerHTML = subHtml;
+  }
+
+  function highlightLangRow() {
+    var modal = document.getElementById('audioLangModal');
+    var rows = modal.getElementsByClassName('lang-opt-row');
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].className = rows[i].className.replace(' dpad-focus', '');
+      if (i === dpadLangIndex) {
+        rows[i].className += ' dpad-focus';
+      }
+    }
+  }
+
+  function selectLanguageOption(idx) {
+    var opt = langItemsCache[idx];
+    if (!opt) return;
+
+    if (opt.type === 'hlsAudio' && hlsPlayer) {
+      hlsPlayer.audioTrack = opt.index;
+      currentAudioLabel = opt.label + ' / Stereo';
+      showToast('Audio: ' + opt.label);
+    } else if (opt.type === 'presetAudio') {
+      currentAudioLabel = opt.label + ' / Stereo';
+      showToast('Audio: ' + opt.label + ' (Stream Single-Track)');
+    } else if (opt.type === 'subOff') {
+      selectedSubTrack = -1;
+      if (hlsPlayer) hlsPlayer.subtitleTrack = -1;
+      showToast('Subtitles: Off');
+    } else if (opt.type === 'hlsSub' && hlsPlayer) {
+      selectedSubTrack = opt.index;
+      hlsPlayer.subtitleTrack = opt.index;
+      showToast('Subtitles: ' + opt.label);
+    }
+
+    closeAudioLangModal();
+    showInfoBanner();
+  }
+
+  function autoApplyPreferredAudioTrack() {
+    var ch = channels[currentChannelIndex] || {};
+    currentAudioLabel = (ch.lang || formatLangName(stbSettings.prefLang) || 'Hindi') + ' / Stereo';
+    selectedSubTrack = -1;
+
+    if (hlsPlayer && hlsPlayer.audioTracks && hlsPlayer.audioTracks.length > 0) {
+      var pref = (stbSettings.prefLang || 'hi').toLowerCase();
+      var chosen = 0;
+      for (var i = 0; i < hlsPlayer.audioTracks.length; i++) {
+        var tr = hlsPlayer.audioTracks[i];
+        var trLang = (tr.lang || '').toLowerCase();
+        var trName = (tr.name || '').toLowerCase();
+        if (trLang.indexOf(pref) === 0 || trName.indexOf(formatLangName(pref).toLowerCase()) !== -1) {
+          chosen = i;
+          break;
+        }
+      }
+      hlsPlayer.audioTrack = chosen;
+      var activeTr = hlsPlayer.audioTracks[chosen];
+      var lbl = activeTr.name || formatLangName(activeTr.lang) || 'Hindi';
+      currentAudioLabel = lbl + ' / Stereo';
+    }
+    var osdAudio = document.getElementById('osdAudioLang');
+    if (osdAudio) osdAudio.innerHTML = esc(currentAudioLabel);
+  }
+
+  /* ============================================================================
+     REAL LIVE EPG (XMLTV PARSER + CURRENT/NEXT TIME MATCHING)
+     ============================================================================ */
+  function parseXmltvDate(str) {
+    if (!str) return null;
+    var clean = String(str).replace(/\s+/g, '');
+    var m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?([+-]\d{4}|Z)?$/.exec(clean);
+    if (!m) return null;
+    var year = parseInt(m[1], 10);
+    var month = parseInt(m[2], 10) - 1;
+    var day = parseInt(m[3], 10);
+    var hour = parseInt(m[4], 10);
+    var min = parseInt(m[5], 10);
+    var sec = m[6] ? parseInt(m[6], 10) : 0;
+    var tz = m[7];
+
+    if (!tz) {
+      return new Date(year, month, day, hour, min, sec);
+    }
+    var utcMs = Date.UTC(year, month, day, hour, min, sec);
+    if (tz === 'Z') {
+      return new Date(utcMs);
+    }
+    var sign = tz.charAt(0) === '-' ? -1 : 1;
+    var tzH = parseInt(tz.substring(1, 3), 10);
+    var tzM = parseInt(tz.substring(3, 5), 10);
+    var offsetMin = sign * (tzH * 60 + tzM);
+    return new Date(utcMs - offsetMin * 60000);
+  }
+
+  function formatShortTime(dt) {
+    if (!dt) return '';
+    var hrs = dt.getHours();
+    var mins = dt.getMinutes();
+    var ampm = hrs >= 12 ? 'PM' : 'AM';
+    hrs = hrs % 12;
+    hrs = hrs ? hrs : 12;
+    var minStr = mins < 10 ? '0' + mins : String(mins);
+    return hrs + ':' + minStr + ' ' + ampm;
+  }
+
+  function parseXmltvText(xmlText) {
+    var map = {};
+    var progCount = 0;
+
+    try {
+      var parser = new DOMParser();
+      var doc = parser.parseFromString(xmlText, 'text/xml');
+
+      var idToKeys = {};
+      var chNodes = doc.getElementsByTagName('channel');
+      for (var c = 0; c < chNodes.length; c++) {
+        var chId = chNodes[c].getAttribute('id') || '';
+        if (!chId) continue;
+        var keys = [normalizeKey(chId)];
+        var dnNodes = chNodes[c].getElementsByTagName('display-name');
+        for (var d = 0; d < dnNodes.length; d++) {
+          var dnText = dnNodes[d].textContent || dnNodes[d].innerHTML || '';
+          if (dnText) keys.push(normalizeKey(dnText));
+        }
+        idToKeys[chId] = keys;
+      }
+
+      var progNodes = doc.getElementsByTagName('programme');
+      for (var p = 0; p < progNodes.length; p++) {
+        var node = progNodes[p];
+        var chRef = node.getAttribute('channel') || '';
+        if (!chRef) continue;
+        var startDt = parseXmltvDate(node.getAttribute('start'));
+        var stopDt = parseXmltvDate(node.getAttribute('stop'));
+        if (!startDt) continue;
+
+        var titleEl = node.getElementsByTagName('title')[0];
+        var title = titleEl ? (titleEl.textContent || titleEl.innerHTML || 'Live Program') : 'Live Program';
+        title = title.replace(/^\s+|\s+$/g, '');
+
+        var item = {
+          title: title,
+          start: startDt.getTime(),
+          stop: stopDt ? stopDt.getTime() : (startDt.getTime() + 1800000),
+          startStr: formatShortTime(startDt),
+          stopStr: stopDt ? formatShortTime(stopDt) : ''
+        };
+
+        var targetKeys = idToKeys[chRef] || [normalizeKey(chRef)];
+        for (var k = 0; k < targetKeys.length; k++) {
+          var key = targetKeys[k];
+          if (!key) continue;
+          if (!map[key]) map[key] = [];
+          map[key].push(item);
+        }
+        progCount++;
+      }
+
+      for (var mKey in map) {
+        if (map.hasOwnProperty(mKey)) {
+          map[mKey].sort(function(a, b) { return a.start - b.start; });
+        }
+      }
+    } catch (e) {}
+
+    return { map: map, count: progCount };
+  }
+
+  function findChannelEpgEntry(ch) {
+    var candidates = [];
+    if (ch.tvgId) candidates.push(normalizeKey(ch.tvgId));
+    candidates.push(normalizeKey(ch.name));
+    var noHd = ch.name.replace(/\b(HD|FHD|4K|LIVE|INDIA)\b/gi, '');
+    candidates.push(normalizeKey(noHd));
+
+    for (var i = 0; i < candidates.length; i++) {
+      var k = candidates[i];
+      if (k && liveEpgMap[k] && liveEpgMap[k].length > 0) {
+        return liveEpgMap[k];
+      }
+    }
+
+    var chNorm = normalizeKey(ch.name);
+    if (chNorm.length >= 3) {
+      for (var mapKey in liveEpgMap) {
+        if (liveEpgMap.hasOwnProperty(mapKey) && mapKey.length >= 3) {
+          if (mapKey.indexOf(chNorm) !== -1 || chNorm.indexOf(mapKey) !== -1) {
+            return liveEpgMap[mapKey];
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  function applyLiveEpgToChannels() {
+    var nowMs = new Date().getTime();
+    for (var i = 0; i < channels.length; i++) {
+      var ch = channels[i];
+      var list = findChannelEpgEntry(ch);
+      if (list && list.length > 0) {
+        var curIdx = -1;
+        for (var j = 0; j < list.length; j++) {
+          if (nowMs >= list[j].start && nowMs < list[j].stop) {
+            curIdx = j;
+            break;
+          }
+        }
+        if (curIdx === -1) {
+          for (var k = list.length - 1; k >= 0; k--) {
+            if (list[k].start <= nowMs) {
+              curIdx = k;
+              break;
+            }
+          }
+          if (curIdx === -1) curIdx = 0;
+        }
+
+        var curProg = list[curIdx];
+        var nextProg = (curIdx + 1 < list.length) ? list[curIdx + 1] : null;
+        var fallbackNextDt = new Date(curProg.stop || (nowMs + 1800000));
+        var span = Math.max(60000, curProg.stop - curProg.start);
+        var pct = Math.max(5, Math.min(98, Math.round(((nowMs - curProg.start) / span) * 100)));
+
+        ch.liveNow = curProg.title;
+        ch.liveNowTime = curProg.startStr + (curProg.stopStr ? ' - ' + curProg.stopStr : '');
+        ch.liveNext = nextProg ? nextProg.title : (ch.next || ('Next on ' + ch.cat));
+        ch.liveNextTime = nextProg ? nextProg.startStr : formatShortTime(fallbackNextDt);
+        ch.liveProgress = pct;
+        ch.hasRealEpg = true;
+      } else {
+        var nextSlotDt = new Date(nowMs + 1800000);
+        ch.liveNow = ch.now || ('Live ' + ch.cat + ' Broadcast');
+        ch.liveNowTime = 'LIVE';
+        ch.liveNext = ch.next || ('Upcoming ' + ch.cat + ' Show');
+        ch.liveNextTime = formatShortTime(nextSlotDt);
+        ch.liveProgress = 30 + ((ch.num * 7) % 60);
+        ch.hasRealEpg = false;
+      }
+    }
+  }
+
+  function fetchLiveEpgXml(url, silent, callback) {
+    if (!url) {
+      if (callback) callback(false);
+      return;
+    }
+    var badge = document.getElementById('epgLiveBadge');
+    if (badge) badge.innerHTML = 'EPG SYNC';
+
+    function useCachedOrFallback() {
+      try {
+        var cachedXml = localStorage.getItem('dishtv_stb_epg_xml');
+        if (cachedXml && cachedXml.indexOf('<programme') !== -1) {
+          var pCache = parseXmltvText(cachedXml);
+          if (pCache.count > 0) {
+            liveEpgMap = pCache.map;
+            totalEpgProgrammes = pCache.count;
+            epgSourceLabel = 'Cached XMLTV (' + pCache.count + ' shows)';
+            applyLiveEpgToChannels();
+            if (badge) badge.innerHTML = 'CACHED EPG';
+            if (!silent) showToast('Using Cached Live EPG');
+            if (callback) callback(true);
+            return;
+          }
+        }
+      } catch (e2) {}
+
+      applyLiveEpgToChannels();
+      epgSourceLabel = 'Live Schedule / Fallback';
+      if (badge) badge.innerHTML = 'EPG STD';
+      if (!silent) showToast('Using Standard Live Schedule');
+      if (callback) callback(false);
+    }
+
+    fetchExternalText(
+      url,
+      12000,
+      function(xmlText) {
+        if (xmlText && xmlText.indexOf('<programme') !== -1) {
+          var parsed = parseXmltvText(xmlText);
+          if (parsed.count > 0) {
+            liveEpgMap = parsed.map;
+            totalEpgProgrammes = parsed.count;
+            epgSourceLabel = 'Live XMLTV (' + parsed.count + ' shows)';
+            try {
+              localStorage.setItem('dishtv_stb_epg_xml', xmlText);
+            } catch (e) {}
+            applyLiveEpgToChannels();
+            if (badge) badge.innerHTML = 'LIVE EPG';
+            if (!silent) showToast('Live EPG Synced (' + parsed.count + ' shows)');
+            if (callback) callback(true);
+            return;
+          }
+        }
+        useCachedOrFallback();
+      },
+      useCachedOrFallback
+    );
+  }
+
+  function refreshLiveEpgNow() {
+    saveSettingsFromUI();
+    showToast('Syncing Live EPG...');
+    fetchLiveEpgXml(stbSettings.epgUrl, false, function() {
+      if (document.getElementById('epgOverlay').style.display === 'block') {
+        openEpgGuide();
+      }
+      if (document.getElementById('infoBanner').style.display === 'block') {
+        showInfoBanner();
+      }
+    });
   }
 
   // Load Settings, Favorites, Locks & Cached Playlist from localStorage
@@ -1243,6 +2251,7 @@
       var rawLock = localStorage.getItem('dishtv_stb_locks');
       if (rawLock) lockedMap = JSON.parse(rawLock);
 
+      loadDeadMap();
       var rawCh = localStorage.getItem('dishtv_stb_channels');
       if (rawCh) {
         var parsedCh = JSON.parse(rawCh);
@@ -1250,9 +2259,7 @@
           channels = parsedCh;
         }
       }
-    } catch (e) {
-      // Fallback safely on restricted storage
-    }
+    } catch (e) {}
     syncSettingsToUI();
   }
 
@@ -1265,23 +2272,33 @@
   }
 
   function syncSettingsToUI() {
+    document.getElementById('setPrefLang').value = stbSettings.prefLang || 'hi';
     document.getElementById('setAspectRatio').value = stbSettings.aspectRatio;
     document.getElementById('setBannerTimeout').value = String(stbSettings.bannerTimeout);
     document.getElementById('setOsdOpacity').value = stbSettings.osdOpacity;
     document.getElementById('setParentalEnabled').value = String(stbSettings.parentalEnabled);
     document.getElementById('setM3uUrl').value = stbSettings.m3uUrl;
+    document.getElementById('setEpgUrl').value = stbSettings.epgUrl;
     document.getElementById('setFilterWorking').value = String(stbSettings.filterWorking);
+    var deadSel = document.getElementById('setHideDeadChannels');
+    if (deadSel) deadSel.value = String(stbSettings.hideDeadChannels !== false);
+    updateDeadCountBadge();
   }
 
   function saveSettingsFromUI() {
+    stbSettings.prefLang = document.getElementById('setPrefLang').value;
     stbSettings.aspectRatio = document.getElementById('setAspectRatio').value;
     stbSettings.bannerTimeout = parseInt(document.getElementById('setBannerTimeout').value, 10);
     stbSettings.osdOpacity = document.getElementById('setOsdOpacity').value;
     stbSettings.parentalEnabled = (document.getElementById('setParentalEnabled').value === 'true');
     stbSettings.m3uUrl = document.getElementById('setM3uUrl').value;
+    stbSettings.epgUrl = document.getElementById('setEpgUrl').value;
     stbSettings.filterWorking = (document.getElementById('setFilterWorking').value === 'true');
+    var deadSel = document.getElementById('setHideDeadChannels');
+    if (deadSel) stbSettings.hideDeadChannels = (deadSel.value === 'true');
     persistState();
     applyVisualSettings();
+    autoApplyPreferredAudioTrack();
     showToast('Settings Saved');
   }
 
@@ -1325,7 +2342,6 @@
 
     var ch = channels[idx];
 
-    // Check Parental Control PIN Lock
     if (!skipPinCheck && stbSettings.parentalEnabled && lockedMap[ch.num]) {
       pendingLockedChannelIndex = idx;
       document.getElementById('pinPromptInput').value = '';
@@ -1338,84 +2354,151 @@
     showInfoBanner();
   }
 
-  function playStream(ch) {
+  function playStream(ch, retryWithCorsProxy) {
     var video = document.getElementById('tvVideo');
     var statusBox = document.getElementById('streamStatusBox');
     var statusTitle = document.getElementById('statusTitle');
     var statusMsg = document.getElementById('statusMsg');
 
-    statusTitle.innerHTML = 'Tuning CH ' + ch.num + ' - ' + esc(ch.name);
-    statusMsg.innerHTML = 'Acquiring satellite stream...';
+    var streamUrl = adaptStreamProtocol(ch.url);
+    if (retryWithCorsProxy) {
+      streamUrl = 'https://corsproxy.io/?' + encodeURIComponent(streamUrl);
+      statusTitle.innerHTML = 'Bypassing CORS - CH ' + ch.num;
+      statusMsg.innerHTML = 'Retrying ' + esc(ch.name) + ' via CORS relay...';
+    } else {
+      statusTitle.innerHTML = 'Tuning CH ' + ch.num + ' - ' + esc(ch.name);
+      statusMsg.innerHTML = 'Acquiring satellite stream...';
+    }
     statusBox.style.display = 'block';
 
-    // Cleanup previous HLS instance
+    currentAudioLabel = (ch.lang || formatLangName(stbSettings.prefLang) || 'Hindi') + ' / Stereo';
+    selectedSubTrack = -1;
+
     if (hlsPlayer) {
       try { hlsPlayer.destroy(); } catch (e) {}
       hlsPlayer = null;
     }
 
-    // Check Native HLS Support (Android 4 Browser / WebView native support)
+    function safeStartVideo() {
+      try {
+        var p = video.play();
+        if (p && p.catch) {
+          p.catch(function() {
+            video.muted = true;
+            try { video.play(); } catch (eMute) {}
+          });
+        }
+      } catch (e) {}
+    }
+
     var canPlayNative = video.canPlayType('application/vnd.apple.mpegurl') || video.canPlayType('application/x-mpegURL');
 
-    if (canPlayNative) {
-      video.src = ch.url;
-      try { video.play(); } catch (e) {}
+    if (canPlayNative && !retryWithCorsProxy) {
+      video.src = streamUrl;
+      safeStartVideo();
     } else if (typeof Hls !== 'undefined' && Hls.isSupported()) {
-      hlsPlayer = new Hls({ maxBufferLength: 15, maxMaxBufferLength: 30 });
-      hlsPlayer.loadSource(ch.url);
+      hlsPlayer = createCorsSafeHlsPlayer(!!retryWithCorsProxy);
+      hlsPlayer.loadSource(streamUrl);
       hlsPlayer.attachMedia(video);
       hlsPlayer.on(Hls.Events.MANIFEST_PARSED, function() {
-        try { video.play(); } catch (e) {}
+        autoApplyPreferredAudioTrack();
+        safeStartVideo();
+      });
+      hlsPlayer.on(Hls.Events.AUDIO_TRACKS_UPDATED, function() {
+        autoApplyPreferredAudioTrack();
       });
       hlsPlayer.on(Hls.Events.ERROR, function(event, data) {
         if (data && data.fatal) {
-          statusTitle.innerHTML = 'Signal Weak / Offline';
-          statusMsg.innerHTML = 'Channel ' + ch.num + ' stream unavailable. Press CH+ for next.';
+          if (!retryWithCorsProxy) {
+            playStream(ch, true);
+            return;
+          }
+          markChannelDead(ch, 'hls_fatal');
+          statusTitle.innerHTML = 'Signal Weak / Offline - Hidden';
+          statusMsg.innerHTML = 'Channel ' + ch.num + ' hidden. Switching next...';
           statusBox.style.display = 'block';
+          setTimeout(function() {
+            if (channels.length > 1) nextChannel();
+          }, 900);
         }
       });
     } else {
-      // Direct fallback
-      video.src = ch.url;
-      try { video.play(); } catch (e) {}
+      video.src = streamUrl;
+      safeStartVideo();
     }
 
+    armAntiLagWatchdog(video, ch);
+
     video.onplaying = function() {
+      if (stallRecoveryTimer) clearTimeout(stallRecoveryTimer);
+      if (deadChannelsMap[ch.url]) {
+        delete deadChannelsMap[ch.url];
+        saveDeadMap();
+      }
       statusBox.style.display = 'none';
     };
     video.onerror = function() {
-      statusTitle.innerHTML = 'No Signal (E04-4)';
-      statusMsg.innerHTML = 'Unable to decode ' + esc(ch.name) + '. Press CH+ to switch.';
+      if (!retryWithCorsProxy) {
+        playStream(ch, true);
+        return;
+      }
+      markChannelDead(ch, 'video_error');
+      statusTitle.innerHTML = 'No Signal (E04-4) - Hidden';
+      statusMsg.innerHTML = esc(ch.name) + ' hidden from list. Switching...';
       statusBox.style.display = 'block';
+      setTimeout(function() {
+        if (channels.length > 1) nextChannel();
+      }, 900);
     };
+  }
+
+  function findNextAliveIndex(startIdx, step) {
+    if (!channels || channels.length === 0) return 0;
+    var len = channels.length;
+    var cur = startIdx;
+    for (var tries = 0; tries < len; tries++) {
+      cur = (cur + step + len) % len;
+      if (stbSettings.hideDeadChannels === false || !deadChannelsMap[channels[cur].url]) {
+        return cur;
+      }
+    }
+    return (startIdx + step + len) % len;
   }
 
   function nextChannel() {
     userTuned = true;
-    tuneToChannelIndex(currentChannelIndex + 1, false);
+    tuneToChannelIndex(findNextAliveIndex(currentChannelIndex, 1), false);
   }
 
   function prevChannel() {
     userTuned = true;
-    tuneToChannelIndex(currentChannelIndex - 1, false);
+    tuneToChannelIndex(findNextAliveIndex(currentChannelIndex, -1), false);
   }
 
-  // Classic DishTV Bottom Info Banner OSD
+  // Classic DishTV Bottom Info Banner OSD with Live EPG & Audio Track
   function showInfoBanner() {
     var ch = channels[currentChannelIndex];
     if (!ch) return;
 
+    if (!ch.liveNow) applyLiveEpgToChannels();
+
+    var nowTitle = ch.liveNow || ch.now || ('Live ' + ch.cat + ' Broadcast');
+    var nextTitle = ch.liveNext || ch.next || 'Upcoming Scheduled Show';
+    var nowTime = ch.liveNowTime ? ('[' + ch.liveNowTime + ']') : '[LIVE]';
+    var nextTime = ch.liveNextTime ? ('[' + ch.liveNextTime + ']') : '';
+
     document.getElementById('osdChNum').innerHTML = ch.num;
     document.getElementById('osdChName').innerHTML = esc(ch.name);
     document.getElementById('osdResBadge').innerHTML = ch.res || 'HD';
-    document.getElementById('osdNowTitle').innerHTML = esc(ch.now || ('Live ' + ch.cat + ' Broadcast'));
-    document.getElementById('osdNextTitle').innerHTML = esc(ch.next || 'Upcoming Scheduled Show');
+    document.getElementById('osdNowTitle').innerHTML = esc(nowTitle);
+    document.getElementById('osdNowTime').innerHTML = esc(nowTime);
+    document.getElementById('osdNextTitle').innerHTML = esc(nextTitle);
+    document.getElementById('osdNextTime').innerHTML = esc(nextTime);
+    document.getElementById('osdAudioLang').innerHTML = esc(currentAudioLabel);
 
-    // Favorite & Lock Badges
     document.getElementById('osdFavBadge').style.display = favoritesMap[ch.num] ? 'inline-block' : 'none';
     document.getElementById('osdLockBadge').style.display = lockedMap[ch.num] ? 'inline-block' : 'none';
 
-    // Channel Logo or Initials
     var logoBox = document.getElementById('osdLogoBox');
     if (ch.logo) {
       logoBox.innerHTML = '<img src="' + esc(ch.logo) + '" onerror="this.parentNode.innerHTML=\'TV\'">';
@@ -1423,8 +2506,7 @@
       logoBox.innerHTML = esc(ch.name.substring(0, 3).toUpperCase());
     }
 
-    // Random realistic program progress
-    var progPct = 30 + ((ch.num * 7) % 60);
+    var progPct = ch.hasRealEpg ? ch.liveProgress : (30 + ((ch.num * 7) % 60));
     document.getElementById('osdProgBar').style.width = progPct + '%';
 
     var banner = document.getElementById('infoBanner');
@@ -1513,12 +2595,23 @@
     pad.style.display = (pad.style.display === 'block') ? 'none' : 'block';
   }
 
-  // Overlay Management
-  function closeAllOverlays() {
-    var ids = ['menuOverlay', 'channelListOverlay', 'epgOverlay', 'settingsOverlay', 'signalScanOverlay', 'accountOverlay'];
+  // Overlay Management & Full Remote D-Pad Sync
+  function isAnyOverlayOpen() {
+    var ids = ['menuOverlay', 'channelListOverlay', 'epgOverlay', 'settingsOverlay', 'signalScanOverlay', 'accountOverlay', 'audioLangModal', 'pinModal'];
     for (var i = 0; i < ids.length; i++) {
-      document.getElementById(ids[i]).style.display = 'none';
+      var el = document.getElementById(ids[i]);
+      if (el && el.style.display === 'block') return true;
     }
+    return false;
+  }
+
+  function closeAllOverlays() {
+    var ids = ['menuOverlay', 'channelListOverlay', 'epgOverlay', 'settingsOverlay', 'signalScanOverlay', 'accountOverlay', 'audioLangModal'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el) el.style.display = 'none';
+    }
+    showRemoteBarTemporarily();
   }
 
   function toggleOverlay(overlayId) {
@@ -1527,6 +2620,20 @@
     closeAllOverlays();
     if (!isVisible) {
       el.style.display = 'block';
+      document.getElementById('remoteBar').style.display = 'block';
+      if (overlayId === 'menuOverlay') {
+        dpadMenuIndex = 0;
+        highlightMainMenuTile();
+      }
+    }
+  }
+
+  function highlightMainMenuTile() {
+    var grid = document.getElementById('mainMenuGrid');
+    if (!grid) return;
+    var tiles = grid.getElementsByClassName('menu-tile');
+    for (var i = 0; i < tiles.length; i++) {
+      tiles[i].className = 'menu-tile dpad-item' + (i === dpadMenuIndex ? ' dpad-focus' : '');
     }
   }
 
@@ -1534,8 +2641,10 @@
     closeAllOverlays();
     activeCategory = 'ALL';
     resetCatTabs();
+    dpadListIndex = 0;
     renderChannelList();
     document.getElementById('channelListOverlay').style.display = 'block';
+    document.getElementById('remoteBar').style.display = 'block';
   }
 
   function openFavoritesOnly() {
@@ -1545,8 +2654,10 @@
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].className = (i === 1) ? 'cat-tab active' : 'cat-tab';
     }
+    dpadListIndex = 0;
     renderChannelList();
     document.getElementById('channelListOverlay').style.display = 'block';
+    document.getElementById('remoteBar').style.display = 'block';
   }
 
   function resetCatTabs() {
@@ -1556,6 +2667,15 @@
     }
   }
 
+  function cycleCategoryTab(dir) {
+    var cats = ['ALL', 'FAV', 'Entertainment', 'Movies', 'News', 'Music', 'Sports', 'Kids'];
+    var idx = cats.indexOf(activeCategory);
+    if (idx === -1) idx = 0;
+    idx = (idx + dir + cats.length) % cats.length;
+    var tabs = document.getElementById('categoryTabs').getElementsByTagName('span');
+    setCategory(cats[idx], tabs[idx]);
+  }
+
   function setCategory(cat, el) {
     activeCategory = cat;
     var tabs = document.getElementById('categoryTabs').getElementsByTagName('span');
@@ -1563,35 +2683,43 @@
       tabs[i].className = 'cat-tab';
     }
     if (el) el.className = 'cat-tab active';
+    dpadListIndex = 0;
     renderChannelList();
   }
+
+  var visibleChannelIndices = [];
 
   function renderChannelList() {
     var container = document.getElementById('channelListContainer');
     var query = document.getElementById('chSearchInput').value.toLowerCase();
     var html = '';
     var count = 0;
+    visibleChannelIndices = [];
 
     for (var i = 0; i < channels.length; i++) {
       var ch = channels[i];
+      if (!isChannelVisibleInList(ch)) continue;
       if (activeCategory === 'FAV' && !favoritesMap[ch.num]) continue;
       if (activeCategory !== 'ALL' && activeCategory !== 'FAV' && ch.cat !== activeCategory) continue;
       if (query && ch.name.toLowerCase().indexOf(query) === -1 && String(ch.num).indexOf(query) === -1) continue;
 
+      visibleChannelIndices.push(i);
+      var rowPos = count;
       count++;
       var isCur = (i === currentChannelIndex) ? ' active-ch' : '';
+      var isFocus = (rowPos === dpadListIndex) ? ' dpad-focus' : '';
       var favClass = favoritesMap[ch.num] ? ' fav-on' : '';
       var lockClass = lockedMap[ch.num] ? ' lock-on' : '';
 
-      html += '<div class="ch-row' + isCur + '">';
+      html += '<div class="ch-row' + isCur + isFocus + '" id="chRow_' + rowPos + '">';
       html += '<div class="ch-col-num" onclick="selectChannelFromList(' + i + ')">' + ch.num + '</div>';
-      html += '<div class="ch-col-name" onclick="selectChannelFromList(' + i + ')">' + esc(ch.name) + '<div class="ch-col-cat">' + esc(ch.cat) + ' | ' + esc(ch.res || 'HD') + '</div></div>';
+      html += '<div class="ch-col-name" onclick="selectChannelFromList(' + i + ')">' + esc(ch.name) + '<div class="ch-col-cat">' + esc(ch.cat) + ' | ' + esc(ch.res || 'HD') + (ch.lang ? ' | ' + esc(ch.lang) : '') + '</div></div>';
       html += '<div class="ch-col-actions">';
       html += '<button class="mini-act-btn' + favClass + '" onclick="toggleFav(' + ch.num + ')">&#9829;</button>';
       html += '<button class="mini-act-btn' + lockClass + '" onclick="toggleLock(' + ch.num + ')">&#128274;</button>';
       html += '</div></div>';
 
-      if (count >= 120) break; // Keep DOM fast on Android 4
+      if (count >= 120) break;
     }
 
     if (count === 0) {
@@ -1599,6 +2727,22 @@
     }
     document.getElementById('chCountBadge').innerHTML = count;
     container.innerHTML = html;
+  }
+
+  function highlightChannelListRow() {
+    if (visibleChannelIndices.length === 0) return;
+    if (dpadListIndex < 0) dpadListIndex = visibleChannelIndices.length - 1;
+    if (dpadListIndex >= visibleChannelIndices.length) dpadListIndex = 0;
+
+    for (var i = 0; i < visibleChannelIndices.length; i++) {
+      var row = document.getElementById('chRow_' + i);
+      if (!row) continue;
+      row.className = row.className.replace(' dpad-focus', '');
+      if (i === dpadListIndex) {
+        row.className += ' dpad-focus';
+        try { row.scrollIntoView(false); } catch (e) {}
+      }
+    }
   }
 
   function selectChannelFromList(idx) {
@@ -1671,25 +2815,52 @@
     }
   }
 
-  // Classic EPG Program Guide
+  // Live EPG Program Guide
+  var epgVisibleCount = 0;
+
   function openEpgGuide() {
     closeAllOverlays();
+    applyLiveEpgToChannels();
+    dpadEpgIndex = 0;
+
+    document.getElementById('epgFeedStatus').innerHTML = esc(epgSourceLabel);
     var container = document.getElementById('epgListContainer');
     var html = '';
-    var limit = channels.length > 60 ? 60 : channels.length;
+    epgVisibleCount = channels.length > 60 ? 60 : channels.length;
 
-    for (var i = 0; i < limit; i++) {
+    for (var i = 0; i < epgVisibleCount; i++) {
       var ch = channels[i];
-      var nowProg = ch.now || ('Live ' + ch.cat);
-      var nextProg = ch.next || 'Scheduled Show';
-      html += '<div class="epg-grid-row" onclick="selectChannelFromList(' + i + ')">';
+      var nowProg = ch.liveNow || ch.now || ('Live ' + ch.cat);
+      var nextProg = ch.liveNext || ch.next || 'Scheduled Show';
+      var nowTimeTag = ch.liveNowTime ? ('<span class="epg-time-tag">' + esc(ch.liveNowTime) + (ch.hasRealEpg ? (' (' + ch.liveProgress + '%)') : '') + '</span>') : '';
+      var nextTimeTag = ch.liveNextTime ? ('<span class="epg-time-tag">' + esc(ch.liveNextTime) + '</span>') : '';
+      var focusCls = (i === 0) ? ' dpad-focus' : '';
+
+      html += '<div class="epg-grid-row' + focusCls + '" id="epgRow_' + i + '" onclick="selectChannelFromList(' + i + ')">';
       html += '<div class="epg-cell-ch"><span class="text-yellow">' + ch.num + '</span> ' + esc(ch.name) + '</div>';
-      html += '<div class="epg-cell-now">' + esc(nowProg) + '</div>';
-      html += '<div class="epg-cell-next">' + esc(nextProg) + '</div>';
+      html += '<div class="epg-cell-now">' + esc(nowProg) + nowTimeTag + '</div>';
+      html += '<div class="epg-cell-next">' + esc(nextProg) + nextTimeTag + '</div>';
       html += '</div>';
     }
     container.innerHTML = html;
     document.getElementById('epgOverlay').style.display = 'block';
+    document.getElementById('remoteBar').style.display = 'block';
+  }
+
+  function highlightEpgRow() {
+    if (epgVisibleCount <= 0) return;
+    if (dpadEpgIndex < 0) dpadEpgIndex = epgVisibleCount - 1;
+    if (dpadEpgIndex >= epgVisibleCount) dpadEpgIndex = 0;
+
+    for (var i = 0; i < epgVisibleCount; i++) {
+      var row = document.getElementById('epgRow_' + i);
+      if (!row) continue;
+      row.className = row.className.replace(' dpad-focus', '');
+      if (i === dpadEpgIndex) {
+        row.className += ' dpad-focus';
+        try { row.scrollIntoView(false); } catch (e) {}
+      }
+    }
   }
 
   // Settings, Signal Scan & Account Windows
@@ -1697,11 +2868,13 @@
     closeAllOverlays();
     syncSettingsToUI();
     document.getElementById('settingsOverlay').style.display = 'block';
+    document.getElementById('remoteBar').style.display = 'block';
   }
 
   function openSignalScan() {
     closeAllOverlays();
     document.getElementById('signalScanOverlay').style.display = 'block';
+    document.getElementById('remoteBar').style.display = 'block';
   }
 
   function openAccountInfo() {
@@ -1710,8 +2883,10 @@
     var nativeHls = (vid.canPlayType('application/vnd.apple.mpegurl') !== '') ? 'Supported (Native)' : 'Using HLS.js Fallback';
     document.getElementById('diagHlsSupport').innerHTML = nativeHls;
     document.getElementById('diagTotalCh').innerHTML = channels.length;
+    document.getElementById('diagEpgCount').innerHTML = totalEpgProgrammes;
     document.getElementById('diagScreenRes').innerHTML = window.innerWidth + ' x ' + window.innerHeight;
     document.getElementById('accountOverlay').style.display = 'block';
+    document.getElementById('remoteBar').style.display = 'block';
   }
 
   function setPresetM3u(url) {
@@ -1719,15 +2894,21 @@
     saveSettingsFromUI();
   }
 
+  function setPresetEpg(url) {
+    document.getElementById('setEpgUrl').value = url;
+    saveSettingsFromUI();
+    refreshLiveEpgNow();
+  }
+
   function loadBuiltInChannelsOnly() {
     channels = builtInChannels.slice(0);
+    applyLiveEpgToChannels();
     try { localStorage.setItem('dishtv_stb_channels', JSON.stringify(channels)); } catch (e) {}
     showToast('Loaded 10 Verified Channels');
     closeAllOverlays();
     tuneToChannelIndex(0, true);
   }
 
-  // Satellite / M3U Auto Scan with Progress Animation & ES5 XMLHttpRequest
   function startAutoScan() {
     saveSettingsFromUI();
     var bar = document.getElementById('scanProgressBar');
@@ -1736,7 +2917,7 @@
     var pct = 0;
     bar.style.width = '0%';
     foundTxt.innerHTML = '0';
-    statusTxt.innerHTML = 'Scanning Transponder & Fetching M3U Playlist...';
+    statusTxt.innerHTML = 'Scanning Transponder, M3U Playlist & Live EPG...';
 
     if (scanInterval) clearInterval(scanInterval);
     scanInterval = setInterval(function() {
@@ -1745,6 +2926,8 @@
         bar.style.width = pct + '%';
       }
     }, 250);
+
+    fetchLiveEpgXml(stbSettings.epgUrl, true, function() {});
 
     fetchM3uPlaylist(stbSettings.m3uUrl, false, function(loadedCount) {
       clearInterval(scanInterval);
@@ -1764,6 +2947,7 @@
       if (finished) return;
       finished = true;
       if (channels.length === 0) channels = builtInChannels.slice(0);
+      applyLiveEpgToChannels();
       if (currentChannelIndex >= channels.length) currentChannelIndex = 0;
       if (replaced && silent && !userTuned && document.getElementById('bootScreen').style.display === 'none') {
         tuneToChannelIndex(0, false);
@@ -1772,19 +2956,17 @@
       if (callback) callback(channels.length);
     }
 
-    var xhr = new XMLHttpRequest();
-    try {
-      xhr.open('GET', url, true);
-      xhr.timeout = 12000;
-    } catch (e0) {
+    if (!url) {
       finish(false);
       return;
     }
 
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState === 4) {
-        if (xhr.status === 200 && xhr.responseText && xhr.responseText.indexOf('#EXTM3U') !== -1) {
-          var parsed = parseM3uText(xhr.responseText);
+    fetchExternalText(
+      url,
+      10000,
+      function(m3uText) {
+        if (m3uText && m3uText.indexOf('#EXTM3U') !== -1) {
+          var parsed = parseM3uText(m3uText);
           if (parsed.length > 0) {
             channels = parsed;
             try { localStorage.setItem('dishtv_stb_channels', JSON.stringify(channels)); } catch (e) {}
@@ -1793,25 +2975,21 @@
           }
         }
         finish(false);
+      },
+      function() {
+        finish(false);
       }
-    };
-    xhr.onerror = function() { finish(false); };
-    xhr.ontimeout = function() { finish(false); };
-
-    try {
-      xhr.send();
-    } catch (e) {
-      finish(false);
-    }
+    );
   }
 
-  // ES5 M3U Parser
   function parseM3uText(text) {
     var lines = text.split('\n');
     var list = [];
     var chNum = 101;
     var tempName = '';
     var tempLogo = '';
+    var tempTvgId = '';
+    var tempLang = '';
     var tempCat = 'Entertainment';
 
     for (var i = 0; i < lines.length; i++) {
@@ -1820,17 +2998,24 @@
         var commaIdx = line.lastIndexOf(',');
         tempName = (commaIdx !== -1) ? line.substring(commaIdx + 1).replace(/^\s+|\s+$/g, '') : ('Channel ' + chNum);
         tempLogo = extractAttr(line, 'tvg-logo');
+        tempTvgId = extractAttr(line, 'tvg-id');
+        var rawLang = extractAttr(line, 'tvg-language');
+        tempLang = rawLang ? formatLangName(rawLang) : '';
         var rawGroup = extractAttr(line, 'group-title');
         tempCat = normalizeCategory(rawGroup, tempName);
       } else if (line.indexOf('http') === 0) {
         if (stbSettings.filterWorking && line.indexOf('https://') !== 0) {
           tempName = '';
           tempLogo = '';
+          tempTvgId = '';
+          tempLang = '';
           continue;
         }
         list.push({
           num: chNum,
           name: tempName || ('Channel ' + chNum),
+          tvgId: tempTvgId,
+          lang: tempLang,
           cat: tempCat,
           res: (tempName.toUpperCase().indexOf('HD') !== -1) ? 'HD' : 'SD',
           logo: tempLogo,
@@ -1841,7 +3026,9 @@
         chNum++;
         tempName = '';
         tempLogo = '';
-        if (list.length >= 250) break; // Cap at 250 channels for fast Android 4 memory
+        tempTvgId = '';
+        tempLang = '';
+        if (list.length >= 250) break;
       }
     }
     return list;
@@ -1867,7 +3054,6 @@
     return 'Entertainment';
   }
 
-  // Live Signal Strength & Quality Meter Fluctuation
   function startSignalFluctuation() {
     signalInterval = setInterval(function() {
       var str = 85 + Math.floor(Math.random() * 6);
@@ -1886,16 +3072,20 @@
     }, 3000);
   }
 
-  // Factory Reset
   function confirmFactoryReset() {
     try {
       localStorage.removeItem('dishtv_stb_settings');
       localStorage.removeItem('dishtv_stb_favs');
       localStorage.removeItem('dishtv_stb_locks');
       localStorage.removeItem('dishtv_stb_channels');
+      localStorage.removeItem('dishtv_stb_epg_xml');
+      localStorage.removeItem('dishtv_stb_dead_ch');
     } catch (e) {}
     favoritesMap = {};
     lockedMap = {};
+    deadChannelsMap = {};
+    liveEpgMap = {};
+    totalEpgProgrammes = 0;
     channels = builtInChannels.slice(0);
     loadSavedState();
     applyVisualSettings();
@@ -1904,45 +3094,165 @@
     showToast('Factory Reset Complete!');
   }
 
-  // Hardware Remote / D-Pad / Keyboard Navigation
+  /* ============================================================================
+     COMPLETE TV / ANDROID STB REMOTE & D-PAD NAVIGATION ENGINE
+     Supports: Up/Down/Left/Right, OK/Enter, Back/Escape, 0-9, CH+/CH-,
+     VOL+/VOL-, Mute, Yellow/L (Audio Language), Green/R (Fav), Blue/G (Guide),
+     Red/S (Scan), Menu/M, Info/I, Fullscreen/F
+     ============================================================================ */
   function setupKeyboardAndRemote() {
     document.onkeydown = function(e) {
       e = e || window.event;
       var code = e.keyCode || e.which;
       var activeTag = document.activeElement ? document.activeElement.tagName.toUpperCase() : '';
-      if (activeTag === 'INPUT' || activeTag === 'SELECT') return;
 
-      // Digits 0-9 (48-57)
-      if (code >= 48 && code <= 57) {
-        dialDigit(String(code - 48));
-      } else if (code >= 96 && code <= 105) { // Numpad 0-9
-        dialDigit(String(code - 96));
-      } else if (code === 33) { // Page Up -> CH+
-        nextChannel();
-      } else if (code === 34) { // Page Down -> CH-
-        prevChannel();
-      } else if (code === 13 && dialBuffer.length > 0) { // Enter -> tune dialed number now
-        if (dialTimer) clearTimeout(dialTimer);
-        executeDialTune();
-      } else if (code === 38) { // Up Arrow -> CH+
-        nextChannel();
-      } else if (code === 40) { // Down Arrow -> CH-
-        prevChannel();
-      } else if (code === 39) { // Right Arrow -> VOL+
-        changeVolume(10);
-      } else if (code === 37) { // Left Arrow -> VOL-
-        changeVolume(-10);
-      } else if (code === 13) { // Enter -> Channel List
-        openChannelList();
-      } else if (code === 77) { // M -> Menu
-        toggleOverlay('menuOverlay');
-      } else if (code === 71) { // G -> Guide
-        openEpgGuide();
-      } else if (code === 73) { // I -> Info Banner
-        showInfoBanner();
-      } else if (code === 27 || code === 8) { // Escape / Backspace -> Exit Overlays
+      // Allow Back/Escape even inside inputs
+      if (code === 27 || code === 4 || code === 10009) {
+        if (activeTag === 'INPUT' || activeTag === 'SELECT') {
+          document.activeElement.blur();
+          return;
+        }
         closeAllOverlays();
         closePinModal();
+        return;
+      }
+
+      if (activeTag === 'INPUT' || activeTag === 'SELECT') return;
+
+      // 1. Audio & Subtitle Language Modal D-Pad Control
+      if (document.getElementById('audioLangModal').style.display === 'block') {
+        if (code === 38) { // Up
+          dpadLangIndex = (dpadLangIndex - 1 + langItemsCache.length) % Math.max(1, langItemsCache.length);
+          highlightLangRow();
+        } else if (code === 40) { // Down
+          dpadLangIndex = (dpadLangIndex + 1) % Math.max(1, langItemsCache.length);
+          highlightLangRow();
+        } else if (code === 13 || code === 23) { // OK / D-Pad Center
+          selectLanguageOption(dpadLangIndex);
+        } else if (code === 8 || code === 405 || code === 76) { // Back / Yellow / L
+          closeAudioLangModal();
+        }
+        return;
+      }
+
+      // 2. Main Menu 6-Tile Grid D-Pad Control
+      if (document.getElementById('menuOverlay').style.display === 'block') {
+        if (code === 39) { // Right
+          dpadMenuIndex = (dpadMenuIndex + 1) % 6;
+          highlightMainMenuTile();
+        } else if (code === 37) { // Left
+          dpadMenuIndex = (dpadMenuIndex + 5) % 6;
+          highlightMainMenuTile();
+        } else if (code === 40) { // Down (2 columns)
+          dpadMenuIndex = (dpadMenuIndex + 2) % 6;
+          highlightMainMenuTile();
+        } else if (code === 38) { // Up
+          dpadMenuIndex = (dpadMenuIndex + 4) % 6;
+          highlightMainMenuTile();
+        } else if (code === 13 || code === 23) { // OK
+          var tiles = document.getElementById('mainMenuGrid').getElementsByClassName('menu-tile');
+          if (tiles[dpadMenuIndex]) tiles[dpadMenuIndex].click();
+        } else if (code === 8 || code === 77) { // Back / Menu
+          closeAllOverlays();
+        }
+        return;
+      }
+
+      // 3. Channel List Overlay D-Pad Control
+      if (document.getElementById('channelListOverlay').style.display === 'block') {
+        if (code === 40) { // Down
+          dpadListIndex++;
+          highlightChannelListRow();
+        } else if (code === 38) { // Up
+          dpadListIndex--;
+          highlightChannelListRow();
+        } else if (code === 39) { // Right -> Next Genre Tab
+          cycleCategoryTab(1);
+        } else if (code === 37) { // Left -> Prev Genre Tab
+          cycleCategoryTab(-1);
+        } else if (code === 13 || code === 23) { // OK -> Tune selected channel
+          if (visibleChannelIndices[dpadListIndex] !== undefined) {
+            selectChannelFromList(visibleChannelIndices[dpadListIndex]);
+          }
+        } else if (code === 404 || code === 82) { // Green / R -> Fav toggle
+          if (visibleChannelIndices[dpadListIndex] !== undefined) {
+            var targetCh = channels[visibleChannelIndices[dpadListIndex]];
+            if (targetCh) toggleFav(targetCh.num);
+          }
+        } else if (code === 8) {
+          closeAllOverlays();
+        }
+        return;
+      }
+
+      // 4. EPG Guide Overlay D-Pad Control
+      if (document.getElementById('epgOverlay').style.display === 'block') {
+        if (code === 40) { // Down
+          dpadEpgIndex++;
+          highlightEpgRow();
+        } else if (code === 38) { // Up
+          dpadEpgIndex--;
+          highlightEpgRow();
+        } else if (code === 13 || code === 23) { // OK
+          selectChannelFromList(dpadEpgIndex);
+        } else if (code === 406) { // Blue -> Sync Live EPG
+          refreshLiveEpgNow();
+        } else if (code === 8 || code === 71) {
+          closeAllOverlays();
+        }
+        return;
+      }
+
+      // 5. Settings / Scan / Account Overlays D-Pad Scroll & Back
+      if (isAnyOverlayOpen()) {
+        var openIds = ['settingsOverlay', 'signalScanOverlay', 'accountOverlay'];
+        for (var oi = 0; oi < openIds.length; oi++) {
+          var ov = document.getElementById(openIds[oi]);
+          if (ov && ov.style.display === 'block') {
+            if (code === 40) ov.scrollTop += 70;
+            else if (code === 38) ov.scrollTop -= 70;
+            else if (code === 8) closeAllOverlays();
+            return;
+          }
+        }
+      }
+
+      // 6. Live TV Mode Full Remote Shortcuts
+      if (code >= 48 && code <= 57) {
+        dialDigit(String(code - 48));
+      } else if (code >= 96 && code <= 105) {
+        dialDigit(String(code - 96));
+      } else if (code === 33 || code === 38 || code === 427) { // CH+ / Up / TV CH_UP
+        nextChannel();
+      } else if (code === 34 || code === 40 || code === 428) { // CH- / Down / TV CH_DOWN
+        prevChannel();
+      } else if (code === 39 || code === 447) { // Right / TV VOL_UP
+        changeVolume(10);
+      } else if (code === 37 || code === 448) { // Left / TV VOL_DOWN
+        changeVolume(-10);
+      } else if (code === 449 || code === 173) { // TV MUTE
+        toggleMute();
+      } else if ((code === 13 || code === 23) && dialBuffer.length > 0) {
+        if (dialTimer) clearTimeout(dialTimer);
+        executeDialTune();
+      } else if (code === 13 || code === 23) { // OK -> Channel List
+        openChannelList();
+      } else if (code === 405 || code === 76 || code === 65) { // Yellow Remote Key / L / A -> Audio Language
+        openAudioLangModal();
+      } else if (code === 404) { // Green Remote Key -> Favorite Toggle
+        toggleCurrentFav();
+      } else if (code === 403) { // Red Remote Key -> Auto Scan
+        openSignalScan();
+      } else if (code === 406 || code === 71 || code === 458) { // Blue Key / G / TV GUIDE -> EPG
+        openEpgGuide();
+      } else if (code === 70) { // F -> Fullscreen Toggle
+        toggleAppFullscreen();
+      } else if (code === 77 || code === 18) { // M / Menu Key -> Main Menu
+        toggleOverlay('menuOverlay');
+      } else if (code === 73 || code === 457) { // I / TV INFO -> Info Banner
+        showInfoBanner();
+      } else if (code === 8) { // Backspace -> Hide Info Banner
+        document.getElementById('infoBanner').style.display = 'none';
       }
     };
   }
