@@ -876,6 +876,14 @@
     z-index: 95;
     display: none;
   }
+
+  /* ===== v3.7: badge / tuning card / button bar auto-hide a few seconds after video starts ===== */
+  body.osd-off #topCornerBadge, body.osd-off #streamStatusBox { display: none !important; }
+
+  /* ===== v3.7 CHANNEL LIST: header/tabs/search stay fixed, only the rows scroll ===== */
+  #channelListOverlay { overflow: hidden; }
+  #channelListContainer { position: relative; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+  .remote-hint { font-size: 11px; font-weight: normal; color: #FFFFFF; opacity: 0.9; }
 </style>
 </head>
 <body>
@@ -1049,6 +1057,7 @@
     <div class="win-header">
       Channel List (<span id="chCountBadge">0</span>)
       <div class="win-header-right">
+        <span class="remote-hint">&#9664;&#9654; Genre &nbsp;&bull;&nbsp; &#9650;&#9660; Channel &nbsp;&bull;&nbsp; OK Play &nbsp;&bull;&nbsp; Back Exit</span>
         <button class="close-btn" onclick="closeAllOverlays()">EXIT</button>
       </div>
     </div>
@@ -1263,7 +1272,7 @@
       </div>
       <div class="set-card">
         <div class="set-card-title">Hardware &amp; Android 4 Compatibility Info</div>
-        <p style="margin-bottom:6px;">STB Firmware: <b>STB-Android4-ES5-v3.6-AUTO-HIDE-BAR</b></p>
+        <p style="margin-bottom:6px;">STB Firmware: <b>STB-Android4-ES5-v3.7-TV-CLEAN</b></p>
         <p style="margin-bottom:6px;">Native HLS Engine: <b id="diagHlsSupport">Checking...</b></p>
         <p style="margin-bottom:6px;">Total Loaded Channels: <b id="diagTotalCh">0</b></p>
         <p style="margin-bottom:6px;">Live EPG Programs Indexed: <b id="diagEpgCount">0</b></p>
@@ -1335,6 +1344,7 @@
   var bannerTimer = null;
   var volumeTimer = null;
   var remoteBarTimer = null;
+  var waitBoxTimer = null;
   var dialBuffer = '';
   var dialTimer = null;
   var currentVolume = 80;
@@ -1591,7 +1601,11 @@
       var statusMsg = document.getElementById('statusMsg');
       if (statusTitle) statusTitle.innerHTML = 'Stabilizing Stream...';
       if (statusMsg) statusMsg.innerHTML = 'Smoothing buffer for CH ' + ch.num + '...';
-      if (statusBox) statusBox.style.display = 'block';
+      if (waitBoxTimer) clearTimeout(waitBoxTimer);
+      waitBoxTimer = setTimeout(function() {
+        document.body.className = document.body.className.replace(/\bosd-off\b/g, '');
+        if (statusBox) statusBox.style.display = 'block';
+      }, 3000);
 
       if (stallRecoveryTimer) clearTimeout(stallRecoveryTimer);
       stallRecoveryTimer = setTimeout(function() {
@@ -1782,6 +1796,8 @@
   }
 
   function onViewportTap() {
+    showOsdChrome();
+    scheduleOsdHide(4000);
     requestAppFullscreen(true);
     showRemoteBarTemporarily();
     showInfoBanner();
@@ -2382,7 +2398,9 @@
       statusTitle.innerHTML = 'Tuning CH ' + ch.num + ' - ' + esc(ch.name);
       statusMsg.innerHTML = 'Acquiring satellite stream...';
     }
+    showOsdChrome();
     statusBox.style.display = 'block';
+    scheduleOsdHide(9000); // failsafe: hide even if stream never starts
 
     currentAudioLabel = (ch.lang || formatLangName(stbSettings.prefLang) || 'Hindi') + ' / Stereo';
     selectedSubTrack = -1;
@@ -2448,10 +2466,9 @@
         delete deadChannelsMap[ch.url];
         saveDeadMap();
       }
+      if (waitBoxTimer) clearTimeout(waitBoxTimer);
       statusBox.style.display = 'none';
-      if (!isAnyOverlayOpen()) {
-        hideRemoteBarNow();
-      }
+      scheduleOsdHide(3000); // badge + bar disappear 3s after video starts
     };
     video.onerror = function() {
       if (!retryWithCorsProxy) {
@@ -2627,7 +2644,8 @@
       var el = document.getElementById(ids[i]);
       if (el) el.style.display = 'none';
     }
-    showRemoteBarTemporarily();
+    navIndex = -1; allowTyping = false;
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (eBl) {}
   }
 
   function toggleOverlay(overlayId) {
@@ -2636,8 +2654,7 @@
     closeAllOverlays();
     if (!isVisible) {
       el.style.display = 'block';
-      document.getElementById('remoteBar').style.display = 'block';
-      if (overlayId === 'menuOverlay') {
+        if (overlayId === 'menuOverlay') {
         dpadMenuIndex = 0;
         highlightMainMenuTile();
       }
@@ -2659,10 +2676,11 @@
     resetCatTabs();
     dpadListIndex = 0;
     renderChannelList();
-    var curPos = visibleChannelIndices.indexOf(currentChannelIndex);
-    if (curPos !== -1) { dpadListIndex = curPos; highlightChannelListRow(); }
     document.getElementById('channelListOverlay').style.display = 'block';
-    document.getElementById('remoteBar').style.display = 'block';
+    sizeChannelList();
+    var curPos = visibleChannelIndices.indexOf(currentChannelIndex);
+    if (curPos !== -1) { dpadListIndex = curPos; }
+    highlightChannelListRow();
   }
 
   function openFavoritesOnly() {
@@ -2674,10 +2692,11 @@
     }
     dpadListIndex = 0;
     renderChannelList();
-    var curPos = visibleChannelIndices.indexOf(currentChannelIndex);
-    if (curPos !== -1) { dpadListIndex = curPos; highlightChannelListRow(); }
     document.getElementById('channelListOverlay').style.display = 'block';
-    document.getElementById('remoteBar').style.display = 'block';
+    sizeChannelList();
+    var curPos = visibleChannelIndices.indexOf(currentChannelIndex);
+    if (curPos !== -1) { dpadListIndex = curPos; }
+    highlightChannelListRow();
   }
 
   function resetCatTabs() {
@@ -2710,6 +2729,34 @@
   }
 
   var visibleChannelIndices = [];
+
+  // ---- v3.7 OSD auto-hide helpers ----
+  var osdHideTimer = null;
+  function showOsdChrome() {
+    document.body.className = document.body.className.replace(/\bosd-off\b/g, '');
+    var bar = document.getElementById('remoteBar');
+    if (bar && !isAnyOverlayOpen()) bar.style.display = 'block';
+  }
+  function scheduleOsdHide(ms) {
+    if (osdHideTimer) clearTimeout(osdHideTimer);
+    osdHideTimer = setTimeout(function() {
+      if (isAnyOverlayOpen()) return;
+      if (document.body.className.indexOf('osd-off') === -1) document.body.className += ' osd-off';
+      var bar = document.getElementById('remoteBar');
+      if (bar) bar.style.display = 'none';
+      var sb = document.getElementById('streamStatusBox');
+      if (sb && sb.getAttribute('data-err') !== '1') sb.style.display = 'none';
+    }, ms);
+  }
+
+  function sizeChannelList() {
+    var box = document.getElementById('channelListContainer');
+    if (!box) return;
+    var r = box.getBoundingClientRect();
+    var h = (window.innerHeight || document.documentElement.clientHeight) - r.top - 10;
+    box.style.height = (h > 120 ? h : 120) + 'px';
+  }
+  try { window.addEventListener('resize', function() { sizeChannelList(); }, false); } catch (eRs) {}
 
   function renderChannelList() {
     var container = document.getElementById('channelListContainer');
@@ -2762,7 +2809,12 @@
       row.className = row.className.replace(' dpad-focus', '');
       if (i === dpadListIndex) {
         row.className += ' dpad-focus';
-        try { row.scrollIntoView(false); } catch (e) {}
+        var box = document.getElementById('channelListContainer');
+        if (box && box.clientHeight > 0) {
+          var rTop = row.offsetTop, rBottom = row.offsetTop + row.offsetHeight;
+          if (rTop < box.scrollTop) box.scrollTop = rTop;
+          else if (rBottom > box.scrollTop + box.clientHeight) box.scrollTop = rBottom - box.clientHeight;
+        }
       }
     }
   }
@@ -2866,7 +2918,6 @@
     }
     container.innerHTML = html;
     document.getElementById('epgOverlay').style.display = 'block';
-    document.getElementById('remoteBar').style.display = 'block';
   }
 
   function highlightEpgRow() {
@@ -2890,13 +2941,11 @@
     closeAllOverlays();
     syncSettingsToUI();
     document.getElementById('settingsOverlay').style.display = 'block';
-    document.getElementById('remoteBar').style.display = 'block';
   }
 
   function openSignalScan() {
     closeAllOverlays();
     document.getElementById('signalScanOverlay').style.display = 'block';
-    document.getElementById('remoteBar').style.display = 'block';
   }
 
   function openAccountInfo() {
@@ -2908,7 +2957,6 @@
     document.getElementById('diagEpgCount').innerHTML = totalEpgProgrammes;
     document.getElementById('diagScreenRes').innerHTML = window.innerWidth + ' x ' + window.innerHeight;
     document.getElementById('accountOverlay').style.display = 'block';
-    document.getElementById('remoteBar').style.display = 'block';
   }
 
   function setPresetM3u(url) {
@@ -3157,6 +3205,94 @@
     return handleBackOrExitAction();
   };
 
+  // ================= v3.7 FULL REMOTE CONTROL FOR MENU SCREENS =================
+  var navIndex = -1;
+  var allowTyping = false;
+
+  function getNavItems(overlay) {
+    var out = [];
+    var nodes = overlay.querySelectorAll('button, select, input');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var r = n.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) out.push(n);
+    }
+    return out;
+  }
+
+  function focusNavItem(overlay, items, idx) {
+    if (!items.length) return;
+    if (idx < 0) idx = items.length - 1;
+    if (idx >= items.length) idx = 0;
+    navIndex = idx;
+    for (var i = 0; i < items.length; i++) {
+      items[i].className = items[i].className.replace(/\s*dpad-focus/g, '');
+    }
+    var el = items[idx];
+    el.className += ' dpad-focus';
+    var r = el.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (r.top < 70) overlay.scrollTop += (r.top - 90);
+    else if (r.bottom > vh - 20) overlay.scrollTop += (r.bottom - vh + 50);
+  }
+
+  function cycleSelect(sel, dir) {
+    if (!sel.options || !sel.options.length) return;
+    var n = sel.options.length;
+    sel.selectedIndex = (sel.selectedIndex + dir + n) % n;
+    try {
+      var ev = document.createEvent('HTMLEvents');
+      ev.initEvent('change', true, true);
+      sel.dispatchEvent(ev);
+    } catch (eC) { if (sel.onchange) sel.onchange(); }
+  }
+
+  // returns true when the key was consumed
+  function handleGenericOverlayKey(overlay, isUp, isDown, isLeft, isRight, isOk) {
+    var items = getNavItems(overlay);
+    if (!items.length) {
+      if (isDown) overlay.scrollTop += 80; else if (isUp) overlay.scrollTop -= 80;
+      return true;
+    }
+    if (navIndex < 0 || navIndex >= items.length) {
+      focusNavItem(overlay, items, 0);
+      if (!(isOk)) return true;
+    }
+    var cur = items[navIndex];
+    var tag = cur.tagName.toUpperCase();
+    if (isDown) { focusNavItem(overlay, items, navIndex + 1); }
+    else if (isUp) { focusNavItem(overlay, items, navIndex - 1); }
+    else if (isRight) {
+      if (tag === 'SELECT') cycleSelect(cur, 1); else focusNavItem(overlay, items, navIndex + 1);
+    }
+    else if (isLeft) {
+      if (tag === 'SELECT') cycleSelect(cur, -1); else focusNavItem(overlay, items, navIndex - 1);
+    }
+    else if (isOk) {
+      if (tag === 'SELECT') cycleSelect(cur, 1);
+      else if (tag === 'INPUT') { allowTyping = true; try { cur.focus(); } catch (eF) {} }
+      else { try { cur.click(); } catch (eK) {} }
+    }
+    return true;
+  }
+
+  // Block TV spatial-navigation from stealing focus into text boxes (this was freezing OK/Back/arrows)
+  try {
+    document.addEventListener('focusin', function(e) {
+      var t = e.target;
+      if (t && t.tagName && t.tagName.toUpperCase() === 'INPUT' && !allowTyping) {
+        try { t.blur(); } catch (eB) {}
+      }
+    }, true);
+    document.addEventListener('focusout', function() { allowTyping = false; }, true);
+    document.addEventListener('mousedown', function(e) {
+      if (e.target && e.target.tagName && e.target.tagName.toUpperCase() === 'INPUT') allowTyping = true;
+    }, true);
+    document.addEventListener('touchstart', function(e) {
+      if (e.target && e.target.tagName && e.target.tagName.toUpperCase() === 'INPUT') allowTyping = true;
+    }, true);
+  } catch (eFI) {}
+
   function setupKeyboardAndRemote() {
     // Capture Back navigation via browser history state in Android TV WebView / AppsGeyser
     try {
@@ -3173,6 +3309,10 @@
       e = e || window.event;
       var code = e.keyCode || e.which || 0;
       var keyName = (e.key || '').toLowerCase();
+      if (!code || code === 229) {
+        var kc = (e.code || '').toLowerCase();
+        if (kc === 'arrowup' || kc === 'arrowdown' || kc === 'arrowleft' || kc === 'arrowright' || kc === 'enter' || kc === 'numpadenter' || kc === 'escape') keyName = kc.replace('numpad', '');
+      }
       var activeTag = document.activeElement ? document.activeElement.tagName.toUpperCase() : '';
 
       // Normalize TCL Android TV Remote keys (D-Pad, Back, Menu, Gear, List, P+/P-, Vol+/Vol-, Mute, 0-9)
@@ -3195,7 +3335,7 @@
 
       var isMenuBtn = (code === 77 || code === 82 || code === 18 || code === 93 || keyName === 'menu' || keyName === 'contextmenu');
       var isSettingsGear = (code === 176 || code === 83 || keyName === 'settings');
-      var isListBtn = (code === 76 || code === 257 || keyName === 'guide' || keyName === 'list');
+      var isListBtn = (code === 76 || code === 257 || code === 172 || keyName === 'guide' || keyName === 'tvguide' || keyName === 'list');
       var isInfoBtn = (code === 73 || code === 457 || code === 165 || keyName === 'info');
 
       // Prevent TV browser spatial navigation / side-scroll / volume hijack on D-Pad & Back
@@ -3216,8 +3356,16 @@
 
       // If typing inside Search/PIN input, allow Up/Down to exit input into list
       if (activeTag === 'INPUT' || activeTag === 'SELECT') {
-        if (isDown || isUp) {
+        if (isElementTrulyVisible('channelListOverlay') && (isDown || isUp || isOk)) {
+          try { document.activeElement.blur(); } catch (eBlur2) {}
+          dpadListIndex = 0;
+          highlightChannelListRow();
+          return false;
+        }
+        if (isDown || isUp || isOk) {
           try { document.activeElement.blur(); } catch (eBlur) {}
+          allowTyping = false;
+          return false;
         } else {
           return;
         }
@@ -3257,7 +3405,11 @@
 
       // 1. Parental PIN Modal
       if (isElementTrulyVisible('pinModal')) {
-        if (isOk) verifyPinAndPlay();
+        var pinEl = document.getElementById('pinPromptInput');
+        var dg = (code >= 48 && code <= 57) ? (code - 48) : ((code >= 96 && code <= 105) ? (code - 96) : -1);
+        if (dg >= 0 && pinEl && pinEl.value.length < 4) pinEl.value += String(dg);
+        else if (isLeft && pinEl) pinEl.value = pinEl.value.slice(0, -1);
+        else if (isOk) verifyPinAndPlay();
         return false;
       }
 
@@ -3301,6 +3453,9 @@
         if (isDown || isChDown) {
           dpadListIndex++;
           highlightChannelListRow();
+        } else if (isUp && dpadListIndex <= 0) {
+          // Up from first row -> jump into the search box (TV keyboard opens)
+          allowTyping = true; try { document.getElementById('chSearchInput').focus(); } catch (eF) {}
         } else if (isUp || isChUp) {
           dpadListIndex--;
           highlightChannelListRow();
@@ -3343,8 +3498,7 @@
         for (var oi = 0; oi < openIds.length; oi++) {
           var ov = document.getElementById(openIds[oi]);
           if (ov && ov.style.display === 'block') {
-            if (isDown) ov.scrollTop += 80;
-            else if (isUp) ov.scrollTop -= 80;
+            handleGenericOverlayKey(ov, isUp, isDown, isLeft, isRight, isOk);
             return false;
           }
         }
