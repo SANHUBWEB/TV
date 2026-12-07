@@ -138,20 +138,21 @@
   .aspect-stretch { width: 100% !important; height: 100% !important; object-fit: fill !important; }
   .aspect-43 { width: 75% !important; height: 100% !important; margin: 0 auto; object-fit: fill !important; }
 
-  /* Stream Status / Error / Buffering Box */
+  /* Stream Status / Error / Buffering Box (Yellow-Circled Tuning Card in Screenshot) */
   #streamStatusBox {
     position: absolute;
     top: 38%;
     left: 50%;
-    width: 300px;
-    margin-left: -150px;
-    background-color: #0B162C;
+    width: 320px;
+    margin-left: -160px;
+    background-color: rgba(11, 22, 44, 0.94);
     border: 2px solid #F26522;
     border-radius: 8px;
-    padding: 14px;
+    padding: 14px 16px;
     text-align: center;
     z-index: 20;
     display: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
   }
   .status-title {
     color: #F26522;
@@ -165,18 +166,20 @@
     line-height: 1.4;
   }
 
-  /* Top-Left Quick Watermark */
+  /* Top-Left Quick Watermark (Yellow-Circled Badge in Screenshot) */
   #topCornerBadge {
     position: absolute;
-    top: 12px;
-    left: 14px;
-    background-color: rgba(11, 22, 44, 0.78);
+    top: 16px;
+    left: 20px;
+    background-color: rgba(11, 22, 44, 0.88);
+    border: 1px solid rgba(242, 101, 34, 0.7);
     border-left: 4px solid #F26522;
-    padding: 4px 10px;
-    border-radius: 4px;
+    padding: 5px 12px;
+    border-radius: 5px;
     font-size: 12px;
     font-weight: bold;
     z-index: 15;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
   }
 
   /* Top-Right 3-Digit Channel Dial OSD */
@@ -244,7 +247,7 @@
   /* 3. CLASSIC DISHTV BOTTOM INFO BANNER (OSD) */
   #infoBanner {
     position: absolute;
-    bottom: 54px;
+    bottom: 24px;
     left: 3%;
     width: 94%;
     background-color: #0B162C;
@@ -519,7 +522,7 @@
     top: 0;
     left: 0;
     width: 100%;
-    height: calc(100% - 46px);
+    height: 100%;
     background-color: rgba(7, 14, 29, 0.96);
     z-index: 50;
     display: none;
@@ -528,7 +531,7 @@
   .win-header {
     background-color: #F26522;
     color: #FFFFFF;
-    padding: 10px 14px;
+    padding: 12px 24px;
     font-size: 16px;
     font-weight: bold;
     overflow: hidden;
@@ -551,7 +554,7 @@
     cursor: pointer;
   }
   .win-body {
-    padding: 12px;
+    padding: 12px 22px;
   }
 
   /* Main Menu 6 Tiles Grid (Float-based for Android 4) */
@@ -1260,7 +1263,7 @@
       </div>
       <div class="set-card">
         <div class="set-card-title">Hardware &amp; Android 4 Compatibility Info</div>
-        <p style="margin-bottom:6px;">STB Firmware: <b>STB-Android4-ES5-v3.4-HTTPS-CORS-BYPASS</b></p>
+        <p style="margin-bottom:6px;">STB Firmware: <b>STB-Android4-ES5-v3.6-AUTO-HIDE-BAR</b></p>
         <p style="margin-bottom:6px;">Native HLS Engine: <b id="diagHlsSupport">Checking...</b></p>
         <p style="margin-bottom:6px;">Total Loaded Channels: <b id="diagTotalCh">0</b></p>
         <p style="margin-bottom:6px;">Live EPG Programs Indexed: <b id="diagEpgCount">0</b></p>
@@ -1724,6 +1727,7 @@
     var bootBar = document.getElementById('bootBarFill');
     if (bootBar) bootBar.style.width = '100%';
     finishBoot();
+    showRemoteBarTemporarily(2500);
 
     // Non-blocking background sync after initial stream starts
     setTimeout(function() {
@@ -1754,17 +1758,26 @@
     );
   }
 
-  function showRemoteBarTemporarily() {
+  function hideRemoteBarNow() {
+    var bar = document.getElementById('remoteBar');
+    if (!bar) return;
+    if (!isAnyOverlayOpen()) {
+      bar.style.display = 'none';
+    }
+  }
+
+  function showRemoteBarTemporarily(delayMs) {
     var bar = document.getElementById('remoteBar');
     if (!bar) return;
     bar.style.display = 'block';
     if (remoteBarTimer) clearTimeout(remoteBarTimer);
-    if (isAppFullscreen() && !isAnyOverlayOpen()) {
+    var waitTime = delayMs || 3500;
+    if (!isAnyOverlayOpen()) {
       remoteBarTimer = setTimeout(function() {
-        if (isAppFullscreen() && !isAnyOverlayOpen()) {
+        if (!isAnyOverlayOpen()) {
           bar.style.display = 'none';
         }
-      }, 4500);
+      }, waitTime);
     }
   }
 
@@ -2436,6 +2449,9 @@
         saveDeadMap();
       }
       statusBox.style.display = 'none';
+      if (!isAnyOverlayOpen()) {
+        hideRemoteBarNow();
+      }
     };
     video.onerror = function() {
       if (!retryWithCorsProxy) {
@@ -2643,6 +2659,8 @@
     resetCatTabs();
     dpadListIndex = 0;
     renderChannelList();
+    var curPos = visibleChannelIndices.indexOf(currentChannelIndex);
+    if (curPos !== -1) { dpadListIndex = curPos; highlightChannelListRow(); }
     document.getElementById('channelListOverlay').style.display = 'block';
     document.getElementById('remoteBar').style.display = 'block';
   }
@@ -2656,6 +2674,8 @@
     }
     dpadListIndex = 0;
     renderChannelList();
+    var curPos = visibleChannelIndices.indexOf(currentChannelIndex);
+    if (curPos !== -1) { dpadListIndex = curPos; highlightChannelListRow(); }
     document.getElementById('channelListOverlay').style.display = 'block';
     document.getElementById('remoteBar').style.display = 'block';
   }
@@ -2685,6 +2705,8 @@
     if (el) el.className = 'cat-tab active';
     dpadListIndex = 0;
     renderChannelList();
+    var curPos = visibleChannelIndices.indexOf(currentChannelIndex);
+    if (curPos !== -1) { dpadListIndex = curPos; highlightChannelListRow(); }
   }
 
   var visibleChannelIndices = [];
@@ -3100,161 +3122,274 @@
      VOL+/VOL-, Mute, Yellow/L (Audio Language), Green/R (Fav), Blue/G (Guide),
      Red/S (Scan), Menu/M, Info/I, Fullscreen/F
      ============================================================================ */
+  function isElementTrulyVisible(id) {
+    var el = document.getElementById(id);
+    return !!(el && el.style.display === 'block');
+  }
+
+  function handleBackOrExitAction() {
+    var activeTag = document.activeElement ? document.activeElement.tagName.toUpperCase() : '';
+    if (activeTag === 'INPUT' || activeTag === 'SELECT') {
+      try { document.activeElement.blur(); } catch (e) {}
+      return true;
+    }
+    if (isElementTrulyVisible('pinModal')) {
+      closePinModal();
+      return true;
+    }
+    if (isElementTrulyVisible('touchNumpad')) {
+      document.getElementById('touchNumpad').style.display = 'none';
+      return true;
+    }
+    if (isAnyOverlayOpen()) {
+      closeAllOverlays();
+      return true;
+    }
+    if (isElementTrulyVisible('infoBanner')) {
+      document.getElementById('infoBanner').style.display = 'none';
+      return true;
+    }
+    return false;
+  }
+
+  // Expose global hook for Android WebView / AppsGeyser Back button override
+  window.onAndroidBackPressed = function() {
+    return handleBackOrExitAction();
+  };
+
   function setupKeyboardAndRemote() {
-    document.onkeydown = function(e) {
+    // Capture Back navigation via browser history state in Android TV WebView / AppsGeyser
+    try {
+      if (window.history && window.history.pushState) {
+        window.history.pushState({ stbRoot: true }, '', window.location.href);
+        window.addEventListener('popstate', function() {
+          handleBackOrExitAction();
+          try { window.history.pushState({ stbRoot: true }, '', window.location.href); } catch (e) {}
+        }, false);
+      }
+    } catch (eHist) {}
+
+    function handleRemoteKey(e) {
       e = e || window.event;
-      var code = e.keyCode || e.which;
+      var code = e.keyCode || e.which || 0;
+      var keyName = (e.key || '').toLowerCase();
       var activeTag = document.activeElement ? document.activeElement.tagName.toUpperCase() : '';
 
-      // Allow Back/Escape even inside inputs
-      if (code === 27 || code === 4 || code === 10009) {
-        if (activeTag === 'INPUT' || activeTag === 'SELECT') {
-          document.activeElement.blur();
+      // Normalize TCL Android TV Remote keys (D-Pad, Back, Menu, Gear, List, P+/P-, Vol+/Vol-, Mute, 0-9)
+      var isBack = (
+        code === 27 || code === 8 || code === 4 || code === 111 ||
+        code === 461 || code === 10009 ||
+        keyName === 'escape' || keyName === 'backspace' || keyName === 'goback' || keyName === 'browserback'
+      );
+      var isUp = (code === 38 || code === 19 || keyName === 'arrowup' || keyName === 'up');
+      var isDown = (code === 40 || code === 20 || keyName === 'arrowdown' || keyName === 'down');
+      var isLeft = (code === 37 || code === 21 || keyName === 'arrowleft' || keyName === 'left');
+      var isRight = (code === 39 || code === 22 || keyName === 'arrowright' || keyName === 'right');
+      var isOk = (code === 13 || code === 23 || code === 66 || code === 32 || keyName === 'enter' || keyName === 'select' || keyName === ' ');
+
+      var isChUp = (code === 33 || code === 427 || code === 166 || keyName === 'channelup' || keyName === 'pageup');
+      var isChDown = (code === 34 || code === 428 || code === 167 || keyName === 'channeldown' || keyName === 'pagedown');
+      var isVolUp = (code === 447 || code === 24 || code === 175 || keyName === 'audiovolumeup' || keyName === 'volumeup');
+      var isVolDown = (code === 448 || code === 25 || code === 174 || keyName === 'audiovolumedown' || keyName === 'volumedown');
+      var isMute = (code === 449 || code === 164 || code === 173 || keyName === 'audiovolumemute' || keyName === 'volumemute');
+
+      var isMenuBtn = (code === 77 || code === 82 || code === 18 || code === 93 || keyName === 'menu' || keyName === 'contextmenu');
+      var isSettingsGear = (code === 176 || code === 83 || keyName === 'settings');
+      var isListBtn = (code === 76 || code === 257 || keyName === 'guide' || keyName === 'list');
+      var isInfoBtn = (code === 73 || code === 457 || code === 165 || keyName === 'info');
+
+      // Prevent TV browser spatial navigation / side-scroll / volume hijack on D-Pad & Back
+      if (isUp || isDown || isLeft || isRight || isOk || isBack || isChUp || isChDown || isMenuBtn || isSettingsGear) {
+        if (activeTag !== 'INPUT' && activeTag !== 'SELECT') {
+          if (e.preventDefault) e.preventDefault();
+          if (e.stopPropagation) e.stopPropagation();
+        }
+      }
+
+      // 0. Handle Back / Exit everywhere first
+      if (isBack) {
+        if (e.preventDefault) e.preventDefault();
+        if (e.stopPropagation) e.stopPropagation();
+        handleBackOrExitAction();
+        return false;
+      }
+
+      // If typing inside Search/PIN input, allow Up/Down to exit input into list
+      if (activeTag === 'INPUT' || activeTag === 'SELECT') {
+        if (isDown || isUp) {
+          try { document.activeElement.blur(); } catch (eBlur) {}
+        } else {
           return;
         }
-        closeAllOverlays();
-        closePinModal();
-        return;
       }
 
-      if (activeTag === 'INPUT' || activeTag === 'SELECT') return;
+      // Dedicated TCL Remote Hardware Buttons (Work from anywhere)
+      if (isSettingsGear) {
+        openSettings();
+        return false;
+      }
+      if (isMenuBtn) {
+        toggleOverlay('menuOverlay');
+        return false;
+      }
+      if (isListBtn && !isElementTrulyVisible('audioLangModal')) {
+        if (isElementTrulyVisible('channelListOverlay')) {
+          closeAllOverlays();
+        } else {
+          openChannelList();
+        }
+        return false;
+      }
 
-      // 1. Audio & Subtitle Language Modal D-Pad Control
-      if (document.getElementById('audioLangModal').style.display === 'block') {
-        if (code === 38) { // Up
+      // Dedicated Volume & P+/P- buttons on TCL remote always work
+      if (isVolUp) {
+        changeVolume(10);
+        return false;
+      }
+      if (isVolDown) {
+        changeVolume(-10);
+        return false;
+      }
+      if (isMute) {
+        toggleMute();
+        return false;
+      }
+
+      // 1. Parental PIN Modal
+      if (isElementTrulyVisible('pinModal')) {
+        if (isOk) verifyPinAndPlay();
+        return false;
+      }
+
+      // 2. Audio & Subtitle Language Modal D-Pad Control
+      if (isElementTrulyVisible('audioLangModal')) {
+        if (isUp) {
           dpadLangIndex = (dpadLangIndex - 1 + langItemsCache.length) % Math.max(1, langItemsCache.length);
           highlightLangRow();
-        } else if (code === 40) { // Down
+        } else if (isDown) {
           dpadLangIndex = (dpadLangIndex + 1) % Math.max(1, langItemsCache.length);
           highlightLangRow();
-        } else if (code === 13 || code === 23) { // OK / D-Pad Center
+        } else if (isOk) {
           selectLanguageOption(dpadLangIndex);
-        } else if (code === 8 || code === 405 || code === 76) { // Back / Yellow / L
-          closeAudioLangModal();
         }
-        return;
+        return false;
       }
 
-      // 2. Main Menu 6-Tile Grid D-Pad Control
-      if (document.getElementById('menuOverlay').style.display === 'block') {
-        if (code === 39) { // Right
+      // 3. Main Menu 6-Tile Grid D-Pad Control
+      if (isElementTrulyVisible('menuOverlay')) {
+        if (isRight) {
           dpadMenuIndex = (dpadMenuIndex + 1) % 6;
           highlightMainMenuTile();
-        } else if (code === 37) { // Left
+        } else if (isLeft) {
           dpadMenuIndex = (dpadMenuIndex + 5) % 6;
           highlightMainMenuTile();
-        } else if (code === 40) { // Down (2 columns)
+        } else if (isDown) {
           dpadMenuIndex = (dpadMenuIndex + 2) % 6;
           highlightMainMenuTile();
-        } else if (code === 38) { // Up
+        } else if (isUp) {
           dpadMenuIndex = (dpadMenuIndex + 4) % 6;
           highlightMainMenuTile();
-        } else if (code === 13 || code === 23) { // OK
+        } else if (isOk) {
           var tiles = document.getElementById('mainMenuGrid').getElementsByClassName('menu-tile');
           if (tiles[dpadMenuIndex]) tiles[dpadMenuIndex].click();
-        } else if (code === 8 || code === 77) { // Back / Menu
-          closeAllOverlays();
         }
-        return;
+        return false;
       }
 
-      // 3. Channel List Overlay D-Pad Control
-      if (document.getElementById('channelListOverlay').style.display === 'block') {
-        if (code === 40) { // Down
+      // 4. Channel List Overlay D-Pad Control (Up/Down = Channels, Left/Right = Genre Tabs, OK = Play)
+      if (isElementTrulyVisible('channelListOverlay')) {
+        if (isDown || isChDown) {
           dpadListIndex++;
           highlightChannelListRow();
-        } else if (code === 38) { // Up
+        } else if (isUp || isChUp) {
           dpadListIndex--;
           highlightChannelListRow();
-        } else if (code === 39) { // Right -> Next Genre Tab
+        } else if (isRight) {
           cycleCategoryTab(1);
-        } else if (code === 37) { // Left -> Prev Genre Tab
+        } else if (isLeft) {
           cycleCategoryTab(-1);
-        } else if (code === 13 || code === 23) { // OK -> Tune selected channel
+        } else if (isOk) {
           if (visibleChannelIndices[dpadListIndex] !== undefined) {
             selectChannelFromList(visibleChannelIndices[dpadListIndex]);
           }
-        } else if (code === 404 || code === 82) { // Green / R -> Fav toggle
+        } else if (code === 404 || code === 82) {
           if (visibleChannelIndices[dpadListIndex] !== undefined) {
             var targetCh = channels[visibleChannelIndices[dpadListIndex]];
             if (targetCh) toggleFav(targetCh.num);
           }
-        } else if (code === 8) {
-          closeAllOverlays();
         }
-        return;
+        return false;
       }
 
-      // 4. EPG Guide Overlay D-Pad Control
-      if (document.getElementById('epgOverlay').style.display === 'block') {
-        if (code === 40) { // Down
+      // 5. EPG Guide Overlay D-Pad Control
+      if (isElementTrulyVisible('epgOverlay')) {
+        if (isDown || isChDown) {
           dpadEpgIndex++;
           highlightEpgRow();
-        } else if (code === 38) { // Up
+        } else if (isUp || isChUp) {
           dpadEpgIndex--;
           highlightEpgRow();
-        } else if (code === 13 || code === 23) { // OK
+        } else if (isOk) {
           selectChannelFromList(dpadEpgIndex);
-        } else if (code === 406) { // Blue -> Sync Live EPG
+        } else if (code === 406) {
           refreshLiveEpgNow();
-        } else if (code === 8 || code === 71) {
-          closeAllOverlays();
         }
-        return;
+        return false;
       }
 
-      // 5. Settings / Scan / Account Overlays D-Pad Scroll & Back
+      // 6. Settings / Signal Scan / Account Overlays D-Pad Focus & Scroll
       if (isAnyOverlayOpen()) {
         var openIds = ['settingsOverlay', 'signalScanOverlay', 'accountOverlay'];
         for (var oi = 0; oi < openIds.length; oi++) {
           var ov = document.getElementById(openIds[oi]);
           if (ov && ov.style.display === 'block') {
-            if (code === 40) ov.scrollTop += 70;
-            else if (code === 38) ov.scrollTop -= 70;
-            else if (code === 8) closeAllOverlays();
-            return;
+            if (isDown) ov.scrollTop += 80;
+            else if (isUp) ov.scrollTop -= 80;
+            return false;
           }
         }
       }
 
-      // 6. Live TV Mode Full Remote Shortcuts
+      // 7. Live TV Screen Shortcuts (When no menu/overlay is open)
       if (code >= 48 && code <= 57) {
         dialDigit(String(code - 48));
       } else if (code >= 96 && code <= 105) {
         dialDigit(String(code - 96));
-      } else if (code === 33 || code === 38 || code === 427) { // CH+ / Up / TV CH_UP
+      } else if (isChUp || isUp) {
         nextChannel();
-      } else if (code === 34 || code === 40 || code === 428) { // CH- / Down / TV CH_DOWN
+      } else if (isChDown || isDown) {
         prevChannel();
-      } else if (code === 39 || code === 447) { // Right / TV VOL_UP
+      } else if (isRight) {
         changeVolume(10);
-      } else if (code === 37 || code === 448) { // Left / TV VOL_DOWN
+      } else if (isLeft) {
         changeVolume(-10);
-      } else if (code === 449 || code === 173) { // TV MUTE
-        toggleMute();
-      } else if ((code === 13 || code === 23) && dialBuffer.length > 0) {
+      } else if (isOk && dialBuffer.length > 0) {
         if (dialTimer) clearTimeout(dialTimer);
         executeDialTune();
-      } else if (code === 13 || code === 23) { // OK -> Channel List
+      } else if (isOk) {
         openChannelList();
-      } else if (code === 405 || code === 76 || code === 65) { // Yellow Remote Key / L / A -> Audio Language
+      } else if (code === 405 || code === 65) { // Yellow / A -> Audio Language
         openAudioLangModal();
-      } else if (code === 404) { // Green Remote Key -> Favorite Toggle
+      } else if (code === 404) { // Green -> Fav
         toggleCurrentFav();
-      } else if (code === 403) { // Red Remote Key -> Auto Scan
+      } else if (code === 403) { // Red -> Auto Scan
         openSignalScan();
-      } else if (code === 406 || code === 71 || code === 458) { // Blue Key / G / TV GUIDE -> EPG
+      } else if (code === 406 || code === 71 || code === 458) { // Blue / G -> EPG Guide
         openEpgGuide();
-      } else if (code === 70) { // F -> Fullscreen Toggle
+      } else if (code === 70) { // F -> Fullscreen
         toggleAppFullscreen();
-      } else if (code === 77 || code === 18) { // M / Menu Key -> Main Menu
-        toggleOverlay('menuOverlay');
-      } else if (code === 73 || code === 457) { // I / TV INFO -> Info Banner
+      } else if (isInfoBtn) { // I -> Info Banner
         showInfoBanner();
-      } else if (code === 8) { // Backspace -> Hide Info Banner
-        document.getElementById('infoBanner').style.display = 'none';
       }
-    };
+      return false;
+    }
+
+    // Bind in capture phase on both window and document so TV WebView doesn't steal D-Pad / Back keys
+    try {
+      window.addEventListener('keydown', handleRemoteKey, true);
+    } catch (eWin) {
+      document.onkeydown = handleRemoteKey;
+    }
   }
 </script>
 </body>
