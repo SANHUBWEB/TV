@@ -380,20 +380,11 @@
     margin-right: 3px;
   }
 
-  /* 4. COMPACT VIRTUAL REMOTE BAR (AUTO-HIDES IN FULLSCREEN, TAP TO SHOW) */
-  #remoteBar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 46px;
-    background-color: #0B162C;
-    border-top: 2px solid #F26522;
-    z-index: 40;
-    text-align: center;
-    white-space: nowrap;
-    overflow-x: auto;
-    padding: 5px 4px;
+  /* 4. PURE TV REMOTE-ONLY MODE (On-screen touch remote bar & numpad permanently disabled) */
+  #remoteBar, #touchNumpad {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
   }
   .rem-btn {
     display: inline-block;
@@ -405,7 +396,7 @@
     margin: 0 2px;
     font-size: 12px;
     font-weight: bold;
-    cursor: pointer;
+    cursor: default;
   }
   .rem-btn:active {
     background-color: #F26522;
@@ -495,7 +486,7 @@
     margin-bottom: 5px;
     font-size: 13px;
     font-weight: bold;
-    cursor: pointer;
+    cursor: default;
     overflow: hidden;
   }
   .lang-opt-row.active-lang {
@@ -551,7 +542,7 @@
     font-size: 12px;
     font-weight: bold;
     margin-left: 8px;
-    cursor: pointer;
+    cursor: default;
   }
   .win-body {
     padding: 12px 22px;
@@ -572,7 +563,7 @@
     border-radius: 8px;
     padding: 16px 10px;
     text-align: center;
-    cursor: pointer;
+    cursor: default;
   }
   .menu-tile:active, .menu-tile:hover {
     background-color: #F26522;
@@ -621,6 +612,12 @@
     background-color: #F26522;
     color: #FFFFFF;
     border-color: #FFFFFF;
+  }
+  .cat-tab.dpad-tab-focus {
+    outline: 3px solid #FFD200 !important;
+    background-color: #F26522 !important;
+    color: #FFFFFF !important;
+    border-color: #FFD200 !important;
   }
   .search-input {
     width: 100%;
@@ -890,7 +887,7 @@
 <body>
 
   <!-- 1. BOOT / WELCOME SPLASH SCREEN -->
-  <div id="bootScreen" onclick="requestAppFullscreen(true); finishBoot();">
+  <div id="bootScreen" >
     <div class="boot-logo">dishTV <span>HD</span></div>
     <div class="boot-text">Initializing Set-Top Box...</div>
     <div class="boot-bar-wrap">
@@ -903,7 +900,7 @@
   <div id="tvViewport">
     <div id="topCornerBadge">dishTV HD | <span id="clockCorner">--:--</span> | <span id="epgLiveBadge" style="color:#2ECC71;">EPG SYNC</span></div>
 
-    <div id="videoContainer" onclick="onViewportTap()">
+    <div id="videoContainer" >
       <video id="tvVideo" class="aspect-fit" preload="auto" playsinline webkit-playsinline autoplay></video>
     </div>
 
@@ -1013,6 +1010,7 @@
     <div class="win-header">
       dishTV HD Main Menu
       <div class="win-header-right">
+        <span class="remote-hint">&#9664;&#9654;&#9650;&#9660; Move &nbsp;&bull;&nbsp; OK Select &nbsp;&bull;&nbsp; Back Exit &nbsp;&bull;&nbsp;</span>
         VC: <span id="menuVcDisplay">0154 8829 410</span>
         <button class="close-btn" onclick="closeAllOverlays()">EXIT</button>
       </div>
@@ -1083,6 +1081,7 @@
     <div class="win-header">
       dishTV Live Program Guide (EPG)
       <div class="win-header-right">
+        <span class="remote-hint">&#9650;&#9660; Channel &nbsp;&bull;&nbsp; &#9664;&#9654; Sync &nbsp;&bull;&nbsp; OK Watch &nbsp;&bull;&nbsp; Back Exit &nbsp;&bull;&nbsp;</span>
         <button class="close-btn" onclick="refreshLiveEpgNow()">SYNC LIVE</button>
         <button class="close-btn" onclick="closeAllOverlays()">EXIT</button>
       </div>
@@ -1106,6 +1105,7 @@
     <div class="win-header">
       System Settings
       <div class="win-header-right">
+        <span class="remote-hint">&#9650;&#9660; Move &nbsp;&bull;&nbsp; &#9664;&#9654;/OK Change &nbsp;&bull;&nbsp; Back Exit &nbsp;&bull;&nbsp;</span>
         <button class="close-btn" onclick="closeAllOverlays()">EXIT</button>
       </div>
     </div>
@@ -1273,7 +1273,7 @@
       </div>
       <div class="set-card">
         <div class="set-card-title">Hardware &amp; Android 4 Compatibility Info</div>
-        <p style="margin-bottom:6px;">STB Firmware: <b>STB-Android4-ES5-v3.7-TV-CLEAN</b></p>
+        <p style="margin-bottom:6px;">STB Firmware: <b>STB-Android4-ES5-v4.1-TAB-BACK-FLOW</b></p>
         <p style="margin-bottom:6px;">Native HLS Engine: <b id="diagHlsSupport">Checking...</b></p>
         <p style="margin-bottom:6px;">Total Loaded Channels: <b id="diagTotalCh">0</b></p>
         <p style="margin-bottom:6px;">Live EPG Programs Indexed: <b id="diagEpgCount">0</b></p>
@@ -1779,25 +1779,11 @@
 
   function hideRemoteBarNow() {
     var bar = document.getElementById('remoteBar');
-    if (!bar) return;
-    if (!isAnyOverlayOpen()) {
-      bar.style.display = 'none';
-    }
+    if (bar) bar.style.display = 'none';
   }
 
-  function showRemoteBarTemporarily(delayMs) {
-    var bar = document.getElementById('remoteBar');
-    if (!bar) return;
-    bar.style.display = 'block';
-    if (remoteBarTimer) clearTimeout(remoteBarTimer);
-    var waitTime = delayMs || 3500;
-    if (!isAnyOverlayOpen()) {
-      remoteBarTimer = setTimeout(function() {
-        if (!isAnyOverlayOpen()) {
-          bar.style.display = 'none';
-        }
-      }, waitTime);
-    }
+  function showRemoteBarTemporarily() {
+    hideRemoteBarNow();
   }
 
   function onViewportTap() {
@@ -2630,10 +2616,7 @@
     showToast('Channel ' + targetNum + ' Not Found');
   }
 
-  function toggleNumpad() {
-    var pad = document.getElementById('touchNumpad');
-    pad.style.display = (pad.style.display === 'block') ? 'none' : 'block';
-  }
+  function toggleNumpad() { /* Disabled in Remote-Only Mode */ }
 
   // Overlay Management & Full Remote D-Pad Sync
   function isAnyOverlayOpen() {
@@ -2680,6 +2663,8 @@
   function openChannelList() {
     closeAllOverlays();
     activeCategory = 'ALL';
+    inCategoryTabFocus = false;
+    focusedTabIndex = 0;
     resetCatTabs();
     dpadListIndex = 0;
     renderChannelList();
@@ -2693,6 +2678,8 @@
   function openFavoritesOnly() {
     closeAllOverlays();
     activeCategory = 'FAV';
+    inCategoryTabFocus = false;
+    focusedTabIndex = 1;
     var tabs = document.getElementById('categoryTabs').getElementsByTagName('span');
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].className = (i === 1) ? 'cat-tab active' : 'cat-tab';
@@ -2713,26 +2700,56 @@
     }
   }
 
-  function cycleCategoryTab(dir) {
-    var cats = ['ALL', 'FAV', 'Entertainment', 'Movies', 'News', 'Music', 'Sports', 'Kids'];
-    var idx = cats.indexOf(activeCategory);
-    if (idx === -1) idx = 0;
-    idx = (idx + dir + cats.length) % cats.length;
+  var CAT_LIST = ['ALL', 'FAV', 'Entertainment', 'Movies', 'News', 'Music', 'Sports', 'Kids'];
+  var inCategoryTabFocus = false;
+  var focusedTabIndex = 0;
+
+  function updateCategoryTabHighlight() {
     var tabs = document.getElementById('categoryTabs').getElementsByTagName('span');
-    setCategory(cats[idx], tabs[idx]);
+    var activeIdx = CAT_LIST.indexOf(activeCategory);
+    if (activeIdx === -1) activeIdx = 0;
+    if (focusedTabIndex < 0) focusedTabIndex = tabs.length - 1;
+    if (focusedTabIndex >= tabs.length) focusedTabIndex = 0;
+
+    for (var i = 0; i < tabs.length; i++) {
+      var cls = 'cat-tab';
+      if (i === activeIdx) cls += ' active';
+      if (inCategoryTabFocus && i === focusedTabIndex) cls += ' dpad-tab-focus';
+      tabs[i].className = cls;
+      if (inCategoryTabFocus && i === focusedTabIndex) {
+        try { tabs[i].scrollIntoView(false); } catch (e) {}
+      }
+    }
   }
 
-  function setCategory(cat, el) {
+  function cycleCategoryTab(dir) {
+    var baseIdx = inCategoryTabFocus ? focusedTabIndex : CAT_LIST.indexOf(activeCategory);
+    if (baseIdx === -1) baseIdx = 0;
+    var nextIdx = (baseIdx + dir + CAT_LIST.length) % CAT_LIST.length;
+    focusedTabIndex = nextIdx;
+    inCategoryTabFocus = true;
+    // Immediately preview & filter category on Left/Right tab move so user sees Movies/etc. right away
+    var tabs = document.getElementById('categoryTabs').getElementsByTagName('span');
+    setCategory(CAT_LIST[nextIdx], tabs[nextIdx], true);
+  }
+
+  function setCategory(cat, el, keepTabFocus) {
     activeCategory = cat;
+    var idx = CAT_LIST.indexOf(cat);
+    if (idx !== -1) focusedTabIndex = idx;
     var tabs = document.getElementById('categoryTabs').getElementsByTagName('span');
     for (var i = 0; i < tabs.length; i++) {
-      tabs[i].className = 'cat-tab';
+      tabs[i].className = 'cat-tab' + (tabs[i] === el ? ' active' : '');
     }
-    if (el) el.className = 'cat-tab active';
     dpadListIndex = 0;
     renderChannelList();
-    var curPos = visibleChannelIndices.indexOf(currentChannelIndex);
-    if (curPos !== -1) { dpadListIndex = curPos; highlightChannelListRow(); }
+    if (!keepTabFocus) {
+      inCategoryTabFocus = false;
+    }
+    updateCategoryTabHighlight();
+    if (!inCategoryTabFocus && visibleChannelIndices.length > 0) {
+      highlightChannelListRow();
+    }
   }
 
   var visibleChannelIndices = [];
@@ -2796,7 +2813,7 @@
       html += '<button class="mini-act-btn' + lockClass + '" onclick="toggleLock(' + ch.num + ')">&#128274;</button>';
       html += '</div></div>';
 
-      if (count >= 120) break;
+      // Show all matching channels
     }
 
     if (count === 0) {
@@ -2908,7 +2925,7 @@
     document.getElementById('epgFeedStatus').innerHTML = esc(epgSourceLabel);
     var container = document.getElementById('epgListContainer');
     var html = '';
-    epgVisibleCount = channels.length > 60 ? 60 : channels.length;
+    epgVisibleCount = channels.length;
 
     for (var i = 0; i < epgVisibleCount; i++) {
       var ch = channels[i];
@@ -2948,12 +2965,12 @@
   function openSettings() {
     closeAllOverlays();
     syncSettingsToUI();
-    document.getElementById('settingsOverlay').style.display = 'block';
+    var ovS = document.getElementById('settingsOverlay'); ovS.style.display = 'block'; navIndex = -1; var sItems = getNavItems(ovS); if (sItems.length) focusNavItem(ovS, sItems, 0);
   }
 
   function openSignalScan() {
     closeAllOverlays();
-    document.getElementById('signalScanOverlay').style.display = 'block';
+    var ovSc = document.getElementById('signalScanOverlay'); ovSc.style.display = 'block'; navIndex = -1; var scItems = getNavItems(ovSc); if (scItems.length) focusNavItem(ovSc, scItems, 0);
   }
 
   function openAccountInfo() {
@@ -2964,7 +2981,7 @@
     document.getElementById('diagTotalCh').innerHTML = channels.length;
     document.getElementById('diagEpgCount').innerHTML = totalEpgProgrammes;
     document.getElementById('diagScreenRes').innerHTML = window.innerWidth + ' x ' + window.innerHeight;
-    document.getElementById('accountOverlay').style.display = 'block';
+    var ovAc = document.getElementById('accountOverlay'); ovAc.style.display = 'block'; navIndex = -1; var acItems = getNavItems(ovAc); if (acItems.length) focusNavItem(ovAc, acItems, 0);
   }
 
   function setPresetM3u(url) {
@@ -3106,7 +3123,7 @@
         tempLogo = '';
         tempTvgId = '';
         tempLang = '';
-        if (list.length >= 250) break;
+        // Load all channels from playlist
       }
     }
     return list;
@@ -3205,7 +3222,9 @@
       document.getElementById('infoBanner').style.display = 'none';
       return true;
     }
-    return false;
+    // When on Live TV screen and Back is pressed, open dishTV Main Menu
+    toggleOverlay('menuOverlay');
+    return true;
   }
 
   // Expose global hook for Android WebView / AppsGeyser Back button override
@@ -3436,7 +3455,7 @@
         return false;
       }
 
-      // 3. Main Menu 6-Tile Grid D-Pad Control
+      // 3. Main Menu 6-Tile Grid D-Pad Control + EXIT button support
       if (isElementTrulyVisible('menuOverlay')) {
         if (isRight) {
           dpadMenuIndex = (dpadMenuIndex + 1) % 6;
@@ -3457,23 +3476,42 @@
         return false;
       }
 
-      // 4. Channel List Overlay D-Pad Control (Up/Down = Channels, Left/Right = Genre Tabs, OK = Play)
+      // 4. Channel List Overlay D-Pad Control (Left/Right = Tabs, Up/Down = Channels, OK = Confirm Tab or Play Channel)
       if (isElementTrulyVisible('channelListOverlay')) {
-        if (isDown || isChDown) {
-          dpadListIndex++;
-          highlightChannelListRow();
-        } else if (isUp && dpadListIndex <= 0) {
-          // Up from first row -> jump into the search box (TV keyboard opens)
-          allowTyping = true; try { document.getElementById('chSearchInput').focus(); } catch (eF) {}
-        } else if (isUp || isChUp) {
-          dpadListIndex--;
-          highlightChannelListRow();
-        } else if (isRight) {
+        if (isRight) {
           cycleCategoryTab(1);
         } else if (isLeft) {
           cycleCategoryTab(-1);
+        } else if (isDown || isChDown) {
+          if (inCategoryTabFocus) {
+            inCategoryTabFocus = false;
+            dpadListIndex = 0;
+            updateCategoryTabHighlight();
+            highlightChannelListRow();
+          } else {
+            dpadListIndex++;
+            highlightChannelListRow();
+          }
+        } else if (isUp || isChUp) {
+          if (inCategoryTabFocus) {
+            allowTyping = true;
+            try { document.getElementById('chSearchInput').focus(); } catch (eF) {}
+          } else if (dpadListIndex <= 0) {
+            inCategoryTabFocus = true;
+            var curCatIdx = CAT_LIST.indexOf(activeCategory);
+            focusedTabIndex = (curCatIdx !== -1) ? curCatIdx : 0;
+            updateCategoryTabHighlight();
+          } else {
+            dpadListIndex--;
+            highlightChannelListRow();
+          }
         } else if (isOk) {
-          if (visibleChannelIndices[dpadListIndex] !== undefined) {
+          if (inCategoryTabFocus) {
+            inCategoryTabFocus = false;
+            dpadListIndex = 0;
+            updateCategoryTabHighlight();
+            highlightChannelListRow();
+          } else if (visibleChannelIndices[dpadListIndex] !== undefined) {
             selectChannelFromList(visibleChannelIndices[dpadListIndex]);
           }
         } else if (code === 404 || code === 82) {
@@ -3481,11 +3519,16 @@
             var targetCh = channels[visibleChannelIndices[dpadListIndex]];
             if (targetCh) toggleFav(targetCh.num);
           }
+        } else if (code === 405) {
+          if (visibleChannelIndices[dpadListIndex] !== undefined) {
+            var lockCh = channels[visibleChannelIndices[dpadListIndex]];
+            if (lockCh) toggleLock(lockCh.num);
+          }
         }
         return false;
       }
 
-      // 5. EPG Guide Overlay D-Pad Control
+      // 5. EPG Guide Overlay D-Pad Control (Up/Down = Rows, Left/Right = Sync Live EPG, OK = Tune)
       if (isElementTrulyVisible('epgOverlay')) {
         if (isDown || isChDown) {
           dpadEpgIndex++;
@@ -3493,15 +3536,15 @@
         } else if (isUp || isChUp) {
           dpadEpgIndex--;
           highlightEpgRow();
+        } else if (isRight || isLeft || code === 406) {
+          refreshLiveEpgNow();
         } else if (isOk) {
           selectChannelFromList(dpadEpgIndex);
-        } else if (code === 406) {
-          refreshLiveEpgNow();
         }
         return false;
       }
 
-      // 6. Settings / Signal Scan / Account Overlays D-Pad Focus & Scroll
+      // 6. Settings / Signal Scan / Account Overlays D-Pad Focus & Control
       if (isAnyOverlayOpen()) {
         var openIds = ['settingsOverlay', 'signalScanOverlay', 'accountOverlay'];
         for (var oi = 0; oi < openIds.length; oi++) {
