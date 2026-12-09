@@ -1568,6 +1568,16 @@ function playable(ch) {
   if (settings.chLang && !langMatch(ch, settings.chLang)) return false;
   return true;
 }
+var zapCat = '';          /* category chosen in the list: CH+/CH- stay inside it */
+function inZap(ch) {
+  if (!zapCat) return true;
+  if (zapCat === 'FAV') return !!favs[ch.num];
+  return ch.cat === zapCat;
+}
+function setZapFromList() {
+  zapCat = (activeCat === 'ALL') ? '' : activeCat;
+  if (zapCat) showToast('CH+ / CH- : ' + (zapCat === 'FAV' ? 'Favorites' : zapCat) + ' only');
+}
 function firstPlayable() {
   for (var i = 0; i < channels.length; i++) if (playable(channels[i])) return i;
   for (var j = 0; j < channels.length; j++) if (!channels[j].hidden) return j;
@@ -1763,9 +1773,10 @@ function stepChannel(dir) {
   var i = currentIdx;
   for (var g = 0; g < n; g++) {
     i = ((i + dir) % n + n) % n;
-    if (playable(channels[i])) { tuneTo(i, false); return; }
+    if (i === currentIdx && g > 0) break;
+    if (playable(channels[i]) && inZap(channels[i])) { tuneTo(i, false); return; }
   }
-  showToast('No playable channels left');
+  showToast(zapCat ? 'No other working channel in this category' : 'No playable channels left');
 }
 
 /* ---------------------------------------------------------------------------
@@ -2094,7 +2105,7 @@ function bindListClicks() {
     while (row && row !== c && !(row.getAttribute && row.getAttribute('data-idx') !== null)) row = row.parentNode;
     if (!row || row === c) return;
     var idx = parseInt(row.getAttribute('data-idx'), 10);
-    if (!isNaN(idx)) { closeAllOverlays(); tuneTo(idx, false); }
+    if (!isNaN(idx)) { setZapFromList(); closeAllOverlays(); tuneTo(idx, false); }
   };
   var e = $('epgContainer');
   if (e) e.onclick = function(ev) {
@@ -2102,7 +2113,7 @@ function bindListClicks() {
     while (row && row !== e && !(row.getAttribute && row.getAttribute('data-epg-idx') !== null)) row = row.parentNode;
     if (!row || row === e) return;
     var idx = parseInt(row.getAttribute('data-epg-idx'), 10);
-    if (!isNaN(idx)) { closeAllOverlays(); tuneTo(idx, false); }
+    if (!isNaN(idx)) { zapCat = ''; closeAllOverlays(); tuneTo(idx, false); }
   };
 }
 
@@ -2604,12 +2615,12 @@ function activateFocused() {
   }
   if (isOpen('chListOverlay') && chLazy) {
     var idx = chLazy.items[chLazy.focus];
-    if (idx !== undefined) { closeAllOverlays(); tuneTo(idx, false); }
+    if (idx !== undefined) { setZapFromList(); closeAllOverlays(); tuneTo(idx, false); }
     return true;
   }
   if (isOpen('epgOverlay') && epgLazy) {
     var ei = epgLazy.items[epgLazy.focus];
-    if (ei !== undefined) { closeAllOverlays(); tuneTo(ei, false); }
+    if (ei !== undefined) { zapCat = ''; closeAllOverlays(); tuneTo(ei, false); }
     return true;
   }
   return false;
