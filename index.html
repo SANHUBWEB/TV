@@ -1084,6 +1084,83 @@
 
   .osd-keys { padding:5px 14px; font-size:12px; color:#bdbdbd; background:#0a0a0a; border-top:1px solid #2e2e2e; text-align:center; }
   .win-body { padding-bottom:56px; }
+
+/* Admin settings overview/detail tabs and manual channel editor */
+#settingsOverlay .admin-jump-bar { display:none !important; }
+#settingsOverviewTabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px; }
+.settings-tab-card { flex:1 1 220px; min-width:190px; text-align:left; padding:13px 14px; border:1px solid #70401f; border-left:4px solid #EC7A2B; border-radius:8px; color:#fff; background:linear-gradient(135deg,#24201d,#121212); font-weight:bold; cursor:pointer; }
+.settings-tab-card small { display:block; color:#c5b4a7; font-weight:normal; margin-top:4px; }
+#settingsDetailBar { display:none; margin:0 0 12px; padding:8px; background:#151515; border:1px solid #EC7A2B; border-radius:7px; }
+#settingsDetailBar .action-btn-sec { margin-right:10px; }
+#settingsOverviewTabs, #settingsDetailBar { display:none !important; }
+#settingsOverlay .set-card.settings-hidden { display:none !important; }
+#settingsOverlay .set-card.settings-active { display:block !important; }
+.settings-save-row { padding-top:8px; margin-top:10px; border-top:1px solid #49301f; }
+#settingsOverlay .win-body { padding-bottom:75px; }
+@media (max-width:700px) { .settings-tab-card { flex-basis:100%; } }
+
+/* ===== Clean, low-confusion Admin Settings navigation ===== */
+#settingsOverlay .admin-jump-bar { display:none !important; }
+#settingsOverlay #settingsCleanHome,
+#settingsOverlay #settingsCleanCategory,
+#settingsOverlay #settingsCleanDetail { width:100%; box-sizing:border-box; }
+#settingsOverlay .clean-settings-intro { color:#c5cbd3; font-size:13px; margin:2px 0 14px; line-height:1.5; }
+#settingsOverlay .clean-settings-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+#settingsOverlay .clean-settings-tile {
+  display:block; width:100%; min-height:104px; box-sizing:border-box; text-align:left;
+  padding:15px; border:1px solid #3c3c3c; border-left:4px solid #ec7a2b;
+  border-radius:10px; color:#fff; background:linear-gradient(145deg,#242424,#111);
+  cursor:pointer; font:inherit; transition:border-color .15s, transform .15s, background .15s;
+}
+#settingsOverlay .clean-settings-tile:focus,
+#settingsOverlay .clean-settings-tile:hover { outline:none; border-color:#ec7a2b; background:#29221d; }
+#settingsOverlay .clean-settings-tile:active { transform:scale(.99); }
+#settingsOverlay .clean-settings-tile strong { display:block; font-size:15px; margin-bottom:6px; }
+#settingsOverlay .clean-settings-tile small { display:block; color:#c5cbd3; font-size:12px; line-height:1.45; font-weight:normal; }
+#settingsOverlay .clean-settings-top {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 13px;
+  padding:10px; background:#171717; border:1px solid #383838; border-radius:9px;
+}
+#settingsOverlay .clean-settings-top .clean-crumb { color:#fff; font-weight:bold; flex:1 1 180px; }
+#settingsOverlay .clean-settings-back { min-width:112px; }
+#settingsOverlay .clean-settings-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:9px; margin-bottom:14px; }
+#settingsOverlay .clean-settings-item {
+  display:block; width:100%; box-sizing:border-box; text-align:left; padding:12px;
+  color:#fff; background:#1a1a1a; border:1px solid #393939; border-radius:8px;
+  cursor:pointer; font:inherit;
+}
+#settingsOverlay .clean-settings-item:hover,
+#settingsOverlay .clean-settings-item:focus { outline:none; border-color:#ec7a2b; }
+#settingsOverlay .clean-settings-item.active { border-color:#ec7a2b; background:#2a211b; }
+#settingsOverlay .clean-settings-item small { display:block; color:#aeb4bb; margin-top:4px; font-size:11px; }
+#settingsOverlay .set-card.clean-card-active { display:block !important; margin-top:10px; }
+#settingsOverlay .set-card.clean-card-hidden { display:none !important; }
+#settingsOverlay #settingsCleanDetail .set-card-title { line-height:1.4; }
+@media(max-width:640px) {
+  #settingsOverlay .clean-settings-grid { grid-template-columns:1fr; }
+  #settingsOverlay .clean-settings-list { grid-template-columns:1fr; }
+  #settingsOverlay .clean-settings-tile { min-height:82px; }
+}
+
+
+  /* FIX: inputs must stay typable/editable */
+  input, textarea, .set-input {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default;
+  }
+
+/* M3U-only settings view: keep the player and channel UI intact. */
+#settingsOverlay .admin-jump-bar,
+#settingsOverlay .win-body > .set-card:not(#secFeedSetup),
+#settingsOverlay .win-body > #secAdvancedTools,
+#settingsOverlay .win-body > .hint-bar { display:none !important; }
+#settingsOverlay #secFeedSetup { display:block !important; margin:14px auto; max-width:760px; }
+#settingsOverlay #secFeedSetup > .set-row:nth-of-type(2),
+#settingsOverlay #secFeedSetup > .set-row:nth-of-type(3),
+#settingsOverlay #secFeedSetup > button { display:none !important; }
+#settingsOverlay .win-title { font-weight:700; }
+
 </style>
 </head>
 <body>
@@ -1355,7 +1432,7 @@
   <!-- 5D. FULL DISHTV / TV3 ADMIN DASHBOARD & SETTINGS OVERLAY -->
   <div id="settingsOverlay" class="stb-overlay">
     <div class="win-header">
-      <span class="dish-logo">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span><span class="win-sep"></span><span class="win-title">TV3 Admin Dashboard &amp; System Settings</span>
+      <span class="dish-logo">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span><span class="win-sep"></span><span class="win-title">M3U Playlist Import</span>
       <div class="win-header-right">
         <span id="hdrSyncStatus" class="sync-badge sync-disconnected">DISCONNECTED</span>
         <button class="close-btn tnav" onclick="closeAllOverlays()">EXIT</button>
@@ -1425,6 +1502,19 @@
           <select id="edBulkCat" class="set-select ed-sel"></select>
           <select id="edBulkLang" class="set-select ed-sel"></select>
           <div><button class="action-btn-sec" onclick="edApplyBulk()">Apply to Shown Channels</button></div>
+        </div>
+        <div class="set-card" style="margin:10px 0;background:#19110b;border-color:#EC7A2B;">
+          <div class="set-card-title">Add / Edit Channel (Manual)</div>
+          <div class="set-row"><label class="set-label">Channel Name</label><input id="manualChName" class="set-input" type="text" placeholder="Channel name"></div>
+          <div class="set-row"><label class="set-label">Stream URL</label><input id="manualChUrl" class="set-input" type="text" placeholder="https://...m3u8"></div>
+          <div class="set-row"><label class="set-label">Category</label><input id="manualChCat" class="set-input" type="text" placeholder="Marathi / Movies / News"></div>
+          <div class="set-row"><label class="set-label">Language</label><input id="manualChLang" class="set-input" type="text" placeholder="Marathi / Hindi / English"></div>
+          <div class="set-row"><label class="set-label">Logo URL (optional)</label><input id="manualChLogo" class="set-input" type="text" placeholder="https://..."></div>
+          <div class="set-row"><label class="set-label">Channel number (leave blank for automatic)</label><input id="manualChNum" class="set-input" type="number" min="1" placeholder="Auto"></div>
+          <input id="manualChEditIndex" type="hidden" value="">
+          <button class="action-btn" onclick="manualSaveChannel()">Save Channel</button>
+          <button class="action-btn-sec" onclick="manualClearChannelForm()">Clear</button>
+          <div class="ed-status" id="manualChStatus"></div>
         </div>
         <div class="ed-status" id="edStatus"></div>
         <button class="action-btn" onclick="edSave()">Save Channel Changes</button>
@@ -1607,7 +1697,7 @@
       </div>
 
       <!-- Remote key test -->
-      <div class="set-card">
+      <div class="set-card" id="secRemoteTest">
         <div class="set-card-title">8. Remote Key Test (TCL / Android TV Remote)</div>
         <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">Button dabake remote ke kisi bhi key ka code dekho (LIST, P+, P- etc). Band karne ke liye Back dabao.</div>
         <div id="keyTestOut" style="font-size:15px; color:#fff; margin-bottom:8px;">Not started.</div>
@@ -1615,7 +1705,7 @@
       </div>
 
       <!-- Display & Fullscreen Settings -->
-      <div class="set-card">
+      <div class="set-card" id="secAudioDisplay">
         <div class="set-card-title">9. Audio Default, Display &amp; Fullscreen Settings</div>
         <div class="set-row">
           <label class="set-label">Preferred Audio Language (Auto-Select):</label>
@@ -1666,7 +1756,7 @@
       </div>
 
       <!-- Parental Control (Child Lock) -->
-      <div class="set-card">
+      <div class="set-card" id="secParental">
         <div class="set-card-title">10. Parental Control (Child Lock)</div>
         <div class="set-row">
           <label class="set-label">Parental Lock Status:</label>
@@ -1683,16 +1773,16 @@
       </div>
 
       <!-- Playlist & Live EPG Setup -->
-      <div class="set-card">
+      <div class="set-card" id="secFeedSetup">
         <div class="set-card-title">11. Playlist M3U &amp; Live EPG XMLTV Feed Setup</div>
         <div class="set-row">
           <label class="set-label">IPTV M3U Playlist URL:</label>
           <input type="text" id="setM3uUrl" class="set-input" placeholder="https://...">
-          <div style="margin-top:4px;">
-            <button class="action-btn-sec" onclick="setPresetM3u('https://iptv-org.github.io/iptv/countries/in.m3u')">India (in.m3u)</button>
-            <button class="action-btn-sec" onclick="setPresetM3u('https://iptv-org.github.io/iptv/languages/hin.m3u')">Hindi (hin.m3u)</button>
-            <button class="action-btn-sec" onclick="loadBuiltInChannelsOnly()">Built-In Verified</button>
+          <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button class="action-btn" onclick="applyPlaylistUrlNow()">Import M3U URL</button>
+            <label class="action-btn-sec" style="display:inline-block;cursor:pointer;">Choose M3U File <input id="m3uLocalFile" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain" style="display:none" onchange="importLocalM3U(this)"></label>
           </div>
+          <div id="m3uImportStatus" style="margin-top:10px;font-size:12px;color:#d9e6ef;">Imported channels are saved on this device and restored when you reopen this page.</div>
         </div>
         <div class="set-row">
           <label class="set-label">Live EPG XMLTV Feed URL:</label>
@@ -1700,6 +1790,7 @@
           <div style="margin-top:4px;">
             <button class="action-btn-sec" onclick="setPresetEpg('https://iptv-org.github.io/epg/guides/in.xml')">India XMLTV</button>
             <button class="action-btn-sec" onclick="refreshLiveEpgNow()">Sync EPG Now</button>
+            <button class="action-btn" onclick="saveSettingsFromUI()">Save URLs</button>
           </div>
         </div>
         <div class="set-row">
@@ -1713,11 +1804,24 @@
       </div>
 
       <!-- Factory Reset -->
-      <div class="set-card">
+      <div class="set-card" id="secSystemReset">
         <div class="set-card-title">12. System Reset</div>
         <p style="font-size:12px; color:#A9A9A9; margin-bottom:8px;">Restore default DishTV settings, PIN (0000), navigation bar, and built-in channel list.</p>
         <button class="action-btn-danger" onclick="confirmFactoryReset()">Factory Reset STB</button>
       </div>
+    </div>
+    <div class="set-card" id="secAdvancedTools">
+      <div class="set-card-title">13. Advanced Playlist, Security &amp; Diagnostics</div>
+      <p style="font-size:12px;color:#d2d2d2">Backup, playlists, favourites, viewing history, channel checks and device diagnostics.</p>
+      <div class="set-row"><button class="action-btn" onclick="advExportBackup()">Export Full Backup</button><button class="action-btn-sec" onclick="advRestoreAutoBackup()">Restore Auto Backup</button><label class="action-btn-sec" style="display:inline-block">Restore Backup <input type="file" accept="application/json,.json" style="display:none" onchange="advImportBackup(this)"></label></div>
+      <div class="set-row"><b>Multi-Playlist Manager</b><input id="advPlaylistName" class="set-input" placeholder="Playlist name" style="margin:5px 0"><input id="advPlaylistUrl" class="set-input" placeholder="M3U / M3U8 URL"><button class="action-btn" onclick="advAddPlaylistUrl()">Add &amp; Download</button><button class="action-btn-sec" onclick="advSaveCurrentPlaylist()">Save Current List</button><div id="advPlaylistList" style="margin-top:8px"></div></div>
+      <div class="set-row"><b>Favourite Groups</b><input id="advGroupName" class="set-input" placeholder="New group name" style="margin:5px 0"><button class="action-btn" onclick="advCreateGroup()">Create Group</button><button class="action-btn-sec" onclick="advAddCurrentToGroup()">Add Current Channel</button><div id="advGroupList" style="margin-top:8px"></div></div>
+      <div class="set-row"><b>Channel Logo Auto-Fetch</b><p style="font-size:11px;color:#aaa">Uses the public IPTV-org logo index where available; unmatched channels are left unchanged.</p><button class="action-btn" onclick="advAutoFetchLogos(false)">Find Missing Logos</button><span id="advLogoStatus" style="font-size:12px;color:#ddd"></span></div>
+      <div class="set-row"><b>History &amp; Watch Time</b><button class="action-btn-sec" onclick="advRenderHistory()">Refresh History</button><button class="action-btn-sec" onclick="advClearHistory()">Clear History</button><div id="advHistoryList" style="font-size:12px;color:#ddd;margin-top:6px"></div></div>
+      <div class="set-row"><b>Broken-Link Detection</b><p style="font-size:11px;color:#aaa">Daily automatic scan runs when the app is opened (and once per day while it stays open). CORS-blocked results are marked Unknown; channels are never auto-deleted. Saved channels stay in this browser until you clear its data.</p><button class="action-btn" onclick="advCheckLinks()">Scan Channel Links</button><div id="advLinkStatus" style="font-size:12px;color:#ddd;margin-top:6px"></div></div>
+      <div class="set-row"><b>Admin Activity Log</b><button class="action-btn-sec" onclick="advRenderLog()">View Log</button><button class="action-btn-sec" onclick="advClearLog()">Clear Log</button><div id="advLogList" style="font-size:12px;color:#ddd;margin-top:6px"></div></div>
+      <div class="set-row"><b>Admin PIN Protection</b><input id="advNewPin" class="set-input" type="password" inputmode="numeric" maxlength="8" placeholder="Set new PIN (4–8 digits)" style="margin:5px 0"><button class="action-btn" onclick="advChangePin()">Change Admin PIN</button><span style="font-size:11px;color:#aaa">Initial PIN: 0000. This is a local-device lock, not server-grade security.</span></div>
+      <div class="set-row"><b>Internet Speed &amp; Stream Diagnostics</b><button class="action-btn" onclick="advRunDiagnostics()">Run Diagnostics</button><div id="advDiagResult" style="font-size:12px;color:#ddd;margin-top:6px"></div></div>
     </div>
     <div class="hint-bar"><span>UP/DOWN Move</span><span>OK Select / Change</span><span>BACK Exit</span></div>
   </div>
@@ -1833,7 +1937,7 @@
     parentalPin: '0000',
     prefLang: 'hi',
     m3uUrl: 'https://iptv-org.github.io/iptv/countries/in.m3u',
-    epgUrl: 'https://raw.githubusercontent.com/mitthu786/tvepg/main/epg.xml.gz',
+    epgUrl: 'https://avkb.short.gy/epg.xml.gz',
     filterWorking: false,
     hideDeadChannels: true,
     strictMode: false,
@@ -1845,7 +1949,7 @@
     customLanguages: [],
     mergedFolders: [],
     bottomNavTabs: null,
-    autoCheck: false,
+    autoCheck: true,
     lastHealthCheck: 0,
     zapCategory: 'ALL',
     autoFullscreen: true,
@@ -1964,6 +2068,8 @@
   }
 
   var hlsWaitTries = 0;
+  var streamRetryTimer = null;
+  var streamRetryCount = 0;
   var deadChannelsMap = {};
   var stallRecoveryTimer = null;
   var healthCheckRunning = false;
@@ -2069,7 +2175,11 @@
     for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 1000;
     var bg = BADGE_COLORS[h % BADGE_COLORS.length];
     var html = '<div class="logo-badge" style="background:' + bg + ';"><span><b>' + esc(big) + '</b>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</span></div>';
-    if (ch.logo && !noImg) html += '<img src="' + esc(ch.logo) + '" onerror="this.style.display=\'none\'">';
+    if (ch.logo && !noImg) {
+      var lu = String(ch.logo).replace(/^\s+|\s+$/g, '');
+      try { if (window.location.protocol === 'https:' && lu.indexOf('http://') === 0) lu = 'https://' + lu.substring(7); } catch (eLu) {}
+      html += '<img src="' + esc(lu) + '" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">';
+    }
     return html;
   }
 
@@ -2412,7 +2522,7 @@
       return;
     }
     var list = [];
-    for (var i = 0; i < channels.length && list.length < 400; i++) {
+    for (var i = 0; i < channels.length; i++) {
       if (channels[i] && channels[i].url) list.push(channels[i]);
     }
     if (!list.length) return;
@@ -2459,7 +2569,7 @@
     }
 
     function pump() {
-      while (active < 4 && idx < list.length) {
+      while (active < 6 && idx < list.length) {
         (function(ch) {
           active++;
           probeStream(ch, function(ok) {
@@ -2468,6 +2578,12 @@
             if (ok) { healthProgress.alive++; aliveUrls[ch.url] = 1; }
             else { healthProgress.dead++; failedUrls.push(ch.url); }
             updateHealthUI();
+            if (healthProgress.done % 100 === 0 && healthProgress.alive > 0) {
+              var nowP = new Date().getTime(), uu;
+              for (uu in aliveUrls) if (aliveUrls.hasOwnProperty(uu)) { verifiedUrlsMap[uu] = nowP; if (deadChannelsMap[uu]) delete deadChannelsMap[uu]; }
+              for (var ff = 0; ff < failedUrls.length; ff++) { deadChannelsMap[failedUrls[ff]] = 'checked'; if (verifiedUrlsMap[failedUrls[ff]]) delete verifiedUrlsMap[failedUrls[ff]]; }
+              saveDeadMap();
+            }
             pump();
           });
         })(list[idx++]);
@@ -2502,8 +2618,8 @@
       var statusBox = document.getElementById('streamStatusBox');
       var statusTitle = document.getElementById('statusTitle');
       var statusMsg = document.getElementById('statusMsg');
-      if (statusTitle) statusTitle.innerHTML = 'Stabilizing Stream...';
-      if (statusMsg) statusMsg.innerHTML = 'Smoothing buffer for CH ' + ch.num + '...';
+      if (statusTitle) statusTitle.innerHTML = 'Network Slow / Buffering...';
+      if (statusMsg) statusMsg.innerHTML = 'Internet speed is low or unstable. Please wait; CH ' + ch.num + ' will stay selected.';
       if (waitBoxTimer) clearTimeout(waitBoxTimer);
       waitBoxTimer = setTimeout(function() {
         if (statusBox) statusBox.style.setProperty('display', 'block', 'important');
@@ -2516,11 +2632,17 @@
             var endBuf = video.buffered.end(video.buffered.length - 1);
             if (endBuf > video.currentTime + 0.5) {
               video.currentTime = Math.max(0, endBuf - 0.5);
+              safePlay(video);
+            } else {
+              retrySameChannel(ch, 'Network is slow; stream buffer is empty', 2500);
             }
+          } else {
+            retrySameChannel(ch, 'Network is slow; waiting for stream data', 2500);
           }
-          safePlay(video);
-        } catch (e) {}
-      }, 2500);
+        } catch (e) {
+          retrySameChannel(ch, 'Network is unstable', 3000);
+        }
+      }, 7000);
     };
 
     video.onstalled = function() {
@@ -2601,6 +2723,10 @@
 
   window.onload = function() {
     loadSavedState();
+    loadBundledUserPlaylist();
+    try { if (typeof advRunDailyMaintenance === 'function') advRunDailyMaintenance(); } catch (eDaily) {}
+    // If the app stays open across midnight, run the daily maintenance on the next hour check.
+    setInterval(function(){try{if(typeof advRunDailyMaintenance==='function')advRunDailyMaintenance();}catch(eDaily2){}},60*60*1000);
     migrateSavedNumbering();
     applyVisualSettings();
     renderBottomNavBar();
@@ -3476,6 +3602,24 @@
   // Load Settings, Favorites, Locks & Cached Playlist from localStorage
   try { lockLandscape(); } catch (eOr) {}
 
+
+  // Bundled user playlist: this HTML uses ONLY channels from ALL LIST.m3u.
+  var BUNDLED_USER_M3U = "#EXTM3U\n#EXTINF:-1 tvg-id=\"CNBCAwaaz.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/CNBCAwaaz.png\" group-title=\"Business\" tvg-language=\"English\",CNBC Awaaz (1080p)\nhttps://n18syndication.akamaized.net/bpk-tv/CNBC_Awaaz_NW18_MOB/output01/master.m3u8\n#EXTINF:-1 tvg-id=\"CNBCBajar.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/CNBCBajar.png\" group-title=\"Business\" tvg-language=\"English\",CNBC Baja  (1080p)\nhttps://n18syndication.akamaized.net/bpk-tv/CNBC_Bazaar_NW18_MOB/output01/master.m3u8\n#EXTINF:-1 tvg-id=\"CNBCTV18.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/CNBCTV18.png\" group-title=\"Business\" tvg-language=\"English\",CNBC TV18 (1080p)\nhttps://n18syndication.akamaized.net/bpk-tv/CNBC_TV18_NW18_MOB/output01/index.m3u8\n#EXTINF:-1 tvg-id=\"CNBCTV18PrimeHD.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/CNBCTV18Prime.png\" group-title=\"Business\" tvg-language=\"English\",CNBC TV18 P ime HD (1080p)\nhttps://n18syndication.akamaized.net/bpk-tv/CNBC_Tv18_Prime_HD_NW18_MOB/output01/index.m3u8\n#EXTINF:-1 tvg-id=\"VyasChannel.in@SD\" tvg-logo=\"https://www.yupptv.com/seo_img/UGC_GEC_big.jpg\" group-title=\"Education\" tvg-language=\"English\",Vyas Cha  el (576p)\nhttps://playhls.media.nic.in/hls/live/vyas/vyas.m3u8\n#EXTINF:-1 tvg-id=\"HistoryTV18.in@HD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143133_ld_h15_aa.png?lock=720x540\" group-title=\"Infotainment\" tvg-language=\"English\",Histo y TV18 HD (1080p) [Geo-blocked]\nhttps://amg01448-amg01448c16-samsung-in-3495.playouts.now.amagi.tv/playlist/amg01448-samsungindia-historychannelenglish-samsungin/playlist.m3u8\n#EXTINF:-1 tvg-id=\"TVBRICSEnglish.in@SD\" tvg-logo=\"https://i.imgur.com/8rKNuS6.png\" group-title=\"Infotainment\" tvg-language=\"English\",TV BRICS E glish (1080p)\nhttps://engbrics.mediacdn.ru/cdn/brics/english/playlist.m3u8\n#EXTINF:-1 tvg-id=\"NDTVGoodTimes.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GOOD_TIMES/images/LOGO_HD/image.png\" group-title=\"Lifestyle\" tvg-language=\"English\",NDTV Good Times (1080p)\nhttps://amg01448-samsungin-ndtvgoodtimes-samsungin-ad-gp.amagi.tv/playlist/amg01448-samsungin-ndtvgoodtimes-samsungin/playlist.m3u8\n#EXTINF:-1 tvg-id=\"MoviesNow.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MOVIES_NOW/images/LOGO_HD/image.png\" group-title=\"Movies\" tvg-language=\"English\",Movies Now HD (576p)\nhttp://27.124.71.27/Movies_Now/index.m3u8\n#EXTINF:-1 tvg-id=\"SteelbirdMusic.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Steelbird_Music.png\" group-title=\"Music\" tvg-language=\"English\",Steelbi d Music (720p) [Not 24/7]\nhttps://cdn2.in/SteelbirdMusicTVhls/live.m3u8\n#EXTINF:-1 tvg-id=\"StingrayClassicRock.ca@SD\" tvg-logo=\"https://i.imgur.com/FBgu8yB.png\" group-title=\"Music\" tvg-language=\"English\",Sti g ay Classic Rock (1080p)\nhttps://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8\n#EXTINF:-1 tvg-id=\"StingrayDJAZZ.ca@SD\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Stingray_Djazz.png/960px-Stingray_Djazz.png\" group-title=\"Music\" tvg-language=\"English\",Sti g ay DJAZZ (1080p)\nhttps://lotus.stingray.com/manifest/djazz-djaads-montreal/samsungtvplus/master.m3u8\n#EXTINF:-1 tvg-id=\"StingrayEasyListening.ca@SD\" tvg-logo=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Stingray_Music_logo.svg/960px-Stingray_Music_logo.svg.png\" group-title=\"Music\" tvg-language=\"English\",Sti g ay Easy Liste i g (1080p)\nhttps://lotus.stingray.com/manifest/ose-137ads-montreal/samsungtvplus/master.m3u8\n#EXTINF:-1 tvg-id=\"StingrayNaturescape.ca@SD\" tvg-logo=\"https://i.imgur.com/882kd90.png\" group-title=\"Music\" tvg-language=\"English\",Sti g ay Natu escape (1080p)\nhttps://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8\n#EXTINF:-1 tvg-id=\"StingrayTheSpa.ca@SD\" tvg-logo=\"https://i.imgur.com/ywAN923.png\" group-title=\"Music\" tvg-language=\"English\",Sti g ay The Spa (1080p)\nhttps://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8\n#EXTINF:-1 tvg-id=\"StingrayTodaysKPop.ca@SD\" tvg-logo=\"https://i.imgur.com/mMbntB5.png\" group-title=\"Music\" tvg-language=\"English\",Sti g ay Today's K-Pop (1080p)\nhttps://lotus.stingray.com/manifest/ose-317ads-montreal/samsungtvplus/master.m3u8\n#EXTINF:-1 tvg-id=\"CNNNews18.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s142747_ld_h15_aa.png?lock=720x540\" group-title=\"News\" tvg-language=\"English\",CNN News 18 (1080p)\nhttps://n18syndication.akamaized.net/bpk-tv/CNN_News18_NW18_MOB/output01/master.m3u8\n#EXTINF:-1 tvg-id=\"CVREnglish.in@SD\" tvg-logo=\"https://i.imgur.com/k0WTQKi.png\" group-title=\"News\" tvg-language=\"English\",CVR E glish (720p)\nhttps://cdn.pishow.tv/ott/live/425/master.m3u8\n#EXTINF:-1 tvg-id=\"ETNow.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ET_NOW/images/LOGO_HD/image.png\" group-title=\"Business\" tvg-language=\"Hindi\",ET Now (720p) [Geo-blocked]\nhttps://dztlhgid9me95.cloudfront.net/live-tv/Vidgyor/etnow/etnow_master.m3u8\n#EXTINF:-1 tvg-id=\"ETNowSwadesh.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ET_NOW_SWADESH/images/LOGO_HD/image.png\" group-title=\"Business\" tvg-language=\"Hindi\",ET Now Swadesh (1080p) [Geo-blocked]\nhttps://dztlhgid9me95.cloudfront.net/live-tv/Vidgyor/etswadesh/etswadesh_master.m3u8\n#EXTINF:-1 tvg-id=\"NDTVProfit.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NDTV_PROFIT_PRIME/images/LOGO_HD/image.png\" group-title=\"Business\" tvg-language=\"Hindi\",NDTV P ofit (1080p)\nhttps://ndtvprofit.akamaized.net/hls/live/2107404/ndtvprofit/chunklist_5.m3u8\n#EXTINF:-1 tvg-id=\"NewsCapitalMarket.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/NewsCapitalMarket.png\" group-title=\"Business\" tvg-language=\"Hindi\",News Capital Ma ket (1080p)\nhttps://newscapital.com/hls/stream.m3u8?token=Nc360PermanentSecureKey987\n#EXTINF:-1 tvg-id=\"RepublicBusiness.in@SD\" tvg-logo=\"https://yt3.googleusercontent.com/Q1oCTccWVtIPxZA79uKM6Qnm4h3s0Jo1Ipx2FHldTh-u1RNGIMfQD6_VIfM8BYcAvP2We6ydRVE=s900-c-k-c0x00ffffff-no-rj\" group-title=\"Business\" tvg-language=\"Hindi\",Republic Busi ess (576p) [Geo-blocked]\nhttps://rbusiness.cdn.runn.tv/amg01218c8/hls.m3u8\n#EXTINF:-1 tvg-id=\"TheBonus.in@SD\" tvg-logo=\"https://cdn.neotvapp.com/file/quickfox/top-tv/channels/bonus-1792417058870.jpg\" group-title=\"Business\" tvg-language=\"Hindi\",The Bo us (1080p)\nhttps://stream.ottlive.co.in/thebonus/index.m3u8\n#EXTINF:-1 tvg-id=\"ZeeBusiness.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/GNLZZGG00230YYJ.png?lock=720x540\" group-title=\"Business\" tvg-language=\"Hindi\",Zee Busi ess (1080p)\nhttps://vg-zeefta.akamaized.net/ptnr-yupptv/title-zee_business/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/af1b3fa3-f56d-4741-9c63-78409a798988/main.m3u8\n#EXTINF:-1 tvg-id=\"BVG.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/BVG.png\" group-title=\"Education\" tvg-language=\"Hindi\",BVG (576p)\nhttps://mumt05.tangotv.in/87NeALx2BVG/index.m3u8\n#EXTINF:-1 tvg-id=\"Gyandarshan.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GYANDARSHAN/images/LOGO_HD/image.png\" group-title=\"Education\" tvg-language=\"Hindi\",Gya da sha  (720p)\nhttps://cdn.pishow.tv/ott/live/14/master.m3u8\n#EXTINF:-1 tvg-id=\"Gyandarshan.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GYANDARSHAN/images/LOGO_HD/image.png\" group-title=\"Education\" tvg-language=\"Hindi\",Gya da sha  HD (576p)\nhttps://mumt05.tangotv.in/87NeALx2GYANDARSHAN/index.m3u8\n#EXTINF:-1 tvg-id=\"ColorsRishteyAmericas.in@SD\" tvg-logo=\"https://i.imgur.com/xkOunuW.png\" group-title=\"Entertainment\" tvg-language=\"Hindi\",Colo s Rishtey Ame icas (396p)\nhttps://manatv.akamaized.net/090823/smil:ristheyamerica.smil/playlist.m3u8\n#EXTINF:-1 tvg-id=\"DangalTV.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DANGAL/images/LOGO_HD/image.png\" group-title=\"Entertainment\" tvg-language=\"Hindi\",Da gal TV (720p)\nhttps://live-dangal.akamaized.net/liveabr/playlist.m3u8\n#EXTINF:-1 tvg-id=\"DDNational.in@SD\" tvg-logo=\"https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD%20National.png\" group-title=\"Entertainment\" tvg-language=\"Hindi\",DD Natio al (576p)\nhttps://cdn.pishow.tv/ott/live/11/master.m3u8\n#EXTINF:-1 tvg-id=\"EpicCrimes.in@SD\" tvg-logo=\"https://i.imgur.com/a5kaqDc.png\" group-title=\"Entertainment\" tvg-language=\"Hindi\",Epic C imes (1080p)\nhttps://cc-wsuyg2uxeak04.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-wsuyg2uxeak04/master.m3u8\n#EXTINF:-1 tvg-id=\"DDNational.in@HD\" tvg-logo=\"https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD%20National.png\" group-title=\"Entertainment\" tvg-language=\"Hindi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"E te tai me t\",DD Natio al HD (1080p)\nhttps://fta.ektv.in/live/15/master.m3u8\n#EXTINF:-1 tvg-id=\"PitaaraComedy.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/PitaaraComedy.png\" group-title=\"Entertainment\" tvg-language=\"Hindi\",Pitaa a Comedy (1080p)\nhttps://janya-pitaaralive.akamaized.net/ptnr-monitoring/v1/vglive-sk-217489/live/PitaaraComedy_15/chunks.m3u8\n#EXTINF:-1 tvg-id=\"SonyEntertainmentTelevision.in@HD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s159096_ld_h15_aa.png?lock=720x540\" group-title=\"Entertainment\" tvg-language=\"Hindi\",So y E te tai me t Televisio  HD (1080p)\nhttp://38.96.178.205/SONYHD/index.m3u8\n#EXTINF:-1 tvg-id=\"UniqueTV.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Unique_Tv.png\" group-title=\"Entertainment;Kids\" tvg-language=\"Hindi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"E te tai me t;Kids\",U ique TV (576p)\nhttps://fta.ektv.in/live/688/master.m3u8\n#EXTINF:-1 tvg-id=\"DocuBayTV.in@SD\" tvg-logo=\"https://i.imgur.com/OGyeLLR.png\" group-title=\"Infotainment\" tvg-language=\"Hindi\",DocuBay TV (1080p)\nhttps://cc-mgr91yrk4pehy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mgr91yrk4pehy/playlist.m3u8\n#EXTINF:-1 tvg-id=\"FoodFood.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Food_Food.png\" group-title=\"Infotainment\" tvg-language=\"Hindi\",Food Food (1080p)\nhttps://d2lk5u59tns74c.cloudfront.net/out/v1/ffc601b3dc8d41c5b09115702538d75a/index.m3u8\n#EXTINF:-1 tvg-id=\"INWILD.nl@SD\" tvg-logo=\"https://cdn.uc.assets.prezly.com/92770c71-9d6f-400f-8311-38e9cfec52c2/InWild_landscape-green.png\" group-title=\"Infotainment\" tvg-language=\"Hindi\",INWILD (1080p)\nhttps://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8\n#EXTINF:-1 tvg-id=\"SafariTV.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SAFARI_TV/images/LOGO_HD/image.png\" group-title=\"Infotainment\" tvg-language=\"Hindi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"Docume ta y\",Safa i TV (576p)\nhttps://fta.ektv.in/live/410/master.m3u8\n#EXTINF:-1 tvg-id=\"Travelxp.in@4KHDR\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TRAVELXP/images/LOGO_HD/image.png\" group-title=\"Infotainment\" tvg-language=\"Hindi\",T avelxp 4K HDR (2160p) [Geo-blocked]\nhttps://deltatesttatasky.akamaized.net/out/i/968284.m3u8\n#EXTINF:-1 tvg-id=\"Travelxp.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TRAVELXP/images/LOGO_HD/image.png\" group-title=\"Infotainment\" tvg-language=\"Hindi\",T avelxp HD (1080p) [Geo-blocked]\nhttps://amg00416-amg00416c9-samsung-in-4882.playouts.now.amagi.tv/playlist/amg00416-travelxp-travelxphd-samsungin/playlist.m3u8\n#EXTINF:-1 tvg-id=\"AnimaxAsia.sg@India\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Animax.png\" group-title=\"Kids\" tvg-language=\"Hindi\",A imax Asia I dia (1080p) [Geo-blocked]\nhttps://amg02159-kcglobal-amg02159c1-samsung-in-521.playouts.now.amagi.tv/playlist/amg02159-kcglobal-animax-samsungin/playlist.m3u8\n#EXTINF:-1 tvg-id=\"MrBeanAnimated.uk@English\" tvg-logo=\"https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png\" group-title=\"Kids\" tvg-language=\"Hindi\",M  Bea  A imated (1080p)\nhttps://amg00627-amg00627c23-samsung-au-4110.playouts.now.amagi.tv/playlist.m3u8\n#EXTINF:-1 tvg-id=\"Shinchan.us@SD\" tvg-logo=\"https://image.tmdb.org/t/p/original/fIYWvHIeqc1A9D4PyayFkgjRxCh.png\" group-title=\"Kids\" tvg-language=\"Hindi\",Shi -cha  (720p)\nhttps://live20.bozztv.com/giatvplayout7/giatv-210780/index.m3u8\n#EXTINF:-1 tvg-id=\"WOWKidz.in@Hindi\" tvg-logo=\"https://d229kpbsb5jevy.cloudfront.net/yupptvnew/content/common/channel/logos/mjvezt.png\" group-title=\"Kids\" tvg-language=\"Hindi\",WOW Kidz (720p)\nhttps://yuppparoriglin.akamaized.net/181224/smil:wowkidzhindi.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b\n#EXTINF:-1 tvg-id=\"SansadTV1.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SANSAD_TV_SYMHYP_1_HD/images/LOGO_HD/LOGO_HD_image.png\" group-title=\"Legislative\" tvg-language=\"Hindi\",Sa sad TV 1 HD (1080p)\nhttps://d2lk5u59tns74c.cloudfront.net/out/v1/fff8f20221d5456e8922e689d71dedc3/index.m3u8\n#EXTINF:-1 tvg-id=\"SansadTV2.in@HD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143761_ld_h15_aa.png?lock=720x540\" group-title=\"Legislative\" tvg-language=\"Hindi\",Sa sad TV 2 HD (1080p)\nhttps://d2lk5u59tns74c.cloudfront.net/out/v1/e4182054dce340da9e0ff38b6b3658a4/index.m3u8\n#EXTINF:-1 tvg-id=\"B4UKadak.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s142695_ld_h15_aa.png?lock=720x540\" group-title=\"Movies\" tvg-language=\"Hindi\",B4U Kadak (576p)\nhttps://cdn.pishow.tv/ott/live/227/master.m3u8\n#EXTINF:-1 tvg-id=\"B4UMovies.in@India\" tvg-logo=\"https://i.imgur.com/M9kMFJl.png\" group-title=\"Movies\" tvg-language=\"Hindi\",B4U Movies (576p)\nhttp://163.61.226.31:9981/stream/channelid/1547127176?profile=pass\n#EXTINF:-1 tvg-id=\"Bollygold.in@HD\" tvg-logo=\"https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN4000600Q_20260805T003941SQUARE.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Bollygold (1080p)\nhttps://jmp2.uk/stvp-IN4000600Q\n#EXTINF:-1 tvg-id=\"ColorsCineplex.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_CINEPLEX/images/LOGO_HD/image.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Colo s Ci eplex (576p)\nhttps://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/gb/YuppTV/ColorsCineplexUK.m3u8\n#EXTINF:-1 tvg-id=\"Goldmines.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_GOLDMINES/images/LOGO_HD/image.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Goldmi es (576p)\nhttps://mumt04.tangotv.in/m18aqlK4GOLDMINES/index.m3u8\n#EXTINF:-1 tvg-id=\"Goldmines2.in@SD\" group-title=\"Movies\" tvg-language=\"Hindi\",Goldmi es 2 (576p)\nhttps://mumt03.tangotv.in/Dsly5z3HGOLDMINES2/index.m3u8\n#EXTINF:-1 tvg-id=\"GoldminesBollywood.in@SD\" tvg-logo=\"https://i.imgur.com/6mNQ9mM.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Goldmi es Bollywood (576p)\nhttps://mumt03.tangotv.in/Dsly5z3HGOLDMINESBOLLYWOOD/index.m3u8\n#EXTINF:-1 tvg-id=\"GoldminesMovies.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s142881_ld_h15_aa.png?lock=720x540\" group-title=\"Movies\" tvg-language=\"Hindi\",Goldmi es Movies (576p)\nhttps://mumt04.tangotv.in/m18aqlK4GOLDMINEMOVIES/index.m3u8\n#EXTINF:-1 tvg-id=\"AllTimeMovies.in@SD\" tvg-logo=\"https://yt3.googleusercontent.com/U4INXhwmEUOABHoemQBpI6C9t4jb9iBmDvZ3ZT3lAb9Au_jVl32NL8XDpy-9cBjRJ2LP69Ovzg=s900-c-k-c0x00ffffff-no-rj\" group-title=\"Movies\" tvg-language=\"Hindi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"Movies\",All Time Movies (576p)\nhttps://fta.ektv.in/live/54/54_0.m3u8\n#EXTINF:-1 tvg-id=\"GoldminesAction.in@SD\" tvg-logo=\"https://yt3.googleusercontent.com/_X6U6bMLF-pTu5wBMFwsSI6aubGrXk2B0kUKdGiLIMqFLyDIne4Ot4ro76BS1S8fX3pWcCwS=s900-c-k-c0x00ffffff-no-rj\" group-title=\"Movies\" tvg-language=\"Hindi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"Movies\",Goldmi es Actio  (576p)\nhttps://fta.ektv.in/live/584/master.m3u8\n#EXTINF:-1 tvg-id=\"ManoranjanMovies.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143303_ld_h15_aa.png?lock=720x540\" group-title=\"Movies\" tvg-language=\"Hindi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"Movies\",Ma o a ja  Movies (576p)\nhttps://fta.ektv.in/live/47/47_0.m3u8\n#EXTINF:-1 tvg-id=\"MHOneMovies.in@SD\" group-title=\"Movies\" tvg-language=\"Hindi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"Movies\",MH O e Movies (576p)\nhttps://fta.ektv.in/live/639/master.m3u8\n#EXTINF:-1 tvg-id=\"AnmolCinema.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/GNLZZGG00260YG8.png?lock=720x540\" group-title=\"Movies\" tvg-language=\"Hindi\",like Gecko) Ch ome/154.0.0.0 Safa i/537.36\" g oup-title=\"Movies\",A mol Ci ema (576p)\nhttp://103.175.73.12:8080/live/271/271_0.m3u8\n#EXTINF:-1 tvg-id=\"AnmolCinema2.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_ANMOL_CINEMA_2/images/LOGO_HD/LOGO_HD_image.png\" group-title=\"Movies\" tvg-language=\"Hindi\",like Gecko) Ch ome/154.0.0.0 Safa i/537.36\" g oup-title=\"Movies\",A mol Ci ema 2 (576p)\nhttp://103.175.73.12:8080/live/257/257_0.m3u8\n#EXTINF:-1 tvg-id=\"ZeeAction.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/GNLZZGG0022K5ZV.png?lock=720x540\" group-title=\"Movies\" tvg-language=\"Hindi\",like Gecko) Ch ome/154.0.0.0 Safa i/537.36\" g oup-title=\"Movies\",Zee Actio  (576p)\nhttp://103.175.73.12:8080/live/270/270_0.m3u8\n#EXTINF:-1 tvg-id=\"ManoranjanGrand.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143302_ld_h15_aa.png?lock=720x540\" group-title=\"Movies\" tvg-language=\"Hindi\",Ma o a ja  G a d (720p)\nhttps://cdn.pishow.tv/ott/live/1011/master.m3u8\n#EXTINF:-1 tvg-id=\"MoviePunjab.in@SD\" tvg-logo=\"https://papaji.freetvindia.com/media/900_FreeTV_Movie_punjab.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Movie Pu jab (720p)\nhttps://mumt01.tangotv.in/O5aw8Zn3MOVIEPUNJAB/index.m3u8\n#EXTINF:-1 tvg-id=\"NHBollyFlix.in@HD\" tvg-logo=\"https://i.ibb.co/yF9MPTDK/blyflx.png\" group-title=\"Movies\" tvg-language=\"Hindi\",NH BollyFlix (1080p)\nhttps://jmp2.uk/stvp-IN46000140Q\n#EXTINF:-1 tvg-id=\"Pitaara.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PITAARA/images/LOGO_HD/image.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Pitaa a (1080p)\nhttps://d2lk5u59tns74c.cloudfront.net/out/v1/500a6b45f5ae41dda445d912b59eaa09/index.m3u8\n#EXTINF:-1 tvg-id=\"PocketFilms.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/p_pktflm.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Pocket Films\nhttps://vglivessai.akamaized.net/sg/v1/manifest/611d79b11b77e2f571934fd80ca1413453772ac7/b8ada260-bb81-472b-b7c1-3a79213a84b8/e02a0ce5-6c42-4cca-bb53-e5cfecff74a9/0.m3u8\n#EXTINF:-1 tvg-id=\"ShemarooJosh.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/GNLZZGG00297P3E.png?lock=720x540\" group-title=\"Movies\" tvg-language=\"Hindi\",Shema oo Josh (576p)\nhttps://cdn.pishow.tv/ott/live/337/master.m3u8\n#EXTINF:-1 tvg-id=\"SonyMax.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s157590_ld_h15_aa.png?lock=720x540\" group-title=\"Movies\" tvg-language=\"Hindi\",So y Max (720p)\nhttps://drk6xq0vhn.gpcdn.net/hls/set_max_m4fb8dz2wp6kr9s_720/index.m3u8\n#EXTINF:-1 tvg-id=\"SouthStation.in@HD\" tvg-logo=\"https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN3800008CX_20260325T012316SQUARE.png\" group-title=\"Movies\" tvg-language=\"Hindi\",South Statio  (1080p)\nhttps://cc-yw7ztecy8do3q.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-yw7ztecy8do3q/SS_IN.m3u8\n#EXTINF:-1 tvg-id=\"TheMovieClub.in@HD\" tvg-logo=\"https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN38000072R_20260325T012318SQUARE.png\" group-title=\"Movies\" tvg-language=\"Hindi\",The Movie Club (1080p)\nhttps://mumbai-edge.smartplaytv.in/TheMovieClub/index.m3u8\n#EXTINF:-1 tvg-id=\"TheMovieClub.in@Plus2\" tvg-logo=\"https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN40000100Y_20260204T004058SQUARE.png\" group-title=\"Movies\" tvg-language=\"Hindi\",The Movie Club +2 (1080p)\nhttps://d3gnyty2vddhsg.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-ytipwjqub3kf8/TMC2_IN.m3u8?ads.ads_cdn=cf&ads.cdn=cf\n#EXTINF:-1 tvg-id=\"ZeeCineClassic.in@SD\" tvg-logo=\"https://i.imgur.com/QCRhS1n.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Zee Ci e Classic (1080p)\nhttps://amg00862-amg00862c8-amgplt0173.playout.now3.amagi.tv/playlist/amg00862-amg00862c8-amgplt0173/playlist.m3u8\n#EXTINF:-1 tvg-id=\"ZeeCinema.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_CINEMA/images/LOGO_HD/LOGO_HD_image.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Zee Ci ema HD (1080p)\nhttps://j6nfugukcl.gpcdn.net/tile_5/master.m3u8\n#EXTINF:-1 tvg-id=\"ZeeComedyNation.in@HD\" tvg-logo=\"https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/IN2100002GD_20260325T012327SQUARE.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Zee Comedy Natio  (1080p)\nhttps://amg00862-amg00862c5-amgplt0173.playout.now3.amagi.tv/playlist/amg00862-amg00862c5-amgplt0173/playlist.m3u8\n#EXTINF:-1 tvg-id=\"ZeeSouthFlix.in@HD\" tvg-logo=\"https://d3bd0tgyk368z1.cloudfront.net/zeelg/LG%20logo%20artwork/400x200/zsouthflix.png\" group-title=\"Movies\" tvg-language=\"Hindi\",Zee South Flix (1080p)\nhttps://amg00862-amg00862c9-amgplt0173.playout.now3.amagi.tv/playlist/amg00862-amg00862c9-amgplt0173/playlist.m3u8\n#EXTINF:-1 tvg-id=\"ShemarooFilmiGaane.in@HD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/channel/0d5b07555b2d4415aa9f145273095ed7.png\" group-title=\"Movies;Music\" tvg-language=\"Hindi\",Shema oo Filmi Gaa e (1080p)\nhttps://prod-runn.cdn.runn.tv/shemaroo/stream/smrfgn/playlist.m3u8\n#EXTINF:-1 tvg-id=\"7XMusic.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/7X_Music.png\" group-title=\"Music\" tvg-language=\"Hindi\",7X Music (1080p)\nhttps://7xshreeshyam.akamaized.net/7XPunjabi/index.m3u8\n#EXTINF:-1 tvg-id=\"9XJalwa.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_9X_JALWA/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Hindi\",9X Jalwa (1080p)\nhttps://wiselp.wiseplayout.com/9X_Jalwa/master.m3u8\n#EXTINF:-1 tvg-id=\"9XJhakaas.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s90012_ld_h15_aa.png?lock=720x540\" group-title=\"Music\" tvg-language=\"Hindi\",9X Jhakaas (1080p)\nhttps://amg01281-9xmediapvtltd-9xjhakaas-samsungin-ci2cs.amagi.tv/playlist/amg01281-9xmediapvtltd-9xjhakaas-samsungin/playlist.m3u8\n#EXTINF:-1 tvg-id=\"9XTashan.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_9X_TASHAN/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Hindi\",9X Tasha  (1080p)\nhttps://amg01281-9xmediapvtltd-9xtashan-samsungin-xz1sd.amagi.tv/playlist/amg01281-9xmediapvtltd-9xtashan-samsungin/playlist.m3u8\n#EXTINF:-1 tvg-id=\"9XM.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_9XM/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Hindi\",9XM (1080p)\nhttps://wiselp.wiseplayout.com/9XM/master.m3u8\n#EXTINF:-1 tvg-id=\"B4UMusic.in@India\" tvg-logo=\"https://dtil.tmsimg.com/assets/s158141_ld_h15_aa.png?lock=720x540\" group-title=\"Music\" tvg-language=\"Hindi\",B4U Music (576p)\nhttp://66.102.126.10:8000/play/a01e/index.m3u8\n#EXTINF:-1 tvg-id=\"BalleBalle.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Balle_Balle_TV.png\" group-title=\"Music\" tvg-language=\"Hindi\",Balle Balle (1080p)\nhttps://mcncdndigital.com/worldpunjabitv/index.m3u8\n#EXTINF:-1 tvg-id=\"BalleBalle.in@HD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Balle_Balle_TV.png\" group-title=\"Music\" tvg-language=\"Hindi\",Balle Balle HD (1080p)\nhttps://mcncdndigital.com/WorldPunjabiTV/livestream/playlist.m3u8\n#EXTINF:-1 tvg-id=\"EpicMusic.in@Digital\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHOWBOX/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Hindi\",Epic Music Digital (1080p)\nhttps://cc-3cyxq80qusspd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-3cyxq80qusspd/playlist.m3u8\n#EXTINF:-1 tvg-id=\"HindiHits.in@SD\" tvg-logo=\"https://i.ibb.co/SwWjbPSv/hindi-hits-hd.png\" group-title=\"Music\" tvg-language=\"Hindi\",Hi di Hits SD (1080p)\nhttp://146.59.253.52:8080/hindihitshd/index.m3u8\n#EXTINF:-1 tvg-id=\"Insync.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Insync.png\" group-title=\"Music\" tvg-language=\"Hindi\",I sy c (576p)\nhttps://d1msejlow1t3l4.cloudfront.net/fta/insync/playlist.m3u8\n#EXTINF:-1 tvg-id=\"EpicMusic.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHOWBOX/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Hindi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"Music\",Epic Music (576p)\nhttps://fta.ektv.in/live/469/master.m3u8\n#EXTINF:-1 tvg-id=\"MusicIndia.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143563_ld_h15_aa.png?lock=720x540\" group-title=\"Music\" tvg-language=\"Hindi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"Music\",Music I dia (576p)\nhttps://fta.ektv.in/live/158/master.m3u8\n#EXTINF:-1 tvg-id=\"NHBollyRaga.in@HD\" tvg-logo=\"https://i.ibb.co/BKB9mv1K/NH-Bolly-Raga.png\" group-title=\"Music\" tvg-language=\"Hindi\",NH BollyRaga (1080p)\nhttps://jmp2.uk/stvp-IN460001373\n#EXTINF:-1 tvg-id=\"PTCChakde.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PTC_CHAKDE/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Hindi\",PTC Chakde (720p)\nhttps://cdn.pishow.tv/ott/live/449/master.m3u8\n#EXTINF:-1 tvg-id=\"PTCMusic.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PTC_MUSIC/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Hindi\",PTC Music (720p)\nhttps://d2lk5u59tns74c.cloudfront.net/out/v1/f913cf893c594f73b114216e74a2efbc/index.m3u8\n#EXTINF:-1 tvg-id=\"TabbarHits.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TABBAR_HITS/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Hindi\",Tabba  Hits (1080p)\nhttps://livingindiaottlive.akamaized.net/tabbarhits/index.m3u8\n#EXTINF:-1 tvg-id=\"YRFMusic.in@SD\" tvg-logo=\"https://i.imgur.com/pKj3F4M.png\" group-title=\"Music\" tvg-language=\"Hindi\",YRF Music (1080p)\nhttps://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01412-xiaomiasia-yrfmusic-xiaomi/playlist.m3u8\n#EXTINF:-1 tvg-id=\"Zoom.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZOOM/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Hindi\",Zoom (I dia) (720p)\nhttps://dai.google.com/linear/hls/event/JCAm25qkRXiKcK1AJMlvKQ/master.m3u8\n#EXTINF:-1 tvg-id=\"AajKiKhabar.in@SD\" tvg-logo=\"https://m.media-amazon.com/images/I/71q8sOMPwHL.png\" group-title=\"News\" tvg-language=\"Hindi\",Aaj Ki Khaba  (1080p)\nhttps://stream.ottlive.co.in/aajkikhabar/index.m3u8\n#EXTINF:-1 tvg-id=\"AajTak.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_AAJ_TAK/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",Aaj Tak (720p)\nhttps://d1rc86nwwc9fag.cloudfront.net/vglive-sk-791258/master.m3u8\n#EXTINF:-1 tvg-id=\"AajTak.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_AAJ_TAK/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",Aaj Tak HD (1080p)\nhttps://feeds.intoday.in/aajtak/api/aajtakhd/master.m3u8\n#EXTINF:-1 tvg-id=\"ABPNews.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s158138_ld_h15_aa.png?lock=720x540\" group-title=\"News\" tvg-language=\"Hindi\",ABP News (1080p)\nhttps://abpmitv.akamaized.net/hls/live/2042842/abpnews/master.m3u8\n#EXTINF:-1 tvg-id=\"AwaazIndiaTV.in@SD\" tvg-logo=\"https://i.imgur.com/eKQs51V.png\" group-title=\"News\" tvg-language=\"Hindi\",Awaaz I dia TV (720p) [Not 24/7]\nhttps://awaazindia.livebox.co.in/AwaazIndaTVhls/Live.m3u8\n#EXTINF:-1 tvg-id=\"DDNews.in@SD\" tvg-logo=\"https://ltsk-cdn.s3.eu-west-1.amazonaws.com/jumpstart/Temp_Live/cdn/HLS/Channel/transparentImages/DD%20News%20HD.png\" group-title=\"News\" tvg-language=\"Hindi\",DD News (1080p)\nhttps://mumbai-edge.smartplaytv.in/DDNews/index.m3u8\n#EXTINF:-1 tvg-id=\"GlobalIndia.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Global_India.png\" group-title=\"News\" tvg-language=\"Hindi\",Global I dia (720p)\nhttps://server.livelegitpro.in/globalindiatv/globalindiatv/video.m3u8\n#EXTINF:-1 tvg-id=\"HindiKhabar.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_HINDI_KHABAR/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",Hi di Khaba  (1080p)\nhttps://livingindiaottlive.akamaized.net/hindikhabar/index.m3u8\n#EXTINF:-1 tvg-id=\"IndiaToday.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_INDIA_TODAY/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",I dia Today (1080p)\nhttps://d2lk5u59tns74c.cloudfront.net/out/v1/d4435039c7d1433d9b9d0b6cdc9dd4ff/index.m3u8\n#EXTINF:-1 tvg-id=\"IndiaTV.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_INDIA_TV/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",I dia TV (1080p)\nhttps://vg-indiatv-waves.vgcdn.net/vglive-sk-394591/playlist.m3u8\n#EXTINF:-1 tvg-id=\"IndiaTVSpeedNews.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_INDIA_TV_SPEED_NEWS/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",I dia TV Speed News (1080p)\nhttps://cc-lyf4c0hwzg5dd.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lyf4c0hwzg5dd/v1/vglive-sk-479089/main.m3u8\n#EXTINF:-1 tvg-id=\"LokmatBharat.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/lokmatbharat.png\" group-title=\"News\" tvg-language=\"Hindi\",Lokmat Bha at (1080p)\nhttps://stream.ottlive.co.in/lokmatbharat/index.m3u8\n#EXTINF:-1 tvg-id=\"MirrorNow.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_MIRROR_NOW/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",Mi  o  Now (720p)\nhttps://dai.google.com/linear/hls/event/ClPOullTQky5vGPf7fMZ8g/master.m3u8\n#EXTINF:-1 tvg-id=\"NationNews.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/nationnews.png\" group-title=\"News\" tvg-language=\"Hindi\",Natio  News (720p)\nhttps://server.playontv.in/nationnews/index.m3u8\n#EXTINF:-1 tvg-id=\"NaxatraNewsHindi.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Naxatra_News_Hindi.png\" group-title=\"News\" tvg-language=\"Hindi\",Naxat a News Hi di (576p)\nhttps://d2gvyg6lvauoko.cloudfront.net/230226/naxatranewshindi/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b\n#EXTINF:-1 tvg-id=\"NDTV.in@SD\" tvg-logo=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Ndtv-logo-new.svg/1280px-Ndtv-logo-new.svg.png\" group-title=\"News\" tvg-language=\"Hindi\",NDTV (1080p)\nhttps://web-ndtv24x7-uk.akamaized.net/hls/live/2109290/ndtv24x7uk/master.m3u8\n#EXTINF:-1 tvg-id=\"NDTV24x7.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s154895_ld_h15_aa.png?lock=720x540\" group-title=\"News\" tvg-language=\"Hindi\",NDTV 24x7 (720p)\nhttps://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/NDTV24x7.m3u8\n#EXTINF:-1 tvg-id=\"NDTVIndia.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NDTV_INDIA/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",NDTV I dia (1080p)\nhttps://backupndtvindiaelemarchana.akamaized.net/hls/live/2004134/ndtvindia/master_1.m3u8\n#EXTINF:-1 tvg-id=\"NewsIndia24x7.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/GNLZZGG002N1TXH.png?lock=720x540\" group-title=\"News\" tvg-language=\"Hindi\",News I dia 24x7 (576p)\nhttps://cdn.pishow.tv/ott/live/273/master.m3u8\n#EXTINF:-1 tvg-id=\"NewsNation.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143596_ld_h15_aa.png?lock=720x540\" group-title=\"News\" tvg-language=\"Hindi\",News Natio  (1080p)\nhttps://cc-52950m0v2qv0p.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-52950m0v2qv0p/nntv/national/index.m3u8\n#EXTINF:-1 tvg-id=\"NewsStateMaharashtraGoa.in@SD\" tvg-logo=\"https://i.imgur.com/Wl8WMq1.jpg\" group-title=\"News\" tvg-language=\"Hindi\",News State Maha asht a Goa (720p)\nhttps://prasarbharti-nn.vidgyor.com/nntv/nnbrjh/index.m3u8\n#EXTINF:-1 tvg-id=\"News18India.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS18_INDIA/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",News18 I dia (1080p)\nhttps://n18syndication.akamaized.net/bpk-tv/News18_India_NW18_MOB/output01/master.m3u8\n#EXTINF:-1 tvg-id=\"PrimeNews.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Prime_News.png\" group-title=\"News\" tvg-language=\"Hindi\",P ime News (1080p)\nhttps://stream.ottlive.co.in/primenews/index.m3u8\n#EXTINF:-1 tvg-id=\"RepublicBharat.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143724_ld_h15_aa.png?lock=720x540\" group-title=\"News\" tvg-language=\"Hindi\",Republic Bha at (576p)\nhttps://cdn.pishow.tv/ott/live/1053/master.m3u8\n#EXTINF:-1 tvg-id=\"RepublicTV.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143723_ld_h15_aa.png?lock=720x540\" group-title=\"News\" tvg-language=\"Hindi\",Republic TV (1080p)\nhttps://samsung-republictv.amagi.tv/ts-ap-s1-n1/playlist/samsungin-republictv-samsungindia/playlist.m3u8\n#EXTINF:-1 tvg-id=\"SwadeshNews.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Swadesh_News.png\" group-title=\"News\" tvg-language=\"Hindi\",Swadesh News (720p)\nhttps://cdn.pishow.tv/ott/live/465/master.m3u8\n#EXTINF:-1 tvg-id=\"TimesNow.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TIMES_NOW/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",Times Now (720p) [Geo-blocked]\nhttps://dztlhgid9me95.cloudfront.net/live-tv/Vidgyor/timesnow/timesnow_master.m3u8\n#EXTINF:-1 tvg-id=\"TimesNowNavbharat.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TIMES_NOW_NAVBHARAT_HD/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",Times Now Navbha at (1080p)\nhttps://d3qs3d2rkhfqrt.cloudfront.net/out/v1/a5ee7c4e7a2a4b15a22a3bcf523b9776/index.m3u8\n#EXTINF:-1 tvg-id=\"TimesNowNavbharat.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TIMES_NOW_NAVBHARAT_HD/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",Times Now Navbha at HD (1080p)\nhttps://yupprestreamliveus.akamaized.net/v1/vglive-sk-717514/main.m3u8\n#EXTINF:-1 tvg-id=\"TV9Bharatvarsh.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TV9_BHARATVARSH/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Hindi\",TV9 Bha atva sh (1080p)\nhttps://amg01106-amg01106c2-amgplt0747.playout.now3.amagi.tv/amg01106c2/hls.m3u8\n#EXTINF:-1 tvg-id=\"VandeBharatNews.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Vande_Bharat.png\" group-title=\"News\" tvg-language=\"Hindi\",Va de Bha at News (1080p)\nhttps://stream.ottlive.co.in/vandebharatnews/index.m3u8\n#EXTINF:-1 tvg-id=\"ZeeBharat.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/GNLZZGG00230QBL.png?lock=720x540\" group-title=\"News\" tvg-language=\"Hindi\",Zee Bha at (720p)\nhttps://vg-zeefta.akamaized.net/ptnr-yupptv/title-zeehindustan/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/96bbab12-582e-4540-af70-510ab6824581/main.m3u8\n#EXTINF:-1 tvg-id=\"ZeeNews.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/GNLZZGG0023VWYC.png?lock=720x540\" group-title=\"News\" tvg-language=\"Hindi\",Zee News (1080p)\nhttps://dknttpxmr0dwf.cloudfront.net/index_57.m3u8\n#EXTINF:-1 tvg-id=\"HosannaTV.in@Hindi\" tvg-logo=\"https://i.imgur.com/VYorU1L.png\" group-title=\"Religious\" tvg-language=\"Hindi\",Hosa  a TV Hi di\nhttps://ktismaservers.in:3466/live/hosannattvhindhilive.m3u8\n#EXTINF:-1 tvg-id=\"InWonder.nl@SD\" tvg-logo=\"https://cdn.uc.assets.prezly.com/f12e798d-6da4-46e1-8ec5-e391d6762659/InWonder_portrait-purple.png\" group-title=\"Science\" tvg-language=\"Hindi\",I Wo de  (1080p)\nhttps://amg00861-terninternation-inwonder-samsungau-1k63k.amagi.tv/playlist/amg00861-terninternation-inwonder-samsungau/playlist.m3u8\n#EXTINF:-1 tvg-id=\"DDSports.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s158255_ld_h15_aa.png?lock=720x540\" group-title=\"Sports\" tvg-language=\"Hindi\",DD Spo ts (1080p)\nhttps://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8\n#EXTINF:-1 tvg-id=\"DDSports.in@HD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s158255_ld_h15_aa.png?lock=720x540\" group-title=\"Sports\" tvg-language=\"Hindi\",DD Spo ts HD (1080p)\nhttps://cdn.pishow.tv/ott/live/1161/master.m3u8\n#EXTINF:-1 tvg-id=\"Kabaddi24x7.in@SD\" tvg-logo=\"https://papaji.freetvindia.com/media/kabaddi_24x7.png\" group-title=\"Sports\" tvg-language=\"Hindi\",Kabaddi 24x7 (720p)\nhttps://samitaorigin.tangotv.in/KABADDI24X7/SAMITAORIGIN/index.m3u8\n#EXTINF:-1 tvg-id=\"ColorsMarathi.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_COLORS_MARATHI/images/LOGO_HD/image.png\" group-title=\"Entertainment\" tvg-language=\"Marathi\",Colo s Ma athi HD (720p)\nhttps://da86m1sqpm3o0.cloudfront.net/28072023/smil:colorsmarathihd.smil/playlist.m3u8\n#EXTINF:-1 tvg-id=\"FaktMarathi.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143038_ld_h15_aa.png?lock=720x540\" group-title=\"Entertainment\" tvg-language=\"Marathi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"E te tai me t\",Fakt Ma athi (576p)\nhttps://fta.ektv.in/live/188/master.m3u8\n#EXTINF:-1 tvg-id=\"ShemarooMarathiBana.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SHEMAROO_MARATHIBANA/images/LOGO_HD/image.png\" group-title=\"Entertainment\" tvg-language=\"Marathi\",Shema oo Ma athi Ba a (720p)\nhttps://airtelapp.shemaroo.com/marathibana/smil:marathibanaadp.smil/playlist.m3u8\n#EXTINF:-1 tvg-id=\"StarPravah.in@HD\" tvg-logo=\"https://i.imgur.com/ZT0u7AK.png\" group-title=\"Entertainment\" tvg-language=\"Marathi\",Sta  P avah HD (720p)\nhttps://da86m1sqpm3o0.cloudfront.net/28072023/smil:starpravah.smil/chunklist_b1928000.m3u8\n#EXTINF:-1 tvg-id=\"ZeeMarathi.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ZEE_MARATHI/images/LOGO_HD/LOGO_HD_image.png\" group-title=\"Entertainment\" tvg-language=\"Marathi\",Zee Ma athi HD (720p)\nhttps://raw.githubusercontent.com/amazeyourself/adaptive-streams/refs/heads/main/streams/in/YuppTV/ZeeMarathiHD.m3u8\n#EXTINF:-1 tvg-id=\"SoneriCinema.in@SD\" tvg-logo=\"https://papaji.freetvindia.com/media/1056_FreeTV_Soneri_Cinema.png\" group-title=\"Movies\" tvg-language=\"Marathi\",So e i Ci ema (360p)\nhttps://samitaorigin.tangotv.in/SONERICINEMA/SAMITAORIGIN/index.m3u8\n#EXTINF:-1 tvg-id=\"SangeetMarathi.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SANGEET_MARATHI/images/LOGO_HD/image.png\" group-title=\"Music\" tvg-language=\"Marathi\",Sa geet Ma athi (720p)\nhttps://cdn.pishow.tv/ott/live/1229/master.m3u8\n#EXTINF:-1 tvg-id=\"ABPMajha.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s142521_ld_h15_aa.png?lock=720x540\" group-title=\"News\" tvg-language=\"Marathi\",ABP Majha (576p)\nhttps://cdn.pishow.tv/ott/live/471/master.m3u8\n#EXTINF:-1 tvg-id=\"JaiMaharashtra.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Jai_Maharashtra.png\" group-title=\"News\" tvg-language=\"Marathi\",Jai Maha asht a (576p)\nhttps://d1msejlow1t3l4.cloudfront.net/fta/jaimaharashtra/playlist.m3u8\n#EXTINF:-1 tvg-id=\"LokshahiNews.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_LOKSHAHI/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Marathi\",Lokshahi News (576p)\nhttps://mumt05.tangotv.in/87NeALx2LOKSAAHI/index.m3u8\n#EXTINF:-1 tvg-id=\"NDTVMarathi.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NDTV_MARATHI/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Marathi\",NDTV Ma athi (1080p)\nhttps://web-ndtv-marathi.akamaized.net/hls/live/2110470/ndtvmarathi/master_1.m3u8\n#EXTINF:-1 tvg-id=\"NewsMarathi24x7.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/channel/cb84d7f7e19bcbfb9b6d664e7fb2adee.png\" group-title=\"News\" tvg-language=\"Marathi\",News Ma athi 24x7 (1080p)\nhttps://stream.ottlive.co.in/newsmarathi/index.m3u8\n#EXTINF:-1 tvg-id=\"News18Marathi.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_NEWS18_LOKMAT/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Marathi\",News18 Ma athi (1080p)\nhttps://n18syndication.akamaized.net/bpk-tv/News18_Lokmat_NW18_MOB/output01/master.m3u8\n#EXTINF:-1 tvg-id=\"PudhariNews.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PUDHARI_NEWS/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Marathi\",Pudha i News (576p)\nhttps://streams.tangotv.in/PUDHARINEWS/ORIGIN/index.m3u8\n#EXTINF:-1 tvg-id=\"TopNewsMarathi.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/topnewsmarathi.png\" group-title=\"News\" tvg-language=\"Marathi\",Top News Ma athi (1080p)\nhttps://live1.ottlive.co.in/topnewsmarathi/topnewsmarathi/index.m3u8\n#EXTINF:-1 tvg-id=\"TV9Marathi.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TV9_MARATHI/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Marathi\",TV9 Ma athi (1080p)\nhttps://amg01106-amg01106c7-amgplt0747.playout.now3.amagi.tv/amg01106c7/hls.m3u8\n#EXTINF:-1 tvg-id=\"Zee24Taas.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/GNLZZGG00230LKE.png?lock=720x540\" group-title=\"News\" tvg-language=\"Marathi\",Zee 24 Taas (720p)\nhttps://dgrvlduwztkd4.cloudfront.net/index_5.m3u8\n#EXTINF:-1 tvg-id=\"SaamTV.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_SAAM_TV/images/LOGO_HD/image.png\" group-title=\"Undefined\" tvg-language=\"Marathi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"U defi ed\",Saam TV (576p)\nhttps://fta.ektv.in/live/650/master.m3u8\n#EXTINF:-1 tvg-id=\"DDPunjabi.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s142800_ld_h15_aa.png?lock=720x540\" group-title=\"Culture\" tvg-language=\"Punjabi\",like Gecko) Ch ome/147.0.0.0 Safa i/537.36\" g oup-title=\"Cultu e\",DD Pu jabi (576p)\nhttps://fta.ektv.in/live/177/master.m3u8\n#EXTINF:-1 tvg-id=\"GTCPunjabi.in@SD\" tvg-logo=\"https://media.thegtcnetwork.com/uploads/gtc-pujabin-s.jpg\" group-title=\"Entertainment\" tvg-language=\"Punjabi\",GTC Pu jabi (1080p)\nhttps://cdn.ottlive.co.in/gtcpunjabi/index.m3u8\n#EXTINF:-1 tvg-id=\"GTCPunjabi.in@UK\" tvg-logo=\"https://media.thegtcnetwork.com/uploads/gtc-pujabin-s.jpg\" group-title=\"Entertainment\" tvg-language=\"Punjabi\",GTC Pu jabi UK (1080p)\nhttps://neotv.ottlive.co.in/gtcpunjabiuk/index.m3u8\n#EXTINF:-1 tvg-id=\"GTCPunjabi.in@US\" tvg-logo=\"https://media.thegtcnetwork.com/uploads/gtc-pujabin-s.jpg\" group-title=\"Entertainment\" tvg-language=\"Punjabi\",GTC Pu jabi US (1080p)\nhttps://neotv.ottlive.co.in/gtcpunjabiusa/index.m3u8\n#EXTINF:-1 tvg-id=\"MahaPunjabi.in@SD\" tvg-logo=\"https://i.imgur.com/AWUcSb8.png\" group-title=\"Entertainment\" tvg-language=\"Punjabi\",Maha Pu jabi (576p)\nhttps://cdn.pishow.tv/ott/live/1521/master.m3u8\n#EXTINF:-1 tvg-id=\"PTCPunjabi.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PTC_PUNJABI/images/LOGO_HD/image.png\" group-title=\"Entertainment\" tvg-language=\"Punjabi\",PTC Pu jabi (576p)\nhttps://cdn.pishow.tv/ott/live/1604/master.m3u8\n#EXTINF:-1 tvg-id=\"PTCPunjabiGold.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PTC_PUNJABI_GOLD/images/LOGO_HD/image.png\" group-title=\"Entertainment\" tvg-language=\"Punjabi\",PTC Pu jabi Gold (1080p)\nhttps://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6e14bac6d0384e129521a4d005188bfb/index.m3u8\n#EXTINF:-1 tvg-id=\"PTCPunjabi.in@HD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_PTC_PUNJABI/images/LOGO_HD/image.png\" group-title=\"Entertainment\" tvg-language=\"Punjabi\",PTC Pu jabi HD (1080p)\nhttps://d3qs3d2rkhfqrt.cloudfront.net/out/v1/3e22a9c278db4e3eb779afd42e41b0a6/index.m3u8\n#EXTINF:-1 tvg-id=\"PunjabiTV.in@SD\" tvg-logo=\"https://papaji.freetvindia.com/media/PunjabiTV.png\" group-title=\"Entertainment\" tvg-language=\"Punjabi\",Pu jabi TV (720p)\nhttps://samitaorigin.tangotv.in/PUNJABITV/SAMITAORIGIN/index.m3u8\n#EXTINF:-1 tvg-id=\"PunjabiShorts.in@SD\" tvg-logo=\"https://www.thegtcnetwork.com/punjabi-shorts.jpg\" group-title=\"Movies\" tvg-language=\"Punjabi\",Pu jabi Sho ts (1080p)\nhttps://gtc.ottlive.co.in/punjabshort/index.m3u8\n#EXTINF:-1 tvg-id=\"PunjabiHits.in@SD\" tvg-logo=\"https://dtil.tmsimg.com/assets/s143691_ld_h15_aa.png?lock=720x540\" group-title=\"Music\" tvg-language=\"Punjabi\",Pu jabi Hits (1080p)\nhttps://legitpro.co.in/punjabihits/punjabihits/index.m3u8\n#EXTINF:-1 tvg-id=\"PunjabiMusicHD.in@SD\" tvg-logo=\"https://papaji.freetvindia.com/media/Punjabi_Music_HD.png\" group-title=\"Music\" tvg-language=\"Punjabi\",Pu jabi Music HD (720p)\nhttps://samitaorigin.tangotv.in/PUNJABIMUSICHD/SAMITAORIGIN/index.m3u8\n#EXTINF:-1 tvg-id=\"WahPunjabi.in@SD\" tvg-logo=\"https://jiotvimages.cdn.jio.com/dare_images/images/Wah_Punjabi.png\" group-title=\"Music\" tvg-language=\"Punjabi\",Wah Pu jabi (720p)\nhttps://yuppnimrestreammum.akamaized.net/181224/smil:wahpunjabi.smil/playlist.m3u8?hdnts=st=1735898689~exp=1835898688~acl=*~hmac=f5fe24724fe05481e3841f9eb5ab8efdee0a3dd83645ae9dcf45703f525bab7b\n#EXTINF:-1 tvg-id=\"ChardiklaGurbaaniTV.in@SD\" tvg-logo=\"https://i.imgur.com/NXD8CPq.png\" group-title=\"News\" tvg-language=\"Punjabi\",Cha dikla Gu baa i TV (1080p)\nhttps://chardikalatimestv.gigabitcdn.net/in-chardikala/chardikala-gurbani-tv/playlist.m3u8\n#EXTINF:-1 tvg-id=\"ChardiklaTimeTV.in@SD\" tvg-logo=\"https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_CHARDIKLA_TIME_TV/images/LOGO_HD/image.png\" group-title=\"News\" tvg-language=\"Punjabi\",Cha dikla Time TV (1080p)\nhttps://chardikalagurbanitv.gigabitcdn.net/in-chardikala/chardikala-timetv/playlist.m3u8\n#EXTINF:-1 tvg-id=\"ChardiklaTimeTVNorthAmerica.in@SD\" tvg-logo=\"https://i.imgur.com/IUeMFey.jpg\" group-title=\"News\" tvg-language=\"Punjabi\",Cha dikla Time TV No th Ame ica (1080p)\nhttps://chardikalanorthamerica.gigabitcdn.net/in-chardikala/chardikala-north-usa/playlist.m3u8\n#EXTINF:-1 tvg-id=\"D5ChannelPunjabi.in@SD\" tvg-logo=\"https://play-lh.googleusercontent.com/8zcsR5HWFk84RwYkA6r-OXvYzFtVBOmgnicCYMGXPAmMKEozaRQ9Idw4g2dljsIvZ5ES6r8G_lxs19IU9h-ADg\" group-title=\"News\" tvg-language=\"Punjabi\",D5 Cha  el Pu jabi (1080p)\nhttps://d5.tv360.ca:3453/live/cd5live.m3u8\n#EXTINF:-1 tvg-id=\"WorldPunjabiTV.in@SD\" tvg-logo=\"https://papaji.freetvindia.com/media/World_Punjabi_TV.png\" group-title=\"News\" tvg-language=\"Punjabi\",Wo ld Pu jabi TV (1080p)\nhttps://live1.ottlive.co.in/worldpunjabitv/worldpunjabitv/index.m3u8\n";
+  function loadBundledUserPlaylist() {
+    try {
+      var list = parseM3uRaw(BUNDLED_USER_M3U, 10000, true);
+      if (!list || !list.length) return;
+      channels = assignPreservingChannelNumbers(list);
+      localStorage.setItem('dishtv_stb_channels', JSON.stringify(channels));
+      currentChannelIndex = 0;
+      applyLiveEpgToChannels();
+      renderChannelList();
+      try { edRender(true); } catch (eRender) {}
+    } catch (ePlaylist) {
+      console.error('Bundled M3U playlist load failed:', ePlaylist);
+    }
+  }
+
   function loadSavedState() {
     stbSettings = {};
     for (var key in defaultSettings) {
@@ -3493,9 +3637,10 @@
           }
         }
       }
-      if (!stbSettings.epgUrl || stbSettings.epgUrl.indexOf('iptv-org.github.io/epg') !== -1) stbSettings.epgUrl = defaultSettings.epgUrl;
+      if (!stbSettings.epgUrl || stbSettings.epgV !== 3) stbSettings.epgUrl = defaultSettings.epgUrl;
+      stbSettings.epgV = 3;
       try { localStorage.removeItem('dishtv_stb_epg_xml'); } catch (eOld) {}
-      if (!stbSettings.perfV) { stbSettings.autoCheck = false; stbSettings.perfV = 1; }
+      if (!stbSettings.autoCheckV) { stbSettings.autoCheck = true; stbSettings.autoCheckV = 1; stbSettings.perfV = 1; }
       var rawFav = localStorage.getItem('dishtv_stb_favs');
       if (rawFav) favoritesMap = JSON.parse(rawFav);
 
@@ -3530,7 +3675,7 @@
     loadFirebaseConfigIntoUI();
 
     var autoSel0 = document.getElementById('setAutoCheck');
-    if (autoSel0) autoSel0.value = String(stbSettings.autoCheck === true);
+    if (autoSel0) autoSel0.value = String(stbSettings.autoCheck !== false);
     var afs0 = document.getElementById('setAutoFs'); if (afs0) afs0.value = String(stbSettings.autoFullscreen !== false);
     document.getElementById('setPrefLang').value = stbSettings.prefLang || 'hi';
     document.getElementById('setAspectRatio').value = stbSettings.aspectRatio;
@@ -3566,8 +3711,8 @@
     stbSettings.bannerTimeout = parseInt(document.getElementById('setBannerTimeout').value, 10);
     stbSettings.osdOpacity = document.getElementById('setOsdOpacity').value;
     stbSettings.parentalEnabled = (document.getElementById('setParentalEnabled').value === 'true');
-    stbSettings.m3uUrl = document.getElementById('setM3uUrl').value;
-    stbSettings.epgUrl = document.getElementById('setEpgUrl').value;
+    stbSettings.m3uUrl = String(document.getElementById('setM3uUrl').value || '').replace(/^\s+|\s+$/g, '');
+    stbSettings.epgUrl = String(document.getElementById('setEpgUrl').value || '').replace(/^\s+|\s+$/g, '');
     stbSettings.filterWorking = (document.getElementById('setFilterWorking').value === 'true');
     var deadSel = document.getElementById('setHideDeadChannels');
     if (deadSel) stbSettings.hideDeadChannels = (deadSel.value === 'true');
@@ -3637,8 +3782,32 @@
     }
 
     currentChannelIndex = idx;
+    streamRetryCount = 0;
+    if (streamRetryTimer) { clearTimeout(streamRetryTimer); streamRetryTimer = null; }
     playStream(ch);
     showInfoBanner();
+  }
+
+  // Network interruptions should never mark a channel dead or auto-skip it.
+  // Keep retrying the same channel and show a clear network warning.
+  function retrySameChannel(ch, reason, delayMs) {
+    var statusBox = document.getElementById('streamStatusBox');
+    var statusTitle = document.getElementById('statusTitle');
+    var statusMsg = document.getElementById('statusMsg');
+    if (statusTitle) statusTitle.innerHTML = 'Network Slow / Connection Issue';
+    if (statusMsg) statusMsg.innerHTML = esc(reason || 'Internet connection is unstable') +
+      '. Retrying the same channel (' + esc(ch.name) + ')...';
+    if (statusBox) {
+      statusBox.setAttribute('data-err', '0');
+      statusBox.style.setProperty('display', 'block', 'important');
+    }
+    if (streamRetryTimer) clearTimeout(streamRetryTimer);
+    streamRetryTimer = setTimeout(function() {
+      streamRetryTimer = null;
+      if (channels[currentChannelIndex] !== ch) return;
+      streamRetryCount++;
+      playStream(ch, false);
+    }, delayMs || Math.min(12000, 2500 + streamRetryCount * 1500));
   }
 
   function playStream(ch, retryWithCorsProxy) {
@@ -3709,16 +3878,13 @@
             mediaRecovered = true;
             try { hlsPlayer.recoverMediaError(); return; } catch (eRm) {}
           }
-          if (!retryWithCorsProxy) {
-            playStream(ch, true);
+          // Network/timeout failures are connectivity problems, not proof that a channel is dead.
+          if (data.type === 'networkError') {
+            retrySameChannel(ch, navigator.onLine === false ? 'Internet disconnected' : 'Network slow / stream timeout', 3000);
+            try { if (hlsPlayer) hlsPlayer.startLoad(); } catch (eLoad) {}
             return;
           }
-          markChannelDead(ch, 'hls_fatal');
-          statusTitle.innerHTML = 'Signal Weak / Offline - Hidden';
-          statusMsg.innerHTML = 'Channel ' + ch.num + ' hidden. Switching next...';
-          statusBox.setAttribute('data-err', '1');
-          statusBox.style.setProperty('display', 'block', 'important');
-          setTimeout(function() { autoSkipChannel(ch); }, 900);
+          retrySameChannel(ch, 'Temporary stream interruption', 4000);
         }
       });
     } else {
@@ -3730,6 +3896,8 @@
 
     video.onplaying = function() {
       autoSkipCount = 0;
+      streamRetryCount = 0;
+      if (streamRetryTimer) { clearTimeout(streamRetryTimer); streamRetryTimer = null; }
       sessionPlayedOk = true;
       if (stallRecoveryTimer) clearTimeout(stallRecoveryTimer);
       markChannelVerified(ch);
@@ -3738,17 +3906,9 @@
       scheduleOsdHide(stbSettings.bannerTimeout > 0 ? stbSettings.bannerTimeout : 3500);
     };
     video.onerror = function() {
-      if (!retryWithCorsProxy) {
-        playStream(ch, true);
-        return;
-      }
-      markChannelDead(ch, 'video_error');
-      statusTitle.innerHTML = 'No Signal (E04-4) - Hidden';
-      statusMsg.innerHTML = esc(ch.name) + ' hidden from list. Switching...';
-      statusBox.setAttribute('data-err', '1');
-      statusBox.style.setProperty('display', 'block', 'important');
-      setTimeout(function() { autoSkipChannel(ch); }, 900);
-      blankIfIdle(7000);
+      // A browser media error can also be caused by slow/unstable internet.
+      // Do not hide the channel or switch away automatically.
+      retrySameChannel(ch, navigator.onLine === false ? 'Internet disconnected' : 'Network slow or stream temporarily unavailable', 3500);
     };
   }
 
@@ -4707,7 +4867,7 @@
       var focusCls = (i === 0) ? ' dpad-focus' : '';
 
       html += '<div class="epg-grid-row' + focusCls + '" id="epgRow_' + i + '" onclick="selectChannelFromList(' + chIdx + ')">';
-      html += '<div class="epg-cell-ch"><div class="epg-logo">' + logoTileHtml(ch, true) + '</div><span class="text-yellow">' + ch.num + '</span> ' + esc(ch.name) + '</div>';
+      html += '<div class="epg-cell-ch"><div class="epg-logo">' + logoTileHtml(ch, false) + '</div><span class="text-yellow">' + ch.num + '</span> ' + esc(ch.name) + '</div>';
       html += '<div class="epg-cell-now">' + esc(nowProg) + nowTimeTag + '</div>';
       html += '<div class="epg-cell-next">' + esc(nextProg) + nextTimeTag + '</div>';
       html += '</div>';
@@ -4763,6 +4923,57 @@
     document.getElementById('diagEpgCount').innerHTML = totalEpgProgrammes;
     document.getElementById('diagScreenRes').innerHTML = layoutW() + ' x ' + layoutH();
     document.getElementById('accountOverlay').style.display = 'block';
+  }
+
+  function applyPlaylistUrlNow() {
+    saveSettingsFromUI();
+    if (!stbSettings.m3uUrl) { showToast('Enter a playlist URL first'); return; }
+    showToast('Loading playlist...');
+    fetchM3uPlaylist(stbSettings.m3uUrl, false, function(n) {
+      renderChannelList();
+      try { edRender(true); } catch (eR) {}
+      var status = document.getElementById('m3uImportStatus');
+      if (status) status.textContent = n + ' channels are saved on this device and will be restored when you reopen this page.';
+      showToast('Playlist loaded and saved: ' + n + ' channels');
+      triggerLiveSyncAutoPush();
+      try { advAutoFetchLogos(true); } catch (eL) {}
+    });
+  }
+
+  function importLocalM3U(input) {
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    var status = document.getElementById('m3uImportStatus');
+    if (status) status.textContent = 'Reading ' + file.name + '...';
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var raw = String(reader.result || '');
+        if (raw.indexOf('#EXTM3U') === -1) throw new Error('This is not a valid M3U playlist.');
+        var incoming = parseM3uText(raw);
+        if (!incoming || !incoming.length) throw new Error('No channels found in this M3U file.');
+        var before = channels.slice(0);
+        var merged = (typeof advMergeChannels === 'function') ? advMergeChannels(channels, incoming) : channels.concat(incoming);
+        if (typeof assignPreservingChannelNumbers === 'function') assignPreservingChannelNumbers(merged);
+        var payload = JSON.stringify(merged);
+        localStorage.setItem('dishtv_stb_channels', payload);
+        if (localStorage.getItem('dishtv_stb_channels') !== payload) throw new Error('Could not verify saved channel data.');
+        channels = merged;
+        currentChannelIndex = Math.min(currentChannelIndex, Math.max(0, channels.length - 1));
+        applyLiveEpgToChannels();
+        renderChannelList();
+        try { edRender(true); } catch (eRender) {}
+        try { triggerLiveSyncAutoPush(); } catch (eSync) {}
+        if (status) status.textContent = incoming.length + ' channels read; ' + channels.length + ' total channels saved on this device.';
+        showToast('M3U imported and saved: ' + incoming.length + ' channels');
+      } catch (err) {
+        if (status) status.textContent = err && err.message ? err.message : 'M3U import failed.';
+        showToast(err && err.message ? err.message : 'M3U import failed');
+      }
+      input.value = '';
+    };
+    reader.onerror = function() { if (status) status.textContent = 'Could not read the selected file.'; input.value = ''; showToast('Could not read M3U file'); };
+    reader.readAsText(file);
   }
 
   function setPresetM3u(url) {
@@ -4960,12 +5171,14 @@
       var isDup = !!dups[curNum];
       html += '<div class="ed-row' + (pe ? ' chg' : '') + (isDup ? ' dup-num' : '') + '" id="edRow_' + idx + '">';
       html += '<div class="ed-name">' +
-        '<input type="number" min="1" max="9999" class="ed-num-inp" value="' + curNum + '" onchange="edSet(' + idx + ',\'num\',this.value)">' +
+        '<input type="number" min="1" class="ed-num-inp" value="' + curNum + '" onchange="edSet(' + idx + ',\'num\',this.value)">' +
         esc(c.name) + '</div>';
       html += '<select class="set-select ed-sel" onchange="edSet(' + idx + ',\'cat\',this.value)">' + edCatOptions(curCat) + '</select>';
       html += '<select class="set-select ed-sel" onchange="edSet(' + idx + ',\'lang\',this.value)">' + edLangOptions(c, curLang) + '</select>';
       html += '<button class="ed-ord-btn" title="Move Up" onclick="moveChannelOrder(' + idx + ',-1)">&#9650;</button>';
       html += '<button class="ed-ord-btn" title="Move Down" onclick="moveChannelOrder(' + idx + ',1)">&#9660;</button>';
+      html += '<button class="ed-ord-btn" title="Edit channel" onclick="manualLoadChannel(' + idx + ')">Edit</button>';
+      html += '<button class="ed-ord-btn" title="Delete channel" onclick="manualDeleteChannel(' + idx + ')" style="color:#ff7777;">Delete</button>';
       html += '</div>';
     }
     if (!shown) html = '<div style="font-size:12px;color:#a9a9a9;">No channels found.</div>';
@@ -4983,8 +5196,8 @@
     var p = edPending[idx] || {};
     if (field === 'num') {
       var parsed = parseInt(val, 10);
-      if (isNaN(parsed) || parsed < 1 || parsed > 9999) {
-        showToast('Channel number must be between 1 and 9999');
+      if (isNaN(parsed) || parsed < 1 || parsed > 2147483647) {
+        showToast('Channel number must be a positive whole number');
         edRender(false);
         return;
       }
@@ -5534,17 +5747,36 @@
     }
     if (!added.length) { impStatus('All ' + dup + ' channels already exist in your list.'); showToast('Nothing new to import'); return; }
     var combined = base.concat(added);
+    var previousChannels = channels.slice(0);
     var total = renumberAndRemap(combined);
+    // Verify that the imported playlist was actually written to persistent browser storage.
+    // renumberAndRemap already writes this key; this second checked write prevents a
+    // silent quota/private-mode failure from being reported as a successful save.
+    try {
+      var savedPayload = JSON.stringify(channels);
+      localStorage.setItem('dishtv_stb_channels', savedPayload);
+      var verifyPayload = localStorage.getItem('dishtv_stb_channels');
+      if (!verifyPayload || JSON.parse(verifyPayload).length !== channels.length) throw new Error('Storage verification failed');
+      persistState();
+    } catch (saveError) {
+      channels = previousChannels;
+      renderChannelList();
+      impStatus('Import could not be saved permanently on this device. Storage may be full or blocked. Free device/browser storage and try again.');
+      showToast('Import not saved - device storage unavailable');
+      return;
+    }
     edPending = {};
     renderLangPicker();
     renderChannelList();
     edRender(true);
     var msg = (replace ? 'Replaced: ' : 'Imported: ') + added.length + ' channels';
     if (dup) msg += ' | ' + dup + ' duplicates skipped';
-    msg += ' | Total now: ' + total;
+    msg += ' | Total now: ' + total + ' | Saved on this device';
     impStatus(msg);
     showToast(msg);
     triggerLiveSyncAutoPush();
+    try { advAutoFetchLogos(true); } catch (eAl2) {}
+    try { scheduleAutoHealthCheck(2000, true); } catch (eAh) {}
   }
 
   function impFromFile(input) {
@@ -5648,7 +5880,8 @@
         if (m3uText && m3uText.indexOf('#EXTM3U') !== -1) {
           var parsed = parseM3uText(m3uText);
           if (parsed.length > 0) {
-            channels = parsed;
+            channels = (typeof advMergeChannels === 'function') ? advMergeChannels(channels, parsed) : parsed;
+            if (typeof assignPreservingChannelNumbers === 'function') assignPreservingChannelNumbers(channels);
             try { localStorage.setItem('dishtv_stb_channels', JSON.stringify(channels)); } catch (e) {}
             finish(true);
             return;
@@ -5695,7 +5928,7 @@
   }
 
   function parseM3uText(text) {
-    var raw = parseM3uRaw(text, 250, false);
+    var raw = parseM3uRaw(text, 1000000, false);
     if (stbSettings.autoChannelNumbers !== false) {
       for (var i = 0; i < raw.length; i++) raw[i].num = 101 + i;
       return raw;
@@ -5752,7 +5985,6 @@
         list.push(chObj);
         chNum++;
         tempName = ''; tempLogo = ''; tempTvgId = ''; tempLang = ''; tempRawGroup = '';
-        if (list.length >= maxN) break;
       }
     }
     return list;
@@ -5798,6 +6030,7 @@
     totalEpgProgrammes = 0;
     channels = freshBuiltIn();
     loadSavedState();
+    loadBundledUserPlaylist();
     applyVisualSettings();
     renderBottomNavBar();
     rebuildChannelListTabs();
@@ -5916,18 +6149,25 @@
   }
 
   try {
+    var lastPointerTs = 0;
+    function isTextField(t) { return t && t.tagName && (t.tagName.toUpperCase() === 'INPUT' || t.tagName.toUpperCase() === 'TEXTAREA'); }
     document.addEventListener('focusin', function(e) {
       var t = e.target;
-      if (t && t.tagName && (t.tagName.toUpperCase() === 'INPUT' || t.tagName.toUpperCase() === 'TEXTAREA') && !allowTyping) {
+      if (isTextField(t) && !allowTyping && (new Date().getTime() - lastPointerTs) > 1500) {
         try { t.blur(); } catch (eB) {}
       }
     }, true);
-    document.addEventListener('focusout', function() { allowTyping = false; }, true);
+    document.addEventListener('focusout', function(e) {
+      if (isTextField(e.relatedTarget)) return;
+      setTimeout(function() { if (!isTextField(document.activeElement)) allowTyping = false; }, 0);
+    }, true);
     document.addEventListener('mousedown', function(e) {
-      if (e.target && e.target.tagName && (e.target.tagName.toUpperCase() === 'INPUT' || e.target.tagName.toUpperCase() === 'TEXTAREA')) allowTyping = true;
+      lastPointerTs = new Date().getTime();
+      if (isTextField(e.target)) allowTyping = true;
     }, true);
     document.addEventListener('touchstart', function(e) {
-      if (e.target && e.target.tagName && (e.target.tagName.toUpperCase() === 'INPUT' || e.target.tagName.toUpperCase() === 'TEXTAREA')) allowTyping = true;
+      lastPointerTs = new Date().getTime();
+      if (isTextField(e.target)) allowTyping = true;
     }, true);
   } catch (eFI) {}
 
@@ -5952,6 +6192,12 @@
         if (kc === 'arrowup' || kc === 'arrowdown' || kc === 'arrowleft' || kc === 'arrowright' || kc === 'enter' || kc === 'numpadenter' || kc === 'escape') keyName = kc.replace('numpad', '');
       }
       var activeTag = document.activeElement ? document.activeElement.tagName.toUpperCase() : '';
+      if (!keyTestOn && (activeTag === 'INPUT' || activeTag === 'TEXTAREA') && String(document.activeElement.type || '').toLowerCase() !== 'file') {
+        // Typing in a text field: printable characters (incl. letters whose keyCode equals a remote key, e.g. B=66, M=77, S=83),
+        // Backspace and Delete must go to the field, not to the remote-control logic.
+        var rawKey = e.key || '';
+        if ((rawKey.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) || code === 8 || code === 46 || keyName === 'backspace' || keyName === 'delete') { return; }
+      }
 
       if (keyTestOn) {
         var kt = document.getElementById('keyTestOut');
@@ -6244,6 +6490,354 @@
       document.onkeydown = handleRemoteKey;
     }
   }
+
+  /* ===== ADMIN SETTINGS TABS + UNBOUNDED CHANNEL MANAGEMENT ===== */
+  var settingsActiveCard = null;
+  function settingsGetCards() {
+    var body=document.querySelector('#settingsOverlay .win-body'); if(!body)return [];
+    var nodes=body.children, out=[];
+    for(var i=0;i<nodes.length;i++)if(nodes[i].classList && nodes[i].classList.contains('set-card'))out.push(nodes[i]); return out;
+  }
+  function settingsTitle(card,i){var t=card.querySelector('.set-card-title');return t?t.textContent.replace(/\s+/g,' ').replace(/^\s+|\s+$/g,''):('Setting '+(i+1));}
+  function settingsInitTabs(){
+    var body=document.querySelector('#settingsOverlay .win-body');if(!body)return;
+    var cards=settingsGetCards();if(!cards.length)return;
+    var overview=document.getElementById('settingsOverviewTabs');
+    if(!overview){overview=document.createElement('div');overview.id='settingsOverviewTabs';var jump=body.querySelector('.admin-jump-bar');if(jump&&jump.parentNode)jump.parentNode.insertBefore(overview,jump);else body.insertBefore(overview,body.firstChild);}
+    var detail=document.getElementById('settingsDetailBar');
+    if(!detail){detail=document.createElement('div');detail.id='settingsDetailBar';detail.innerHTML='<button type="button" class="action-btn-sec" onclick="settingsShowOverview()">&#8592; Back to Settings</button><b id="settingsDetailTitle" style="color:#FFA24D;"></b>';overview.parentNode.insertBefore(detail,overview.nextSibling);}
+    overview.innerHTML='';
+    for(var i=0;i<cards.length;i++){
+      (function(card,idx){
+        var btn=document.createElement('button');btn.type='button';btn.className='settings-tab-card';
+        btn.innerHTML='<span>'+String(idx+1)+'. '+settingsTitle(card,idx).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span><small>OK / Click to open</small>';
+        btn.onclick=function(){settingsOpenCard(card);};overview.appendChild(btn);
+        card.className=card.className.replace(/\s*settings-active|\s*settings-hidden/g,'')+' settings-hidden';
+        if(!card.querySelector('.settings-save-row')){
+          var row=document.createElement('div');row.className='settings-save-row';
+          var save=document.createElement('button');save.type='button';save.className='action-btn';save.textContent='Save This Setting';
+          save.onclick=function(){try{if(typeof saveSettingsFromUI==='function')saveSettingsFromUI();if(typeof persistState==='function')persistState();if(typeof triggerLiveSyncAutoPush==='function')triggerLiveSyncAutoPush();showToast('Setting saved');}catch(err){showToast('Save failed: '+err.message);}};
+          row.appendChild(save);card.appendChild(row);
+        }
+      })(cards[i],i);
+    }
+    overview.style.display='flex';detail.style.display='none';settingsActiveCard=null;
+  }
+  function settingsOpenCard(card){
+    if(!card)return;var cards=settingsGetCards();
+    for(var i=0;i<cards.length;i++)cards[i].className=cards[i].className.replace(/\s*settings-active|\s*settings-hidden/g,'')+(cards[i]===card?' settings-active':' settings-hidden');
+    var ov=document.getElementById('settingsOverviewTabs'),bar=document.getElementById('settingsDetailBar');
+    if(ov)ov.style.display='none';if(bar)bar.style.display='block';
+    var title=document.getElementById('settingsDetailTitle');if(title)title.textContent=settingsTitle(card,cards.indexOf(card));
+    settingsActiveCard=card;var overlay=document.getElementById('settingsOverlay');if(overlay)overlay.scrollTop=0;
+    if(typeof navIndex!=='undefined')navIndex=0;
+  }
+  function settingsShowOverview(){
+    var cards=settingsGetCards();for(var i=0;i<cards.length;i++)cards[i].className=cards[i].className.replace(/\s*settings-active|\s*settings-hidden/g,'')+' settings-hidden';
+    var ov=document.getElementById('settingsOverviewTabs'),bar=document.getElementById('settingsDetailBar');if(ov)ov.style.display='flex';if(bar)bar.style.display='none';
+    settingsActiveCard=null;var overlay=document.getElementById('settingsOverlay');if(overlay)overlay.scrollTop=0;if(typeof navIndex!=='undefined')navIndex=0;
+  }
+  function manualClearChannelForm(){var ids=['manualChName','manualChUrl','manualChCat','manualChLang','manualChLogo','manualChNum','manualChEditIndex'];for(var i=0;i<ids.length;i++){var e=document.getElementById(ids[i]);if(e)e.value='';}var st=document.getElementById('manualChStatus');if(st)st.textContent='';}
+  function manualLoadChannel(idx){
+    var c=channels[idx];if(!c)return;
+    document.getElementById('manualChName').value=c.name||'';document.getElementById('manualChUrl').value=c.url||'';
+    document.getElementById('manualChCat').value=c.cat||'General';document.getElementById('manualChLang').value=c.lang||'';
+    document.getElementById('manualChLogo').value=c.logo||'';document.getElementById('manualChNum').value=c.num||'';
+    document.getElementById('manualChEditIndex').value=String(idx);var st=document.getElementById('manualChStatus');if(st)st.textContent='Editing channel #'+c.num;
+  }
+  function manualSaveChannel(){
+    var name=(document.getElementById('manualChName').value||'').replace(/^\s+|\s+$/g,'');
+    var url=(document.getElementById('manualChUrl').value||'').replace(/^\s+|\s+$/g,'');
+    var cat=(document.getElementById('manualChCat').value||'General').replace(/^\s+|\s+$/g,'')||'General';
+    var lang=(document.getElementById('manualChLang').value||'').replace(/^\s+|\s+$/g,'');
+    var logo=(document.getElementById('manualChLogo').value||'').replace(/^\s+|\s+$/g,'');
+    var numText=(document.getElementById('manualChNum').value||'').replace(/^\s+|\s+$/g,'');
+    var edit=document.getElementById('manualChEditIndex').value,idx=edit===''?-1:parseInt(edit,10);
+    if(!name||!url){showToast('Enter both channel name and stream URL');return;}
+    if(!/^(https?|rtmp|rtsp):\/\//i.test(url)){showToast('Stream URL must start with http, https, rtmp or rtsp');return;}
+    for(var i=0;i<channels.length;i++)if(i!==idx&&channels[i].url===url){showToast('Duplicate stream URL already exists');return;}
+    var num=numText===''?null:parseInt(numText,10);
+    if(numText!==''&&(!num||num<1||num>2147483647)){showToast('Enter a valid positive channel number');return;}
+    if(num===null){num=1;var used={};for(var u=0;u<channels.length;u++)if(u!==idx)used[channels[u].num]=true;while(used[num])num++;}
+    for(var j=0;j<channels.length;j++)if(j!==idx&&Number(channels[j].num)===num){showToast('Duplicate channel number '+num+' already exists');return;}
+    var old=idx>=0?channels[idx]:null, item=old||{now:'',next:'',res:'HD',tvgId:''};
+    item.name=name;item.url=url;item.num=num;item.cat=cat;item.lang=lang;item.logo=logo;
+    if(old)channels[idx]=item;else channels.push(item);
+    try{localStorage.setItem('dishtv_stb_channels',JSON.stringify(channels));}
+    catch(err){if(old)channels[idx]=old;else channels.pop();showToast('Storage full: channel was not saved. Export or clear browser storage.');return;}
+    if(typeof persistState==='function')persistState();if(typeof renderChannelList==='function')renderChannelList();if(typeof edRender==='function')edRender(true);if(typeof triggerLiveSyncAutoPush==='function')triggerLiveSyncAutoPush();
+    manualClearChannelForm();showToast(old?'Channel updated':'Channel added. Total: '+channels.length);if(!logo){try{advAutoFetchLogos(true);}catch(eAl){}}
+  }
+  function manualDeleteChannel(idx){
+    var c=channels[idx];if(!c)return;if(!window.confirm('Delete channel '+c.name+' (#'+c.num+')?'))return;
+    var before=channels.slice(0),wasCurrent=idx===currentChannelIndex;channels.splice(idx,1);
+    if(currentChannelIndex>=channels.length)currentChannelIndex=Math.max(0,channels.length-1);
+    try{localStorage.setItem('dishtv_stb_channels',JSON.stringify(channels));}catch(err){channels=before;showToast('Storage full: delete was not saved');return;}
+    if(wasCurrent&&channels.length&&typeof nextChannel==='function'){try{playChannel(currentChannelIndex);}catch(e){}}
+    if(typeof persistState==='function')persistState();if(typeof renderChannelList==='function')renderChannelList();if(typeof edRender==='function')edRender(true);if(typeof triggerLiveSyncAutoPush==='function')triggerLiveSyncAutoPush();showToast('Channel deleted');
+  }
+  var _dishOriginalOpenSettings=openSettings;
+  openSettings=function(){_dishOriginalOpenSettings();settingsInitTabs();settingsShowOverview();};
+  var _dishOriginalJumpToAdminSec=jumpToAdminSec;
+  jumpToAdminSec=function(secId){var sec=document.getElementById(secId);if(sec){settingsOpenCard(sec);return;}_dishOriginalJumpToAdminSec(secId);};
+  var _dishOriginalBackAction=handleBackOrExitAction;
+  handleBackOrExitAction=function(){if(isElementTrulyVisible('settingsOverlay')&&settingsActiveCard){settingsShowOverview();return true;}return _dishOriginalBackAction();};
+
+
+  // ================= ADVANCED USER REQUESTED FEATURES =================
+  var ADV_KEYS={playlists:'dishtv_adv_playlists',groups:'dishtv_adv_fav_groups',history:'dishtv_adv_history',watch:'dishtv_adv_watch',log:'dishtv_adv_log',pin:'dishtv_adv_admin_pin'};
+  function advRead(key, fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
+  function advWrite(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true;}catch(e){showToast('Storage full: export backup');return false;}}
+  function advLog(action,detail){var a=advRead(ADV_KEYS.log,[]);a.unshift({at:new Date().toLocaleString(),action:String(action),detail:String(detail||'')});if(a.length>300)a.length=300;advWrite(ADV_KEYS.log,a);}
+  function advClone(v){return JSON.parse(JSON.stringify(v));}
+  function advFmtTime(sec){sec=Math.max(0,parseInt(sec||0,10));var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),z=sec%60;return (h?h+'h ':'')+(m?m+'m ':'')+z+'s';}
+  function advCreateAutoBackup(reason){try{var data={format:'DishTV-Advanced-Backup',version:1,createdAt:new Date().toISOString(),reason:String(reason||'Automatic safety snapshot'),channels:channels,settings:stbSettings,favorites:favoritesMap,locks:lockedMap,playlists:advRead(ADV_KEYS.playlists,[]),groups:advRead(ADV_KEYS.groups,[]),history:advRead(ADV_KEYS.history,[]),watch:advRead(ADV_KEYS.watch,{}),activity:advRead(ADV_KEYS.log,[])};localStorage.setItem('dishtv_adv_auto_backup',JSON.stringify(data));return true;}catch(e){return false;}}
+  function advRestoreAutoBackup(){try{var raw=localStorage.getItem('dishtv_adv_auto_backup');if(!raw){showToast('No automatic backup found');return;}var d=JSON.parse(raw);if(!d||d.format!=='DishTV-Advanced-Backup'||!d.channels)throw new Error('Invalid');if(!confirm('Restore automatic backup from '+new Date(d.createdAt).toLocaleString()+'?'))return;channels=d.channels;stbSettings=d.settings||stbSettings;favoritesMap=d.favorites||{};lockedMap=d.locks||{};advWrite(ADV_KEYS.playlists,d.playlists||[]);advWrite(ADV_KEYS.groups,d.groups||[]);advWrite(ADV_KEYS.history,d.history||[]);advWrite(ADV_KEYS.watch,d.watch||{});localStorage.setItem('dishtv_stb_channels',JSON.stringify(channels));persistState();renderChannelList();advLog('Auto backup restored',d.reason||'');advRenderAll();showToast('Automatic backup restored');}catch(e){showToast('Automatic backup unavailable or invalid');}}
+  function advExportBackup(){var data={format:'DishTV-Advanced-Backup',version:1,createdAt:new Date().toISOString(),channels:channels,settings:stbSettings,favorites:favoritesMap,locks:lockedMap,playlists:advRead(ADV_KEYS.playlists,[]),groups:advRead(ADV_KEYS.groups,[]),history:advRead(ADV_KEYS.history,[]),watch:advRead(ADV_KEYS.watch,{}),activity:advRead(ADV_KEYS.log,[])};var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DishTV-Full-Backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1500);advLog('Backup exported','Full device backup');showToast('Backup exported');}
+  function advImportBackup(input){advCreateAutoBackup('Before restoring imported backup');var f=input&&input.files&&input.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);if(!d||d.format!=='DishTV-Advanced-Backup'||!d.channels||!d.settings)throw new Error('Invalid backup');if(!confirm('Restore backup? Current channels and settings will be replaced.'))return;channels=d.channels;stbSettings=d.settings;favoritesMap=d.favorites||{};lockedMap=d.locks||{};advWrite(ADV_KEYS.playlists,d.playlists||[]);advWrite(ADV_KEYS.groups,d.groups||[]);advWrite(ADV_KEYS.history,d.history||[]);advWrite(ADV_KEYS.watch,d.watch||{});advWrite(ADV_KEYS.log,d.activity||[]);persistState();localStorage.setItem('dishtv_stb_channels',JSON.stringify(channels));renderChannelList();advLog('Backup restored',f.name);advRenderAll();showToast('Backup restored');}catch(e){showToast('Backup invalid or unreadable');}finally{input.value='';}};rd.onerror=function(){showToast('Could not read backup file');};rd.readAsText(f);}
+  function advRenderAll(){advRenderPlaylists();advRenderGroups();advRenderHistory();advRenderLog();}
+  function advSaveCurrentPlaylist(){var name=String(document.getElementById('advPlaylistName').value||'').replace(/^\s+|\s+$/g,'')||('Playlist '+(advRead(ADV_KEYS.playlists,[]).length+1));var a=advRead(ADV_KEYS.playlists,[]);a.push({id:'pl_'+new Date().getTime(),name:name,channels:advClone(channels),createdAt:new Date().toISOString()});advWrite(ADV_KEYS.playlists,a);advLog('Playlist saved',name+' ('+channels.length+' channels)');advRenderPlaylists();showToast('Playlist saved');}
+  function advAddPlaylistUrl(){var url=String(document.getElementById('advPlaylistUrl').value||'').replace(/^\s+|\s+$/g,'');if(!/^https?:\/\//i.test(url)){showToast('Enter a valid HTTP(S) playlist URL');return;}var name=String(document.getElementById('advPlaylistName').value||'').replace(/^\s+|\s+$/g,'')||'Online Playlist';showToast('Downloading playlist...');fetchExternalText(url,20000,function(txt){try{var parsed=parseM3uRaw(String(txt||''),1000000,true);if(!parsed.length){showToast('No channels found in playlist');return;}var a=advRead(ADV_KEYS.playlists,[]);a.push({id:'pl_'+new Date().getTime(),name:name,url:url,channels:parsed,createdAt:new Date().toISOString()});advWrite(ADV_KEYS.playlists,a);advLog('Playlist added',name+' ('+parsed.length+' channels)');advRenderPlaylists();showToast('Playlist added: '+parsed.length+' channels');}catch(e){showToast('Playlist parse failed');}},function(){showToast('Download failed (CORS or URL issue)');});}
+  function advMergeChannels(existing, incoming){
+    var out=[],seen={},idx={},maxNum=100;
+    function key(ch){return String(ch.url).replace(/\s+/g,'').toLowerCase();}
+    function add(ch,isNew){
+      if(!ch||!ch.url)return;var k=key(ch);
+      if(seen[k]){
+        // Already a permanent channel: keep it (and its number), only fill in details it is missing
+        if(isNew){var cur=out[idx[k]];if(cur){var f=['logo','tvgId','lang','rawGroup'];for(var q=0;q<f.length;q++){if(!cur[f[q]]&&ch[f[q]])cur[f[q]]=ch[f[q]];}}}
+        return;
+      }
+      seen[k]=true;var copy=advClone(ch);var n=parseInt(copy.num,10);
+      if(isNew){copy.num=0;}   // new channels never steal an existing number; numbers are assigned below
+      else if(isFinite(n)&&n>maxNum)maxNum=n;
+      idx[k]=out.length;out.push(copy);
+    }
+    for(var i=0;i<(existing||[]).length;i++)add(existing[i],false);
+    for(var j=0;j<(incoming||[]).length;j++)add(incoming[j],true);
+    // resolve duplicate numbers among existing + give new channels the next free number
+    var used={};
+    for(var m=0;m<out.length;m++){var nn=parseInt(out[m].num,10);if(nn>0&&!used[nn]){used[nn]=true;out[m].num=nn;}else out[m].num=0;}
+    for(var k2=0;k2<out.length;k2++){if(!out[k2].num){maxNum++;while(used[maxNum])maxNum++;out[k2].num=maxNum;used[maxNum]=true;}}
+    return out;
+  }
+  function advRunDailyMaintenance(){
+    function p2(n){n=String(n);return n.length<2?'0'+n:n;}
+    var d=new Date(),today=d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+    var last=null;try{last=localStorage.getItem('dishtv_adv_daily_maintenance');}catch(e0){}
+    if(last===today)return;
+    try{localStorage.setItem('dishtv_adv_daily_maintenance',today);}catch(e1){}
+    if(channels&&channels.length){advCreateAutoBackup('Daily automatic backup');}
+    function afterScan(){
+      if(channels&&channels.length){setTimeout(function(){try{advCheckLinks();}catch(e){}},2500);}
+      advLog('Daily auto maintenance','Backup saved; playlist re-scanned; link check started');
+    }
+    // Daily AutoScan: re-fetch the saved M3U playlist silently and MERGE new channels (existing/permanent channels are kept)
+    if(stbSettings&&stbSettings.m3uUrl&&typeof fetchM3uPlaylist==='function'){
+      var before=channels?channels.length:0;
+      try{
+        fetchM3uPlaylist(stbSettings.m3uUrl,true,function(total){
+          try{ if(total>before)showToast('Daily scan: '+(total-before)+' new channels added'); renderChannelList(); }catch(e2){}
+          afterScan();
+        });
+      }catch(e3){afterScan();}
+    } else { afterScan(); }
+  }
+  function advActivatePlaylist(id){advCreateAutoBackup('Before loading another playlist');var a=advRead(ADV_KEYS.playlists,[]),p=null;for(var i=0;i<a.length;i++)if(a[i].id===id)p=a[i];if(!p||!p.channels)return;if(!confirm('Load '+p.name+'? Its channels will be added to your current list (existing channels are kept).'))return;channels=advMergeChannels(channels,p.channels);if(stbSettings.autoChannelNumbers!==false)assignPreservingChannelNumbers(channels);currentChannelIndex=0;try{localStorage.setItem('dishtv_stb_channels',JSON.stringify(channels));}catch(e){}renderChannelList();advLog('Playlist activated',p.name);showToast('Playlist loaded: '+channels.length);if(channels.length)tuneToChannelIndex(0,true);}
+  function advDeletePlaylist(id){advCreateAutoBackup('Before deleting a saved playlist');var a=advRead(ADV_KEYS.playlists,[]).filter(function(x){return x.id!==id;});advWrite(ADV_KEYS.playlists,a);advLog('Playlist deleted',id);advRenderPlaylists();}
+  function advRenderPlaylists(){var el=document.getElementById('advPlaylistList');if(!el)return;var a=advRead(ADV_KEYS.playlists,[]),h='';for(var i=0;i<a.length;i++)h+='<div style="padding:6px;border-bottom:1px solid #444">'+esc(a[i].name)+' ('+(a[i].channels||[]).length+') <button class="action-btn-sec" onclick="advActivatePlaylist(\''+a[i].id+'\')">Load</button> <button class="action-btn-danger" onclick="advDeletePlaylist(\''+a[i].id+'\')">Delete</button></div>';el.innerHTML=h||'No saved playlists yet.';}
+  function advCreateGroup(){var n=String(document.getElementById('advGroupName').value||'').replace(/^\s+|\s+$/g,'');if(!n){showToast('Enter group name');return;}var a=advRead(ADV_KEYS.groups,[]);for(var i=0;i<a.length;i++)if(a[i].name.toLowerCase()===n.toLowerCase()){showToast('Group already exists');return;}a.push({id:'fg_'+new Date().getTime(),name:n,nums:[]});advWrite(ADV_KEYS.groups,a);advLog('Favourite group created',n);document.getElementById('advGroupName').value='';advRenderGroups();}
+  function advAddCurrentToGroup(){if(!channels[currentChannelIndex]){showToast('No current channel');return;}var a=advRead(ADV_KEYS.groups,[]);if(!a.length){showToast('Create a favourite group first');return;}var n=prompt('Enter favourite group name:\n'+a.map(function(x){return x.name;}).join(', '),a[0].name);if(!n)return;var g=null;for(var i=0;i<a.length;i++)if(a[i].name.toLowerCase()===n.toLowerCase())g=a[i];if(!g){showToast('Group not found');return;}var num=channels[currentChannelIndex].num;if(g.nums.indexOf(num)<0)g.nums.push(num);advWrite(ADV_KEYS.groups,a);advLog('Channel added to group',channels[currentChannelIndex].name+' → '+g.name);advRenderGroups();showToast('Added to '+g.name);}
+  function advRenderGroups(){var el=document.getElementById('advGroupList');if(!el)return;var a=advRead(ADV_KEYS.groups,[]),h='';for(var i=0;i<a.length;i++)h+='<div style="padding:6px;border-bottom:1px solid #444"><b>'+esc(a[i].name)+'</b> ('+(a[i].nums||[]).length+') <button class="action-btn-sec" onclick="advShowGroup(\''+a[i].id+'\')">View</button> <button class="action-btn-danger" onclick="advDeleteGroup(\''+a[i].id+'\')">Delete</button></div>';el.innerHTML=h||'No groups created.';}
+  function advShowGroup(id){var a=advRead(ADV_KEYS.groups,[]),g=null;for(var i=0;i<a.length;i++)if(a[i].id===id)g=a[i];if(!g)return;var el=document.getElementById('advGroupList'),h='<div style="padding:8px;border:1px solid #EC7A2B;margin-top:6px"><b>'+esc(g.name)+'</b>';var found=0;for(var j=0;j<g.nums.length;j++){for(var k=0;k<channels.length;k++)if(String(channels[k].num)===String(g.nums[j])){found++;h+='<div style="padding:5px;border-bottom:1px solid #444">'+esc(channels[k].name)+' (#'+channels[k].num+') <button class="action-btn-sec" onclick="advTuneGroupChannel('+k+')">Play</button></div>';}}h+=(found?'':'<p>No matching channels in active playlist.</p>')+'</div>';if(el)el.insertAdjacentHTML('beforeend',h);}
+  function advTuneGroupChannel(idx){if(channels[idx]){closeAllOverlays();tuneToChannelIndex(idx,true);advLog('Favourite group channel played',channels[idx].name);}}
+  function advDeleteGroup(id){if(!confirm('Delete this favourite group?'))return;advWrite(ADV_KEYS.groups,advRead(ADV_KEYS.groups,[]).filter(function(x){return x.id!==id;}));advLog('Favourite group deleted',id);advRenderGroups();}
+  function advRecordPlay(ch){if(!ch)return;var h=advRead(ADV_KEYS.history,[]);h.unshift({num:ch.num,name:ch.name,url:ch.url,at:new Date().toISOString()});if(h.length>100)h.length=100;advWrite(ADV_KEYS.history,h);advLog('Channel played',ch.name+' ('+ch.num+')');}
+  function advRenderHistory(){var el=document.getElementById('advHistoryList');if(!el)return;var h=advRead(ADV_KEYS.history,[]),w=advRead(ADV_KEYS.watch,{}),out='';for(var i=0;i<Math.min(h.length,15);i++){var k=String(h[i].num);out+='<div style="padding:4px;border-bottom:1px solid #444">'+esc(h[i].name)+' — '+new Date(h[i].at).toLocaleString()+' | Watched '+advFmtTime(w[k]||0)+'</div>';}el.innerHTML=out||'No viewing history yet.';}
+  function advClearHistory(){if(!confirm('Clear viewing history and watch time?'))return;advWrite(ADV_KEYS.history,[]);advWrite(ADV_KEYS.watch,{});advLog('History cleared','');advRenderHistory();}
+  function advRenderLog(){var el=document.getElementById('advLogList');if(!el)return;var a=advRead(ADV_KEYS.log,[]),h='';for(var i=0;i<Math.min(a.length,25);i++)h+='<div style="padding:3px;border-bottom:1px solid #444">'+esc(a[i].at)+' — <b>'+esc(a[i].action)+'</b> '+esc(a[i].detail)+'</div>';el.innerHTML=h||'No activity recorded.';}
+  function advClearLog(){if(!confirm('Clear admin activity log?'))return;advWrite(ADV_KEYS.log,[]);advRenderLog();}
+  function advChangePin(){var p=String(document.getElementById('advNewPin').value||'');if(!/^\d{4,8}$/.test(p)){showToast('PIN must be 4–8 digits');return;}advWrite(ADV_KEYS.pin,p);document.getElementById('advNewPin').value='';advLog('Admin PIN changed','');showToast('Admin PIN changed');}
+  function advAutoFetchLogos(quiet){
+    var missing=[];for(var i=0;i<channels.length;i++)if(!channels[i].logo)missing.push(channels[i]);
+    if(!missing.length){if(!quiet)showToast('All channels already have logos');return;}
+    var st=document.getElementById('advLogoStatus');if(st)st.innerHTML=' Fetching IPTV-org logo index...';
+    fetchExternalText('https://iptv-org.github.io/api/logos.json',20000,function(txt){
+      try{
+        var logos=JSON.parse(txt),byId={},byName={},added=0,k;
+        for(k=0;k<logos.length;k++){
+          var cid=String(logos[k].channel||''),u=logos[k].url||'';if(!cid||!u)continue;
+          if(!byId[cid])byId[cid]=u;
+          var nk=normalizeKey(cid.split('.')[0]);if(nk&&!byName[nk])byName[nk]=u;
+        }
+        for(var j=0;j<missing.length;j++){
+          var m=missing[j],best='';
+          if(m.tvgId&&byId[m.tvgId])best=byId[m.tvgId];
+          if(!best){var t1=normalizeKey(String(m.name||'').replace(/\b(HD|SD|LIVE)\b/ig,''));if(t1&&byName[t1])best=byName[t1];}
+          if(!best){var t2=normalizeKey(m.name);if(t2&&byName[t2])best=byName[t2];}
+          if(best){m.logo=best;added++;}
+        }
+        try{localStorage.setItem('dishtv_stb_channels',JSON.stringify(channels));}catch(e){}
+        renderChannelList();try{edRender(false);}catch(e3){}
+        advLog('Logo auto-fetch',added+' logos added');
+        if(st)st.innerHTML=' '+added+' logos found; '+(missing.length-added)+' unmatched.';
+        if(!quiet||added)showToast(added+' logos found');
+      }catch(e){if(st)st.innerHTML=' Logo index could not be parsed.';}
+    },function(){if(st)st.innerHTML=' Logo index unavailable (network/CORS).';});
+  }
+  function advCheckLinks(){var el=document.getElementById('advLinkStatus');if(!el)return;var list=channels.slice(0),i=0,ok=0,bad=0,unknown=0;el.innerHTML='Scanning '+list.length+' links...';function step(){var end=Math.min(i+4,list.length);var batch=list.slice(i,end);if(!batch.length){el.innerHTML='Scan complete: '+ok+' reachable, '+bad+' failed, '+unknown+' unknown/CORS. Failed checks may be temporary.';advLog('Broken-link scan',ok+' reachable, '+bad+' failed, '+unknown+' unknown');return;}var pending=batch.length;function done(){pending--;if(pending<=0){i=end;el.innerHTML='Checked '+i+'/'+list.length+'...';setTimeout(step,120);}}for(var j=0;j<batch.length;j++)(function(ch){var settled=false;function finish(status){if(settled)return;settled=true;if(status==='ok')ok++;else if(status==='bad')bad++;else unknown++;done();}try{var ctl=window.AbortController?new AbortController():null;var timer=setTimeout(function(){try{if(ctl)ctl.abort();}catch(e){}finish('unknown');},6500);fetch(ch.url,{method:'HEAD',mode:'cors',signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(timer);finish(r.ok?'ok':'bad');}).catch(function(){clearTimeout(timer);finish('unknown');});}catch(e){finish('unknown');}})(batch[j]);}step();}
+  function advRunDiagnostics(){var el=document.getElementById('advDiagResult');if(!el)return;var v=document.getElementById('tvVideo'),start=(new Date()).getTime(),url='https://speed.cloudflare.com/__down?bytes=1000000&cache='+start;el.innerHTML='Testing network download...';fetch(url,{cache:'no-store'}).then(function(r){return r.blob();}).then(function(b){var sec=Math.max(.1,((new Date()).getTime()-start)/1000),mbps=(b.size*8/sec/1000000).toFixed(2);var ready=v?v.readyState:0,net=v?v.networkState:0,buf='0';try{if(v&&v.buffered.length)buf=((v.buffered.end(v.buffered.length-1)-v.currentTime).toFixed(1));}catch(e){}el.innerHTML='Download test: '+mbps+' Mbps (approx.)<br>Player readyState: '+ready+' | networkState: '+net+'<br>Buffered ahead: '+buf+' sec<br>Channels: '+channels.length+' | Screen: '+layoutW()+' × '+layoutH();advLog('Diagnostics run',mbps+' Mbps; player readyState '+ready);}).catch(function(){var ready=v?v.readyState:0,net=v?v.networkState:0;el.innerHTML='Speed test blocked/unavailable by network or CORS.<br>Player readyState: '+ready+' | networkState: '+net+'<br>Channels: '+channels.length+' | Screen: '+layoutW()+' × '+layoutH();advLog('Diagnostics run','Speed test unavailable');});}
+  // Record play start and watch-time while the stream is actually playing.
+  (function(){var lastNum='';var _tick=function(){try{var v=document.getElementById('tvVideo'),ch=channels[currentChannelIndex];if(v&&ch&&!v.paused&&!v.ended){var w=advRead(ADV_KEYS.watch,{}),k=String(ch.num);w[k]=(w[k]||0)+10;advWrite(ADV_KEYS.watch,w);}}catch(e){}};setInterval(_tick,10000);var v=document.getElementById('tvVideo');if(v){v.addEventListener('playing',function(){var ch=channels[currentChannelIndex];if(ch){var key=String(ch.num)+'|'+String(ch.url);if(lastNum!==key){lastNum=key;advRecordPlay(ch);}}});}})();
+  window.addEventListener('beforeunload',function(){advCreateAutoBackup('Automatic exit snapshot');});
+  // Guard Admin Dashboard with a local PIN. First-use PIN is 0000; change it after setup.
+  var _advOriginalOpenSettings=openSettings;
+  openSettings=function(){var pin=advRead(ADV_KEYS.pin,'0000'),entered=prompt('Admin PIN required');if(entered===null)return;if(String(entered)!==String(pin)){showToast('Incorrect Admin PIN');advLog('Admin access denied','Wrong PIN');return;}advLog('Admin access','Dashboard opened');_advOriginalOpenSettings();setTimeout(advRenderAll,80);};
+  var _advOriginalSaveSettings=saveSettingsFromUI;
+  saveSettingsFromUI=function(){_advOriginalSaveSettings();advLog('Settings saved','Admin settings updated');};
+  var _advManualSave=manualSaveChannel;manualSaveChannel=function(){var edit=document.getElementById('manualChEditIndex'),wasEdit=edit&&edit.value!=='';var nm=document.getElementById('manualChName');var name=nm?nm.value:'';_advManualSave();advLog(wasEdit?'Channel updated':'Channel added',name);};
+  var _advManualDelete=manualDeleteChannel;manualDeleteChannel=function(idx){var c=channels[idx];_advManualDelete(idx);if(c)advLog('Channel deleted',c.name+' (#'+c.num+')');};
+  // expose feature panel via existing settings section navigation
+  try{var bar=document.querySelector('#settingsOverlay .admin-jump-bar');if(bar){var b=document.createElement('button');b.className='admin-jump-btn';b.innerHTML='8. Advanced Tools';b.onclick=function(){jumpToAdminSec('secAdvancedTools');};bar.appendChild(b);}}catch(eAdv){}
+
+
+/* ===== Simple 3-level settings: Home > Category > One setting ===== */
+(function(){
+  var cleanMap = [
+    {id:'channels', title:'Channel Setup', desc:'Languages, channel numbers, categories and channel filtering.', items:['secLangMgmt','secChannelEditor','secCatMerge','secStreamFilter']},
+    {id:'playlists', title:'Playlists & TV Guide', desc:'Import M3U playlists, manage playlist sources and EPG.', items:['secPlaylistEpg','secFeedSetup']},
+    {id:'display', title:'Display & Navigation', desc:'Control the on-screen navigation bar, audio, display and fullscreen.', items:['secBottomNav','secAudioDisplay']},
+    {id:'sync', title:'Cloud Sync', desc:'Firebase connection and live-sync settings.', items:['secLiveSync']},
+    {id:'tools', title:'Backup, Security & Tools', desc:'Backup and restore, favourites, history, diagnostics and admin tools.', items:['secAdvancedTools']},
+    {id:'system', title:'System & Control', desc:'Remote key test, parental control and factory reset.', items:['secRemoteTest','secParental','secSystemReset']}
+  ];
+  var cleanState = {page:'home', category:null, section:null};
+  var cleanLabels = {
+    secLangMgmt:'Language Management',
+    secChannelEditor:'Channel Numbers & Manual Editor',
+    secCatMerge:'Categories & Folders',
+    secStreamFilter:'Channel Filtering',
+    secPlaylistEpg:'Playlist Import & EPG',
+    secBottomNav:'Navigation Bar',
+    secLiveSync:'Cloud Sync',
+    secAdvancedTools:'Backup & Advanced Tools',
+    secRemoteTest:'Remote Key Test',
+    secAudioDisplay:'Audio, Display & Fullscreen',
+    secParental:'Parental Control',
+    secFeedSetup:'Playlist M3U & EPG Feed Setup',
+    secSystemReset:'System Reset'
+  };
+  function cleanEl(id){ return document.getElementById(id); }
+  function cleanCards(){
+    var ids=[];
+    for(var i=0;i<cleanMap.length;i++) for(var j=0;j<cleanMap[i].items.length;j++) ids.push(cleanMap[i].items[j]);
+    var out=[];
+    for(var k=0;k<ids.length;k++){var el=cleanEl(ids[k]);if(el)out.push(el);}
+    return out;
+  }
+  function cleanTitle(id){
+    var el=cleanEl(id), t=el?el.querySelector('.set-card-title'):null;
+    var v=t?(t.textContent||'').replace(/^\s*\d+[\.\)]\s*/,'').trim():(cleanLabels[id]||id);
+    return v.replace(/\s+/g,' ');
+  }
+  function cleanEnsure(){
+    var ov=cleanEl('settingsOverlay');
+    if(!ov)return false;
+    var body=ov.querySelector('.win-body');
+    if(!body)return false;
+    if(cleanEl('settingsCleanHome'))return true;
+    var first=cleanEl('secLangMgmt');
+    if(!first)return false;
+    var home=document.createElement('div');home.id='settingsCleanHome';
+    var category=document.createElement('div');category.id='settingsCleanCategory';category.style.display='none';
+    var detail=document.createElement('div');detail.id='settingsCleanDetail';detail.style.display='none';
+    home.innerHTML='<div class="clean-settings-intro">Choose one section below. Related controls are grouped together, so the screen stays simple and easy to navigate.</div><div class="clean-settings-grid" id="settingsCleanGrid"></div>';
+    category.innerHTML='<div class="clean-settings-top"><button type="button" class="action-btn-sec clean-settings-back" id="settingsCleanBackHome">← All Settings</button><div class="clean-crumb" id="settingsCleanCategoryTitle"></div></div><div class="clean-settings-intro" id="settingsCleanCategoryDesc"></div><div class="clean-settings-list" id="settingsCleanItems"></div>';
+    detail.innerHTML='<div class="clean-settings-top"><button type="button" class="action-btn-sec clean-settings-back" id="settingsCleanBackCategory">← Back</button><div class="clean-crumb" id="settingsCleanDetailTitle"></div></div>';
+    body.insertBefore(home,first);
+    body.insertBefore(category,first);
+    body.insertBefore(detail,first);
+    cleanEl('settingsCleanBackHome').onclick=function(){cleanShowHome();};
+    cleanEl('settingsCleanBackCategory').onclick=function(){cleanShowCategory(cleanState.category);};
+    var grid=cleanEl('settingsCleanGrid');
+    for(var i=0;i<cleanMap.length;i++){
+      (function(c){
+        var b=document.createElement('button');b.type='button';b.className='clean-settings-tile';
+        b.innerHTML='<strong>'+c.title+'</strong><small>'+c.desc+'</small>';
+        b.onclick=function(){cleanShowCategory(c.id);};
+        grid.appendChild(b);
+      })(cleanMap[i]);
+    }
+    return true;
+  }
+  function cleanHideCards(){
+    var cards=cleanCards();
+    for(var i=0;i<cards.length;i++){cards[i].classList.remove('clean-card-active');cards[i].classList.add('clean-card-hidden');}
+  }
+  function cleanShowHome(){
+    if(!cleanEnsure())return;
+    cleanState={page:'home',category:null,section:null};
+    cleanEl('settingsCleanHome').style.display='block';
+    cleanEl('settingsCleanCategory').style.display='none';
+    cleanEl('settingsCleanDetail').style.display='none';
+    cleanHideCards();
+    var ov=cleanEl('settingsOverlay'); if(ov)ov.scrollTop=0;
+  }
+  function cleanShowCategory(id){
+    if(!cleanEnsure())return;
+    var c=null;for(var i=0;i<cleanMap.length;i++)if(cleanMap[i].id===id)c=cleanMap[i];
+    if(!c)return;
+    cleanState={page:'category',category:id,section:null};
+    cleanEl('settingsCleanHome').style.display='none';
+    cleanEl('settingsCleanCategory').style.display='block';
+    cleanEl('settingsCleanDetail').style.display='none';
+    cleanEl('settingsCleanCategoryTitle').textContent=c.title;
+    cleanEl('settingsCleanCategoryDesc').textContent=c.desc+' Select the setting you want to open.';
+    var list=cleanEl('settingsCleanItems');list.innerHTML='';
+    cleanHideCards();
+    for(var j=0;j<c.items.length;j++){
+      (function(sectionId){
+        var b=document.createElement('button');b.type='button';b.className='clean-settings-item';
+        b.innerHTML='<strong>'+cleanTitle(sectionId)+'</strong><small>Open this setting</small>';
+        b.onclick=function(){cleanShowDetail(sectionId);};
+        list.appendChild(b);
+      })(c.items[j]);
+    }
+    var ov=cleanEl('settingsOverlay');if(ov)ov.scrollTop=0;
+  }
+  function cleanShowDetail(sectionId){
+    if(!cleanEnsure())return;
+    var card=cleanEl(sectionId);if(!card)return;
+    cleanState.page='detail';cleanState.section=sectionId;
+    cleanEl('settingsCleanHome').style.display='none';
+    cleanEl('settingsCleanCategory').style.display='none';
+    cleanEl('settingsCleanDetail').style.display='block';
+    cleanEl('settingsCleanDetailTitle').textContent=cleanTitle(sectionId);
+    cleanHideCards();
+    card.classList.remove('clean-card-hidden');card.classList.add('clean-card-active');
+    var ov=cleanEl('settingsOverlay');if(ov)ov.scrollTop=0;
+  }
+  window.dishSettingsGoBack=function(){
+    if(cleanState.page==='detail'){cleanShowCategory(cleanState.category);return true;}
+    if(cleanState.page==='category'){cleanShowHome();return true;}
+    return false;
+  };
+  var oldOpenSettings=openSettings;
+  openSettings=function(){
+    oldOpenSettings();
+    if(cleanEnsure())cleanShowHome();
+  };
+  var oldBackHandler=handleBackOrExitAction;
+  handleBackOrExitAction=function(){
+    var tag=document.activeElement&&document.activeElement.tagName?document.activeElement.tagName.toUpperCase():'';
+    if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return oldBackHandler();
+    if(cleanEl('settingsOverlay')&&cleanEl('settingsOverlay').style.display==='block'&&dishSettingsGoBack())return true;
+    return oldBackHandler();
+  };
+  // Ensure the initial state is tidy if the settings overlay is opened by another route.
+  document.addEventListener('DOMContentLoaded',function(){cleanEnsure();cleanShowHome();});
+})();
+
 </script>
 </body>
 </html>
