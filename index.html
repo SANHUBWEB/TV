@@ -1449,6 +1449,7 @@
         <button class="admin-jump-btn" onclick="jumpToAdminSec('secLiveSync')">5. Live Sync (Firebase)</button>
         <button class="admin-jump-btn" onclick="jumpToAdminSec('secBottomNav')">6. Bottom Navigation</button>
         <button class="admin-jump-btn" onclick="jumpToAdminSec('secPlaylistEpg')">7. M3U &amp; EPG</button>
+        <button class="admin-jump-btn" onclick="jumpToAdminSec('secListManager')">8. Export / Import / Delete</button>
       </div>
 
       <!-- SECTION 1: LANGUAGE MANAGEMENT -->
@@ -1520,6 +1521,11 @@
         <button class="action-btn" onclick="edSave()">Save Channel Changes</button>
         <button class="action-btn-sec" onclick="edDiscard()">Discard</button>
         <button class="action-btn-sec" onclick="sortChannelsByNumber()">Sort List by Channel #</button>
+        <div style="margin-top:8px;">
+          <button class="action-btn-sec" onclick="edSelectShown(true)">Select All Shown</button>
+          <button class="action-btn-sec" onclick="edSelectShown(false)">Clear Selection</button>
+          <button class="action-btn-danger" onclick="edDeleteSelected()">Delete Selected (<span id="edSelCount">0</span>)</button>
+        </div>
         <div id="edList" style="margin-top:8px;"></div>
         <button class="action-btn-sec" id="edMoreBtn" onclick="edMore()" style="display:none;">Show More Channels</button>
         <div style="margin-top:6px;">
@@ -1694,6 +1700,57 @@
           <button class="action-btn-sec" onclick="document.getElementById('impText').value=''">Clear</button>
         </div>
         <div class="ed-status" id="impStatus"></div>
+      </div>
+
+      <!-- SECTION: CHANNEL LIST MANAGER -->
+      <div class="set-card" id="secListManager">
+        <div class="set-card-title">Channel List Export / Import &amp; Bulk Delete</div>
+        <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">Poori channel list download karo (M3U / JSON / CSV), file se wapas import karo, ya ek saath bahut saare channels delete karo. Delete se pehle automatic backup ban jata hai.</div>
+
+        <div class="set-row">
+          <label class="set-label">Export scope:</label>
+          <select id="lmScope" class="set-select">
+            <option value="all">All channels</option>
+            <option value="editor">Only channels shown in editor filter/search</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <button class="action-btn" onclick="lmExport('m3u')">Download M3U</button>
+          <button class="action-btn" onclick="lmExport('json')">Download JSON (numbers + category + language)</button>
+          <button class="action-btn-sec" onclick="lmExport('csv')">Download CSV (Excel)</button>
+        </div>
+        <textarea id="lmOut" class="set-input" style="display:none; height:90px;" readonly></textarea>
+
+        <div class="set-row" style="margin-top:8px; border-top:1px solid #2e2e2e; padding-top:8px;">
+          <label class="set-label">Import mode:</label>
+          <select id="lmMode" class="set-select">
+            <option value="merge">Add new channels only (skip same URL)</option>
+            <option value="update">Add new + update existing (name / category / language / logo by URL)</option>
+            <option value="replace">Replace all my channels</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <label class="set-label">Import from file (.json / .csv / .m3u / .m3u8 / .txt):</label>
+          <input type="file" id="lmFile" class="set-input" accept=".json,.csv,.m3u,.m3u8,.txt,application/json,text/csv,text/plain" onchange="lmImportFile(this)">
+        </div>
+        <div class="set-row">
+          <label class="set-label">Or paste JSON / CSV here:</label>
+          <textarea id="lmText" class="set-input" placeholder='[{"num":101,"name":"Channel","url":"https://...m3u8","cat":"News","lang":"Hindi"}]'></textarea>
+          <button class="action-btn" onclick="lmImportText()">Import Pasted List</button>
+        </div>
+
+        <div class="set-row" style="margin-top:8px; border-top:1px solid #2e2e2e; padding-top:8px;">
+          <label class="set-label">Bulk delete:</label>
+          <select id="lmDelCat" class="set-select"></select>
+          <button class="action-btn-danger" onclick="lmDeleteByCategory()">Delete This Category</button>
+          <select id="lmDelLang" class="set-select" style="margin-top:6px;"></select>
+          <button class="action-btn-danger" onclick="lmDeleteByLanguage()">Delete This Language</button>
+          <div style="margin-top:6px;">
+            <button class="action-btn-danger" onclick="lmDeleteDead()">Delete Dead / Not-working Channels</button>
+            <button class="action-btn-danger" onclick="lmDeleteAll()">Delete ALL Channels</button>
+          </div>
+        </div>
+        <div class="ed-status" id="lmStatus"></div>
       </div>
 
       <!-- Remote key test -->
@@ -5171,6 +5228,7 @@
       var isDup = !!dups[curNum];
       html += '<div class="ed-row' + (pe ? ' chg' : '') + (isDup ? ' dup-num' : '') + '" id="edRow_' + idx + '">';
       html += '<div class="ed-name">' +
+        '<input type="checkbox" class="ed-chk" style="width:20px;height:20px;vertical-align:middle;margin-right:6px;"' + (edSel[c.url] ? ' checked' : '') + ' onclick="edToggleSel(' + idx + ',this.checked)">' +
         '<input type="number" min="1" class="ed-num-inp" value="' + curNum + '" onchange="edSet(' + idx + ',\'num\',this.value)">' +
         esc(c.name) + '</div>';
       html += '<select class="set-select ed-sel" onchange="edSet(' + idx + ',\'cat\',this.value)">' + edCatOptions(curCat) + '</select>';
@@ -5731,7 +5789,7 @@
   }
 
   function impRun(text) {
-    text = String(text || '').replace(/\r/g, '');
+    text = String(text || '').replace(/\r/g, '').replace(/\\n(?=#EXT|https?:|rtmp:|rtsp:)/g, '\n');
     if (text.indexOf('#EXTINF') === -1) text = impPlainToM3u(text);
     var parsed = parseM3uRaw(text, 3000, true);
     if (!parsed.length) { impStatus('No valid channels found. Check M3U or "Name,URL" format.'); showToast('No channels found'); return; }
@@ -6704,7 +6762,7 @@
 /* ===== Simple 3-level settings: Home > Category > One setting ===== */
 (function(){
   var cleanMap = [
-    {id:'channels', title:'Channel Setup', desc:'Languages, channel numbers, categories and channel filtering.', items:['secLangMgmt','secChannelEditor','secCatMerge','secStreamFilter']},
+    {id:'channels', title:'Channel Setup', desc:'Languages, channel numbers, categories and channel filtering.', items:['secLangMgmt','secChannelEditor','secListManager','secCatMerge','secStreamFilter']},
     {id:'playlists', title:'Playlists & TV Guide', desc:'Import M3U playlists, manage playlist sources and EPG.', items:['secPlaylistEpg','secFeedSetup']},
     {id:'display', title:'Display & Navigation', desc:'Control the on-screen navigation bar, audio, display and fullscreen.', items:['secBottomNav','secAudioDisplay']},
     {id:'sync', title:'Cloud Sync', desc:'Firebase connection and live-sync settings.', items:['secLiveSync']},
@@ -6715,6 +6773,7 @@
   var cleanLabels = {
     secLangMgmt:'Language Management',
     secChannelEditor:'Channel Numbers & Manual Editor',
+    secListManager:'Channel List Export / Import & Bulk Delete',
     secCatMerge:'Categories & Folders',
     secStreamFilter:'Channel Filtering',
     secPlaylistEpg:'Playlist Import & EPG',
@@ -6838,6 +6897,229 @@
   document.addEventListener('DOMContentLoaded',function(){cleanEnsure();cleanShowHome();});
 })();
 
+</script>
+
+<script type="text/javascript">
+/* ===== Channel List Manager: export / import / bulk delete / multi-select ===== */
+var edSel = {};
+function edSelCountNow(){var n=0,k;for(k in edSel)if(edSel.hasOwnProperty(k)&&edSel[k])n++;return n;}
+function edUpdateSelBtn(){var e=document.getElementById('edSelCount');if(e)e.innerHTML=String(edSelCountNow());}
+function edToggleSel(idx,on){var c=channels[idx];if(!c)return;if(on)edSel[c.url]=true;else delete edSel[c.url];edUpdateSelBtn();}
+function edSelectShown(on){
+  var shown=Math.min(edMatches.length,edLimit),i;
+  for(i=0;i<shown;i++){var c=channels[edMatches[i]];if(!c)continue;if(on)edSel[c.url]=true;else delete edSel[c.url];}
+  if(!on)edSel={};
+  edRender(false);edUpdateSelBtn();
+}
+(function(){var o=edRender;edRender=function(r){o(r);edUpdateSelBtn();};})();
+
+function lmStatus(msg){var e=document.getElementById('lmStatus');if(e)e.innerHTML=msg;}
+function lmEsc(s){return String(s==null?'':s);}
+
+function lmApplyDelete(test,label,confirmText){
+  var victims=[],i;
+  for(i=0;i<channels.length;i++)if(test(channels[i]))victims.push(channels[i]);
+  if(!victims.length){showToast('No matching channels');lmStatus('No matching channels found.');return;}
+  if(!window.confirm((confirmText||('Delete '+victims.length+' channels?'))+'\n\n'+victims.length+' channel(s) will be removed. An automatic backup is created first.'))return;
+  try{advCreateAutoBackup('Before bulk delete: '+label);}catch(e0){}
+  var before=channels.slice(0),curUrl=channels[currentChannelIndex]?channels[currentChannelIndex].url:'';
+  var kept=[];
+  for(i=0;i<channels.length;i++)if(!test(channels[i]))kept.push(channels[i]);
+  var gone={};for(i=0;i<victims.length;i++)gone[victims[i].num]=true;
+  channels=kept;
+  try{localStorage.setItem('dishtv_stb_channels',JSON.stringify(channels));}
+  catch(err){channels=before;showToast('Storage error: delete not saved');return;}
+  var n;for(n in gone)if(gone.hasOwnProperty(n)){delete favoritesMap[n];delete lockedMap[n];}
+  var stillThere=false;currentChannelIndex=0;
+  for(i=0;i<channels.length;i++)if(channels[i].url===curUrl){currentChannelIndex=i;stillThere=true;break;}
+  edPending={};edSel={};
+  try{persistState();}catch(e1){}
+  try{renderChannelList();}catch(e2){}
+  try{renderLangPicker();}catch(e3){}
+  edRender(true);lmFillDeleteLists();
+  try{triggerLiveSyncAutoPush();}catch(e4){}
+  try{advLog('Bulk delete',label+' ('+victims.length+' channels)');}catch(e5){}
+  if(!stillThere&&channels.length){try{tuneToChannelIndex(0,true);}catch(e6){}}
+  lmStatus('Deleted '+victims.length+' channel(s). Remaining: '+channels.length+'. (Restore possible via Restore Auto Backup)');
+  showToast('Deleted '+victims.length+' channels');
+}
+function edDeleteSelected(){
+  var cnt=edSelCountNow();if(!cnt){showToast('Select channels first (checkbox)');return;}
+  lmApplyDelete(function(c){return !!edSel[c.url];},'selected channels','Delete the '+cnt+' selected channels?');
+}
+function lmDeleteByCategory(){
+  var v=document.getElementById('lmDelCat').value;if(!v){showToast('Choose a category');return;}
+  lmApplyDelete(function(c){return c.cat===v;},'category '+v,'Delete ALL channels in category "'+v+'"?');
+}
+function lmDeleteByLanguage(){
+  var v=document.getElementById('lmDelLang').value;if(!v){showToast('Choose a language');return;}
+  lmApplyDelete(function(c){return (c.lang||getChLang(c)||'')===v;},'language '+v,'Delete ALL channels in language "'+v+'"?');
+}
+function lmDeleteDead(){
+  lmApplyDelete(function(c){return !!deadChannelsMap[c.url];},'dead channels','Delete all channels marked dead / not working?');
+}
+function lmDeleteAll(){
+  if(!channels.length){showToast('List already empty');return;}
+  if(!window.confirm('Really delete EVERY channel ('+channels.length+')?'))return;
+  lmApplyDelete(function(){return true;},'all channels','Last warning: delete ALL channels?');
+}
+function lmFillDeleteLists(){
+  var cs={},ls={},i,c,k,h='<option value="">- Select category -</option>',h2='<option value="">- Select language -</option>';
+  for(i=0;i<channels.length;i++){c=channels[i];cs[c.cat||'General']=(cs[c.cat||'General']||0)+1;var l=c.lang||(typeof getChLang==='function'?getChLang(c):'')||'Unknown';ls[l]=(ls[l]||0)+1;}
+  for(k in cs)if(cs.hasOwnProperty(k))h+='<option value="'+esc(k)+'">'+esc(k)+' ('+cs[k]+')</option>';
+  for(k in ls)if(ls.hasOwnProperty(k))h2+='<option value="'+esc(k)+'">'+esc(k)+' ('+ls[k]+')</option>';
+  var a=document.getElementById('lmDelCat'),b=document.getElementById('lmDelLang');
+  if(a)a.innerHTML=h;if(b)b.innerHTML=h2;
+}
+
+/* ---- Export ---- */
+function lmScopeList(){
+  var sc=document.getElementById('lmScope').value;
+  if(sc==='editor'&&edMatches&&edMatches.length){var out=[],i;for(i=0;i<edMatches.length;i++)if(channels[edMatches[i]])out.push(channels[edMatches[i]]);return out;}
+  return channels.slice(0);
+}
+function lmAttr(s){return lmEsc(s).replace(/"/g,"'").replace(/[\r\n]+/g,' ');}
+function lmBuildM3u(list){
+  var o=['#EXTM3U'],i,c;
+  for(i=0;i<list.length;i++){c=list[i];
+    o.push('#EXTINF:-1 tvg-id="'+lmAttr(c.tvgId)+'" tvg-chno="'+lmAttr(c.num)+'" tvg-logo="'+lmAttr(c.logo)+'" tvg-language="'+lmAttr(c.lang)+'" group-title="'+lmAttr(c.cat)+'",'+lmEsc(c.name).replace(/[\r\n]+/g,' '));
+    o.push(c.url);
+  }
+  return o.join('\n')+'\n';
+}
+function lmBuildJson(list){
+  var arr=[],i,c;
+  for(i=0;i<list.length;i++){c=list[i];arr.push({num:c.num,name:c.name,url:c.url,cat:c.cat||'',lang:c.lang||'',logo:c.logo||'',tvgId:c.tvgId||'',res:c.res||''});}
+  return JSON.stringify({format:'DishTV-Channel-List',version:1,exportedAt:new Date().toISOString(),count:arr.length,channels:arr},null,2);
+}
+function lmCsvCell(v){v=lmEsc(v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function lmBuildCsv(list){
+  var o=['num,name,url,category,language,logo,tvg_id'],i,c;
+  for(i=0;i<list.length;i++){c=list[i];o.push([c.num,c.name,c.url,c.cat,c.lang||'',c.logo||'',c.tvgId||''].map(lmCsvCell).join(','));}
+  return '\ufeff'+o.join('\r\n')+'\r\n';
+}
+function lmDownload(name,text,mime){
+  var out=document.getElementById('lmOut');
+  try{
+    var blob=new Blob([text],{type:mime}),url=(window.URL||window.webkitURL).createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();
+    setTimeout(function(){try{document.body.removeChild(a);(window.URL||window.webkitURL).revokeObjectURL(url);}catch(e){}},1500);
+    return true;
+  }catch(err){
+    if(out){out.style.display='block';out.value=text;try{out.focus();out.select();}catch(e2){}}
+    lmStatus('Download is not supported on this device. Text box mein list aa gayi hai - Select All + Copy karke kisi file mein paste karo.');
+    return false;
+  }
+}
+function lmExport(fmt){
+  var list=lmScopeList();if(!list.length){showToast('No channels to export');lmStatus('No channels to export.');return;}
+  var d=new Date(),stamp=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2),ok;
+  if(fmt==='m3u')ok=lmDownload('dishtv-channels-'+stamp+'.m3u',lmBuildM3u(list),'audio/x-mpegurl');
+  else if(fmt==='csv')ok=lmDownload('dishtv-channels-'+stamp+'.csv',lmBuildCsv(list),'text/csv');
+  else ok=lmDownload('dishtv-channels-'+stamp+'.json',lmBuildJson(list),'application/json');
+  if(ok){lmStatus('Exported '+list.length+' channels as '+fmt.toUpperCase()+'. File Downloads folder mein hogi.');showToast('Exported '+list.length+' channels');}
+}
+
+/* ---- Import ---- */
+function lmParseCsv(text){
+  var rows=[],row=[],cur='',q=false,i,ch;
+  text=String(text).replace(/^\ufeff/,'');
+  for(i=0;i<text.length;i++){ch=text.charAt(i);
+    if(q){if(ch==='"'){if(text.charAt(i+1)==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+    else if(ch==='"')q=true;
+    else if(ch===','){row.push(cur);cur='';}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text.charAt(i+1)==='\n')i++;row.push(cur);cur='';if(row.length>1||row[0]!=='')rows.push(row);row=[];}
+    else cur+=ch;
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows;
+}
+function lmRowsToItems(rows){
+  if(!rows.length)return [];
+  var head=rows[0].map(function(h){return String(h).toLowerCase().replace(/[^a-z]/g,'');}),idx={},i,j,items=[];
+  var names={num:['num','number','channel','chno','channelnumber'],name:['name','channelname','title'],url:['url','stream','streamurl','link'],cat:['category','cat','group','grouptitle'],lang:['language','lang'],logo:['logo','tvglogo','logourl'],tvgId:['tvgid','id']};
+  for(var k in names)if(names.hasOwnProperty(k))for(j=0;j<names[k].length;j++){var p=head.indexOf(names[k][j]);if(p!==-1){idx[k]=p;break;}}
+  if(idx.url===undefined||idx.name===undefined)return [];
+  for(i=1;i<rows.length;i++){var r=rows[i];items.push({num:idx.num!==undefined?r[idx.num]:'',name:r[idx.name],url:r[idx.url],cat:idx.cat!==undefined?r[idx.cat]:'',lang:idx.lang!==undefined?r[idx.lang]:'',logo:idx.logo!==undefined?r[idx.logo]:'',tvgId:idx.tvgId!==undefined?r[idx.tvgId]:''});}
+  return items;
+}
+function lmMakeChannel(it){
+  var url=String(it.url||it.stream||'').replace(/^\s+|\s+$/g,'');
+  if(!/^(https?|rtmp|rtsp):\/\//i.test(url))return null;
+  var name=String(it.name||it.title||'').replace(/^\s+|\s+$/g,'')||'Channel';
+  var cat=String(it.cat||it.category||it.group||'').replace(/^\s+|\s+$/g,'')||'Entertainment';
+  var num=parseInt(it.num,10);
+  var o={name:name,url:url,cat:cat,lang:String(it.lang||it.language||'').replace(/^\s+|\s+$/g,''),logo:String(it.logo||'').replace(/^\s+|\s+$/g,''),tvgId:String(it.tvgId||it.tvg_id||''),rawGroup:'',res:it.res||((name.toUpperCase().indexOf('HD')!==-1)?'HD':'SD'),now:'Live '+cat+' Broadcast',next:'Upcoming Program'};
+  if(num>0&&num<2147483647)o.num=num;
+  return o;
+}
+function lmImportItems(items){
+  var mode=document.getElementById('lmMode').value,parsed=[],i,c;
+  for(i=0;i<items.length;i++){c=lmMakeChannel(items[i]);if(c)parsed.push(c);}
+  if(!parsed.length){lmStatus('No valid channels found (name + http(s) URL needed).');showToast('No channels found');return;}
+  try{advCreateAutoBackup('Before list import');}catch(e0){}
+  var base=(mode==='replace')?[]:channels.slice(0),byUrl={},usedNum={},added=0,updated=0,dup=0,combined;
+  for(i=0;i<base.length;i++){byUrl[base[i].url]=base[i];usedNum[base[i].num]=true;}
+  for(i=0;i<parsed.length;i++){
+    c=parsed[i];
+    if(byUrl[c.url]){
+      if(mode==='update'){var e=byUrl[c.url];e.name=c.name||e.name;e.cat=c.cat||e.cat;if(c.lang)e.lang=c.lang;if(c.logo)e.logo=c.logo;updated++;}
+      else dup++;
+      continue;
+    }
+    if(c.num!==undefined&&usedNum[c.num])delete c.num;
+    if(c.num!==undefined)usedNum[c.num]=true;
+    byUrl[c.url]=c;base.push(c);added++;
+  }
+  if(!added&&!updated){lmStatus('Nothing new: '+dup+' channels already exist.');showToast('Nothing new to import');return;}
+  var prev=channels.slice(0);
+  try{
+    var total=renumberAndRemap(base);
+    var chk=localStorage.getItem('dishtv_stb_channels');
+    if(!chk||JSON.parse(chk).length!==channels.length)throw new Error('verify');
+  }catch(err){channels=prev;try{renderChannelList();}catch(e1){}lmStatus('Import could not be saved (storage full?).');showToast('Import not saved');return;}
+  edPending={};edSel={};
+  try{renderLangPicker();}catch(e2){}
+  try{renderChannelList();}catch(e3){}
+  edRender(true);lmFillDeleteLists();
+  try{triggerLiveSyncAutoPush();}catch(e4){}
+  var msg=(mode==='replace'?'Replaced with ':'Imported ')+added+' new channels'+(updated?', '+updated+' updated':'')+(dup?', '+dup+' skipped (duplicate)':'')+'. Total: '+channels.length;
+  lmStatus(msg);showToast(msg);
+}
+function lmImportRaw(text){
+  text=String(text||'').replace(/\\n(?=#EXT|https?:|rtmp:|rtsp:)/g,'\n');var t=text.replace(/^\s+|\s+$/g,'').replace(/^\ufeff/,'');
+  if(!t){showToast('Empty list');return;}
+  var first=t.charAt(0);
+  if(first==='['||first==='{'){
+    try{
+      var d=JSON.parse(t),arr=d&&d.channels?d.channels:d;
+      if(!arr||!arr.length)throw new Error('empty');
+      lmImportItems(arr);return;
+    }catch(err){lmStatus('Invalid JSON file.');showToast('Invalid JSON');return;}
+  }
+  if(t.indexOf('#EXTINF')!==-1||/^#EXTM3U/i.test(t)){
+    var sel=document.getElementById('impMode'),m=document.getElementById('lmMode').value;
+    if(sel)sel.value=(m==='replace')?'replace':'merge';
+    impRun(t);lmStatus('M3U imported (see Import status in the playlist section).');lmFillDeleteLists();return;
+  }
+  var rows=lmParseCsv(t),items=lmRowsToItems(rows);
+  if(items.length){lmImportItems(items);return;}
+  var sel2=document.getElementById('impMode');if(sel2)sel2.value=(document.getElementById('lmMode').value==='replace')?'replace':'merge';
+  impRun(t);lmFillDeleteLists();
+}
+function lmImportFile(input){
+  var f=input&&input.files&&input.files[0];if(!f)return;
+  lmStatus('Reading '+esc(f.name)+' ...');
+  try{var rd=new FileReader();rd.onload=function(){lmImportRaw(rd.result);try{input.value='';}catch(e){}};rd.onerror=function(){lmStatus('Could not read file.');};rd.readAsText(f);}
+  catch(err){lmStatus('File import not supported - paste the list instead.');}
+}
+function lmImportText(){lmImportRaw(document.getElementById('lmText').value);}
+
+(function(){
+  var o=openSettings;
+  openSettings=function(){o.apply(this,arguments);try{lmFillDeleteLists();}catch(e){}};
+  document.addEventListener('DOMContentLoaded',function(){try{lmFillDeleteLists();}catch(e){}});
+})();
 </script>
 </body>
 </html>
