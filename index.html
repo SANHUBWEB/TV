@@ -1003,62 +1003,49 @@
   /* ---- bottom hint / colour-key bars ---- */
   .close-btn.dpad-focus { background:#fff !important; color:#EC7A2B !important; outline:3px solid #FFB070 !important; }
 
-  /* ---- Mini channel list (LEFT key) ---- */
-  #miniList { position:absolute; left:3%; width:94%; bottom:58px; z-index:28; display:none; opacity:0;
-    background:#0e0e0e; background:-webkit-linear-gradient(top,#3b2312 0,#171717 30px,#0e0e0e 100%);
-    border-top:3px solid #EC7A2B; border-radius:6px; box-shadow:0 3px 10px rgba(0,0,0,.8); overflow:hidden;
-    -webkit-transform:translateY(26px); transform:translateY(26px);
+  /* ---- Mini channel list (LEFT key - Tall Sidebar) ---- */
+  #miniList { position:absolute; left:2%; width:72%; max-width:820px; top:20px; bottom:20px; z-index:28; display:none; opacity:0;
+    background:#0e0e0e; background:-webkit-linear-gradient(top,#3b2312 0,#171717 40px,#0e0e0e 100%);
+    border-top:3px solid #EC7A2B; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.85); overflow:hidden;
+    -webkit-transform:translateX(-24px); transform:translateX(-24px);
     -webkit-transition:opacity .22s ease, -webkit-transform .22s ease; transition:opacity .22s ease, transform .22s ease; }
-  #miniList.show { opacity:1; -webkit-transform:translateY(0); transform:translateY(0); }
-  .ml-top { padding:7px 16px; background:#171717; border-bottom:2px solid #2e2e2e; color:#fff; font-size:15px; font-weight:bold; }
-  .ml-arrow { color:#EC7A2B; margin:0 10px; font-size:13px; }
+  #miniList.show { opacity:1; -webkit-transform:translateX(0); transform:translateX(0); }
+  .ml-top { position:absolute; left:0; top:0; right:0; height:40px; line-height:40px; padding:0 16px; background:#171717; border-bottom:2px solid #2e2e2e; color:#fff; font-size:15px; font-weight:bold; box-sizing:border-box; }
+  .ml-arrow { color:#EC7A2B; margin:0 8px; font-size:14px; cursor:pointer; }
   .ml-catname { color:#fff; letter-spacing:.4px; text-transform:uppercase; }
   .ml-count { float:right; color:#a9a9a9; font-weight:normal; font-size:13px; }
-  .ml-viewport { height:170px; overflow:hidden; position:relative; background:#0b0b0b; }
+  .ml-viewport { position:absolute; left:0; right:0; top:40px; bottom:116px; overflow:hidden; background:#0b0b0b; }
   .ml-track { position:absolute; left:0; top:0; width:100%;
     -webkit-transition:-webkit-transform .18s ease-out; transition:transform .18s ease-out; will-change:transform; }
-  .ml-row { height:34px; line-height:34px; padding:0 16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#d8d8d8; font-size:16px;
+  .ml-row { height:34px; line-height:34px; padding:0 16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#d8d8d8; font-size:16px; cursor:pointer;
     border-left:5px solid transparent; -webkit-transition:background-color .15s ease, color .15s ease, border-color .15s ease; transition:background-color .15s ease, color .15s ease, border-color .15s ease; }
   .ml-row b { display:inline-block; width:58px; color:#EC7A2B; font-weight:normal; font-size:17px; }
   .ml-row i { font-style:normal; color:#8d8d8d; font-size:13px; margin-left:12px; }
   .ml-row.cur b:after { content:' \25CF'; font-size:8px; vertical-align:middle; }
   .ml-row.sel { background:#EC7A2B; color:#fff; border-left-color:#FFD2A8; }
   .ml-row.sel b, .ml-row.sel i { color:#fff; }
-  .ml-track { width:58%; }
   .ml-logo { display:inline-block; position:relative; width:48px; height:26px; vertical-align:middle; margin-right:10px; border-radius:3px; overflow:hidden; line-height:1; }
   .ml-logo .logo-badge b { font-size:10px; } .ml-logo .logo-badge small { font-size:6px; }
   .ml-logo img { position:absolute; left:0; top:0; width:100%; height:100%; background:#1B1F28; padding:2px; box-sizing:border-box; object-fit:contain; }
-  #mlGuide { position:absolute; right:0; top:0; width:42%; height:170px; background:#101010; border-left:2px solid #2e2e2e; }
-  .mg-top { height:26px; line-height:26px; padding:0 12px; font-size:12px; font-weight:bold; color:#EC7A2B; background:#171717; letter-spacing:.5px; white-space:nowrap; overflow:hidden; }
-  .mg-win { position:absolute; left:0; top:26px; right:0; height:144px; overflow:hidden; }
-  .mg-track { position:absolute; left:0; top:0; width:100%; -webkit-transition:-webkit-transform .15s ease-out; transition:transform .15s ease-out; }
-  .mg-row { height:28px; line-height:28px; padding:0 10px; font-size:13px; color:#d8d8d8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border-left:4px solid transparent; }
-  .mg-row em { font-style:normal; color:#EC7A2B; margin-right:8px; font-size:12px; }
-  .mg-row.now { color:#fff; font-weight:bold; }
-  .mg-row.sel { background:#EC7A2B; color:#fff; border-left-color:#FFD2A8; }
-  .mg-row.sel em { color:#fff; }
-  .mg-note { padding:10px 12px; font-size:12px; color:#8d8d8d; }
-  #mlGuide.focus .mg-top { background:#EC7A2B; color:#fff; }
-  #miniList.gf .ml-row.sel { background:#5a3016; }
   .ml-empty { padding:34px 0; text-align:center; color:#a9a9a9; font-size:16px; }
-  .ml-info { display:table; width:100%; border-top:2px solid #EC7A2B; }
-  .ml-col-ch { display:table-cell; width:150px; text-align:center; vertical-align:middle; padding:10px; border-right:2px solid #3b2615; }
-  .ml-num { display:block; font-size:38px; line-height:1.1; color:#EC7A2B; }
-  .ml-name { display:block; font-size:15px; font-weight:bold; color:#fff; margin-top:3px; }
-  .ml-col-prog { display:table-cell; vertical-align:middle; padding:9px 16px; }
-  .ml-live { font-size:18px; font-weight:bold; color:#fff; }
-  .ml-tag { color:#EC7A2B; margin-right:7px; font-size:15px; }
-  .ml-time { font-size:13px; color:#d8d8d8; margin-top:3px; }
-  .ml-time2 { font-size:12px; color:#bdbdbd; margin-left:8px; }
-  .ml-bar { height:6px; background:#4a4a4a; border-radius:3px; margin:6px 0 7px 0; overflow:hidden; }
+  .ml-info { position:absolute; left:0; right:0; bottom:24px; height:92px; display:table; width:100%; border-top:2px solid #EC7A2B; background:#0e0e0e; box-sizing:border-box; }
+  .ml-col-ch { display:table-cell; width:136px; text-align:center; vertical-align:middle; padding:6px 8px; border-right:2px solid #3b2615; }
+  .ml-num { display:block; font-size:32px; line-height:1.1; color:#EC7A2B; }
+  .ml-name { display:block; font-size:13px; font-weight:bold; color:#fff; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:120px; }
+  .ml-col-prog { display:table-cell; vertical-align:middle; padding:6px 12px; }
+  .ml-live { font-size:16px; font-weight:bold; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ml-tag { color:#EC7A2B; margin-right:6px; font-size:13px; }
+  .ml-time { font-size:12px; color:#d8d8d8; margin-top:2px; }
+  .ml-time2 { font-size:11px; color:#bdbdbd; margin-left:6px; }
+  .ml-bar { height:5px; background:#4a4a4a; border-radius:3px; margin:4px 0 5px 0; overflow:hidden; }
   .ml-bar-fill { height:100%; width:0; background:#EC7A2B; -webkit-transition:width .35s ease; transition:width .35s ease; }
-  .ml-next { color:#d8d8d8; font-size:14px; }
-  .ml-col-right { display:table-cell; width:190px; vertical-align:middle; text-align:right; padding:9px 14px 9px 6px; }
-  .ml-logo-row { margin-bottom:6px; }
-  .ml-logo-row .osd-logo-box { display:inline-block; position:relative; width:60px; height:36px; line-height:1; border-radius:4px; overflow:hidden; vertical-align:middle; margin-right:6px; }
-  .ml-badges { margin-bottom:4px; font-size:12px; }
-  .ml-clock { font-size:16px; color:#fff; margin-top:4px; }
-  .ml-keys { padding:5px 14px; font-size:12px; color:#bdbdbd; background:#0a0a0a; border-top:1px solid #2e2e2e; text-align:center; }
+  .ml-next { color:#d8d8d8; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ml-col-right { display:table-cell; width:165px; vertical-align:middle; text-align:right; padding:6px 12px 6px 4px; }
+  .ml-logo-row { margin-bottom:4px; }
+  .ml-logo-row .osd-logo-box { display:inline-block; position:relative; width:54px; height:32px; line-height:1; border-radius:4px; overflow:hidden; vertical-align:middle; margin-right:6px; }
+  .ml-badges { margin-bottom:2px; font-size:11px; }
+  .ml-clock { font-size:14px; color:#fff; margin-top:2px; }
+  .ml-keys { position:absolute; left:0; right:0; bottom:0; height:24px; line-height:24px; padding:0 12px; font-size:11px; color:#bdbdbd; background:#0a0a0a; border-top:1px solid #2e2e2e; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
   /* ---- smooth UI ---- */
   .ch-row, .menu-tile, .cat-tab, .close-btn, .epg-grid-row, .lang-chip, .action-btn, .action-btn-sec, .mini-act-btn, .set-select, .bnav-btn {
@@ -1656,19 +1643,13 @@
     <div id="bottomNavBar"></div>
   </div>
 
-  <!-- 3B. MINI CHANNEL LIST (LEFT key on live TV) -->
+  <!-- 3B. MINI CHANNEL LIST (LEFT key on live TV - Tall Sidebar) -->
   <div id="miniList">
     <div class="ml-top">
-      <span class="ml-arrow">&#9664;</span><span class="ml-catname" id="mlCat">All Channels</span><span class="ml-arrow">&#9654;</span>
-      <button class="mini-act-btn" id="mlMainMenuBtn" onclick="miniClose(); toggleOverlay('menuOverlay');" title="Open Main Menu">&#9776; Main Menu</button>
-      <button class="mini-act-btn" id="mlSettingsBtn" onclick="miniClose(); openSettings();" title="Open Settings">&#9881; Settings</button>
-      <button class="mini-act-btn" id="mlTickModeBtn" onclick="toggleMiniLangTickMode()" title="Toggle Single / Multi Tick">Multi-Tick</button>
+      <span class="ml-arrow" onclick="miniCycleCat(-1); miniKeepAlive();">&#9664;</span><span class="ml-catname" id="mlCat">All Channels</span><span class="ml-arrow" onclick="miniCycleCat(1); miniKeepAlive();">&#9654;</span>
       <span class="ml-count" id="mlCount"></span>
     </div>
-    <div id="mlLangBar" style="padding:5px 14px; background:#121212; border-bottom:1px solid #2c2c2c; white-space:nowrap; overflow-x:auto;"></div>
-    <div class="ml-viewport" id="mlViewport"><div class="ml-track" id="mlTrack"></div>
-      <div id="mlGuide"><div class="mg-top" id="mgTop">GUIDE</div><div class="mg-win"><div class="mg-track" id="mgTrack"></div></div></div>
-    </div>
+    <div class="ml-viewport" id="mlViewport"><div class="ml-track" id="mlTrack"></div></div>
     <div class="ml-info">
       <div class="ml-col-ch"><span class="ml-num" id="mlNum">101</span><span class="ml-name" id="mlName">Channel</span></div>
       <div class="ml-col-prog">
@@ -1683,7 +1664,7 @@
         <div class="ml-clock" id="mlClock">--:--</div>
       </div>
     </div>
-    <div class="ml-keys" id="mlKeys">UP/DOWN Channel &nbsp;|&nbsp; LEFT Category &nbsp;|&nbsp; CH+/CH- Category &nbsp;|&nbsp; RIGHT Guide &nbsp;|&nbsp; OK Watch &nbsp;|&nbsp; BACK Close</div>
+    <div class="ml-keys" id="mlKeys">UP/DOWN Channel &nbsp;|&nbsp; LEFT/RIGHT Category &nbsp;|&nbsp; CH+/CH- Category &nbsp;|&nbsp; OK Watch &nbsp;|&nbsp; BACK Close</div>
   </div>
 
   
@@ -2141,12 +2122,10 @@
         <div class="set-card-body">
         <div class="set-row">
           <label class="set-label">IPTV M3U Playlist URL (Edit &amp; Save):</label>
-          <input type="text" id="setM3uUrl" class="set-input" value="https://sanhubweb.github.io/LIVE/playlists/my-channels.m3u" placeholder="https://sanhubweb.github.io/LIVE/playlists/my-channels.m3u">
+          <input type="text" id="setM3uUrl" class="set-input" value="https://iptv-org.github.io/iptv/countries/in.m3u" placeholder="https://iptv-org.github.io/iptv/countries/in.m3u">
           <div style="margin-top:6px;">
             <button class="action-btn" onclick="saveAndLoadM3uUrl()">Save &amp; Load IPTV URL</button>
-            <button class="action-btn-sec" onclick="setPresetM3u('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_india.m3u8')">Free-TV India</button>
-            <button class="action-btn-sec" onclick="setPresetM3u('https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_in.m3u')">Samsung TV+ IN</button>
-            <button class="action-btn-sec" onclick="setPresetM3u('https://iptv-org.github.io/iptv/countries/in.m3u')">IPTV-Org India</button>
+            <button class="action-btn-sec" onclick="setPresetM3u('https://iptv-org.github.io/iptv/countries/in.m3u')">IPTV-Org India (Primary)</button>
           </div>
         </div>
         <div class="set-row">
@@ -2419,7 +2398,7 @@
     parentalEnabled: true,
     parentalPin: '0000',
     prefLang: 'mr',
-    m3uUrl: 'https://sanhubweb.github.io/LIVE/playlists/my-channels.m3u',
+    m3uUrl: 'https://iptv-org.github.io/iptv/countries/in.m3u',
     epgUrl: 'https://iptv-org.github.io/epg/guides/in/dishtv.in.epg.xml.gz',
     filterWorking: false,
     hideDeadChannels: true,
@@ -3259,8 +3238,6 @@
      FREE IPTV AUTO-SOURCE DISCOVERY, LIVE STATUS SHOW & AUTO URL FAILOVER
      ============================================================================ */
   var FREE_IPTV_SOURCES = [
-    'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_india.m3u8',
-    'https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_in.m3u',
     'https://iptv-org.github.io/iptv/countries/in.m3u'
   ];
   var channelAltUrlsMap = {};
@@ -4693,6 +4670,7 @@
         }
       }
       if (!stbSettings.epgUrl || stbSettings.epgUrl.indexOf('mitthu786/tvepg/main/epg.xml.gz') !== -1) stbSettings.epgUrl = defaultSettings.epgUrl;
+      if (!stbSettings.m3uUrl || stbSettings.m3uUrl.indexOf('sanhubweb.github.io/LIVE/playlists/my-channels.m3u') !== -1 || stbSettings.m3uUrl.indexOf('Free-TV/IPTV') !== -1 || stbSettings.m3uUrl.indexOf('samsungtvplus_in.m3u') !== -1) stbSettings.m3uUrl = defaultSettings.m3uUrl;
       try { localStorage.removeItem('dishtv_stb_epg_xml'); } catch (eOld) {}
       if (!stbSettings.perfV) { stbSettings.autoCheck = false; stbSettings.perfV = 1; }
     } catch (e) {}
@@ -5742,15 +5720,18 @@
     miniGuideScroll();
   }
 
+  function getMiniVisibleCount() {
+    var vp = document.getElementById('mlViewport');
+    if (vp && vp.clientHeight > ML_ROW_H) return Math.max(5, Math.floor(vp.clientHeight / ML_ROW_H));
+    return ML_VISIBLE;
+  }
+
   function miniSetFocus(f) {
-    miniFocus = f;
-    var box = document.getElementById('miniList'), g = document.getElementById('mlGuide');
-    box.className = (miniOpenFlag ? 'show' : '') + (f === 'guide' ? ' gf' : '');
-    g.className = (f === 'guide') ? 'focus' : '';
-    document.getElementById('mlKeys').innerHTML = (f === 'guide')
-      ? 'UP/DOWN Scroll Guide &nbsp;|&nbsp; LEFT Back to Channels &nbsp;|&nbsp; OK Watch &nbsp;|&nbsp; BACK Close'
-      : 'UP/DOWN Channel &nbsp;|&nbsp; LEFT Category &nbsp;|&nbsp; CH+/CH- Category &nbsp;|&nbsp; RIGHT Guide &nbsp;|&nbsp; OK Watch &nbsp;|&nbsp; BACK Close';
-    miniGuideRender(channels[miniIdx[miniSel]], true);
+    miniFocus = 'list';
+    var box = document.getElementById('miniList');
+    if (box) box.className = (miniOpenFlag ? 'show' : '');
+    var keysEl = document.getElementById('mlKeys');
+    if (keysEl) keysEl.innerHTML = 'UP/DOWN Channel &nbsp;|&nbsp; LEFT/RIGHT Category &nbsp;|&nbsp; CH+/CH- Category &nbsp;|&nbsp; OK Watch &nbsp;|&nbsp; BACK Close';
     miniKeepAlive();
   }
 
@@ -5789,8 +5770,10 @@
     miniSel = pos;
     var row = document.getElementById('mlRow_' + miniSel);
     if (row) row.className += ' sel';
-    var first = miniSel - 2;
-    var maxFirst = Math.max(0, miniIdx.length - ML_VISIBLE);
+    var visCount = getMiniVisibleCount();
+    ML_VISIBLE = visCount;
+    var first = miniSel - Math.floor(visCount / 2);
+    var maxFirst = Math.max(0, miniIdx.length - visCount);
     if (first > maxFirst) first = maxFirst;
     if (first < 0) first = 0;
     var track = document.getElementById('mlTrack');
@@ -5798,7 +5781,6 @@
     track.style.webkitTransform = ty; track.style.transform = ty;
     miniInfo(channels[miniIdx[miniSel]]);
     miniLoadLogos(first);
-    miniGuideRender(channels[miniIdx[miniSel]], false);
     miniKeepAlive();
     if (andTune) miniTuneSelected();
   }
@@ -5886,11 +5868,8 @@
     var ib = document.getElementById('infoBanner'); if (ib) ib.style.display = 'none';
     miniCat = 'ALL';
     miniFocus = 'list';
-    document.getElementById('mlGuide').className = '';
-    document.getElementById('mlKeys').innerHTML = 'UP/DOWN Channel &nbsp;|&nbsp; LEFT Category &nbsp;|&nbsp; CH+/CH- Category &nbsp;|&nbsp; RIGHT Guide &nbsp;|&nbsp; OK Watch &nbsp;|&nbsp; BACK Close';
-    var tBtn = document.getElementById('mlTickModeBtn');
-    if (tBtn) tBtn.innerHTML = miniMultiTick ? 'Multi-Tick' : 'Single-Tick';
-    renderMiniLangBar();
+    var keysEl = document.getElementById('mlKeys');
+    if (keysEl) keysEl.innerHTML = 'UP/DOWN Channel &nbsp;|&nbsp; LEFT/RIGHT Category &nbsp;|&nbsp; CH+/CH- Category &nbsp;|&nbsp; OK Watch &nbsp;|&nbsp; BACK Close';
     miniIdx = miniList(miniCat);
     miniRender();
     var pos = 0;
@@ -5898,6 +5877,7 @@
     var box = document.getElementById('miniList');
     miniOpenFlag = true;
     box.style.display = 'block';
+    void box.offsetHeight;
     miniSelect(pos, false);
     void box.offsetHeight;
     box.className = 'show';
@@ -8005,19 +7985,10 @@
       }
 
       if (miniOpenFlag) {
-        if (miniFocus === 'guide') {
-          if (isDown || isChDown) { miniGuideMove(1); miniKeepAlive(); }
-          else if (isUp || isChUp) { miniGuideMove(-1); miniKeepAlive(); }
-          else if (isLeft || code === 406 || code === 71 || code === 458) miniSetFocus('list');
-          else if (isOk) miniTuneSelected();
-          return false;
-        }
         if (isDown) miniSelect(miniSel + 1, false);
         else if (isUp) miniSelect(miniSel - 1, false);
-        else if (isChUp) { miniCycleCat(1); miniKeepAlive(); }
-        else if (isChDown) { miniCycleCat(-1); miniKeepAlive(); }
-        else if (isRight || code === 406 || code === 71 || code === 458) miniSetFocus('guide');
-        else if (isLeft) { miniCycleCat(-1); miniKeepAlive(); }
+        else if (isChUp || isRight) { miniCycleCat(1); miniKeepAlive(); }
+        else if (isChDown || isLeft) { miniCycleCat(-1); miniKeepAlive(); }
         else if (isOk) miniTuneSelected();
         else if ((code >= 48 && code <= 57) || (code >= 96 && code <= 105)) { miniClose(); dialDigit(String(code >= 96 ? code - 96 : code - 48)); }
         else if (isInfoBtn) { miniClose(); showInfoBanner(); }
