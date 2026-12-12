@@ -955,7 +955,7 @@
   .prog-progress-fill { background:#EC7A2B; }
   .osd-col-right { display:table-cell; width:200px; vertical-align:middle; text-align:right; padding:10px 14px 10px 6px; }
   .osd-logo-row { margin-bottom:6px; }
-  .osd-logo-row .osd-logo-box { display:inline-block; width:44px; height:28px; line-height:28px; font-size:11px; background:#fff; color:#222; border:0; border-radius:3px; vertical-align:middle; }
+  .osd-logo-row .osd-logo-box { display:inline-block; width:44px; height:28px; line-height:28px; font-size:11px; background:#1B1F28; color:#fff; border:1px solid #383E4A; border-radius:3px; vertical-align:middle; }
   #infoBanner .osd-badges { float:none; margin:0 0 5px 0; font-size:12px; }
   .badge-pill { background:transparent; border:2px solid #EC7A2B; color:#EC7A2B; border-radius:5px; padding:0 7px; line-height:18px; }
   .badge-hd { font-size:13px; }
@@ -992,8 +992,8 @@
   .ch-row.active-ch { background:#2b1a0d; border-color:#EC7A2B; }
   .ch-row.dpad-focus { background:#151515 !important; outline:0 !important; border:3px solid #EC7A2B !important; border-radius:7px; }
   .ch-col-logo { display:table-cell; width:88px; vertical-align:middle; }
-  .ch-logo-tile { position:relative; width:78px; height:46px; background:#fff; border-radius:4px; color:#2a2a2a; font-weight:bold; font-size:14px; text-align:center; line-height:46px; overflow:hidden; }
-  .ch-logo-tile img { position:absolute; left:0; top:0; width:100%; height:100%; background:#fff; object-fit:contain; }
+  .ch-logo-tile { position:relative; width:78px; height:46px; background:#1B1F28; border:1px solid #383E4A; border-radius:4px; color:#fff; font-weight:bold; font-size:14px; text-align:center; line-height:46px; overflow:hidden; }
+  .ch-logo-tile img { position:absolute; left:0; top:0; width:100%; height:100%; background:#1B1F28; padding:3px; box-sizing:border-box; object-fit:contain; }
   .ch-col-num { width:64px; font-size:21px; color:#EC7A2B; }
   .ch-row.active-ch .ch-col-num, .ch-row.dpad-focus .ch-col-num { color:#EC7A2B !important; }
   .ch-col-name { font-size:19px; color:#fff; }
@@ -1027,7 +1027,7 @@
   .ml-track { width:58%; }
   .ml-logo { display:inline-block; position:relative; width:48px; height:26px; vertical-align:middle; margin-right:10px; border-radius:3px; overflow:hidden; line-height:1; }
   .ml-logo .logo-badge b { font-size:10px; } .ml-logo .logo-badge small { font-size:6px; }
-  .ml-logo img { position:absolute; left:0; top:0; width:100%; height:100%; background:#fff; object-fit:contain; }
+  .ml-logo img { position:absolute; left:0; top:0; width:100%; height:100%; background:#1B1F28; padding:2px; box-sizing:border-box; object-fit:contain; }
   #mlGuide { position:absolute; right:0; top:0; width:42%; height:170px; background:#101010; border-left:2px solid #2e2e2e; }
   .mg-top { height:26px; line-height:26px; padding:0 12px; font-size:12px; font-weight:bold; color:#EC7A2B; background:#171717; letter-spacing:.5px; white-space:nowrap; overflow:hidden; }
   .mg-win { position:absolute; left:0; top:26px; right:0; height:144px; overflow:hidden; }
@@ -1084,7 +1084,8 @@
 
   /* ---- settings / scan / account cards ---- */
   .set-card { background:#121212; border:1px solid #3a3a3a; border-radius:10px; box-shadow:0 3px 10px rgba(0,0,0,.4); }
-  .set-card-title { color:#EC7A2B; border-bottom:2px solid #2e2e2e; }
+  .set-card-title { color:#EC7A2B; }
+  .set-card.open .set-card-title { border-bottom:2px solid #2e2e2e; }
   .set-select, .set-input { background:#1f1f1f; border:1px solid #4a4a4a; }
   .action-btn { background:#EC7A2B; border-radius:6px; }
   .action-btn-sec { background:#232323; border:1px solid #4a4a4a; border-radius:6px; }
@@ -1097,7 +1098,7 @@
   .logo-badge span { display:table-cell; vertical-align:middle; text-align:center; line-height:1.1; color:#fff; padding:0 2px; }
   .logo-badge b { display:block; font-size:15px; letter-spacing:.3px; }
   .logo-badge small { display:block; font-size:9px; font-weight:bold; opacity:.9; margin-top:1px; }
-  .ch-logo-tile img, .osd-logo-box img, .epg-logo img { position:absolute; left:0; top:0; width:100%; height:100%; background:#fff; object-fit:contain; }
+  .ch-logo-tile img, .osd-logo-box img, .epg-logo img { position:absolute; left:0; top:0; width:100%; height:100%; background:#1B1F28; padding:3px; box-sizing:border-box; object-fit:contain; }
   .osd-logo-row .osd-logo-box { position:relative; width:60px; height:36px; line-height:1; background:none; border-radius:4px; overflow:hidden; }
   .osd-logo-box .logo-badge b { font-size:11px; } .osd-logo-box .logo-badge small { font-size:7px; }
   .epg-logo { position:relative; display:inline-block; width:62px; height:38px; border-radius:4px; overflow:hidden; vertical-align:middle; margin-right:10px; }
@@ -1110,10 +1111,169 @@
   .lang-chip.hidden-lang-chip { opacity: 0.45; text-decoration: line-through; }
 
   /* ---- TV / LANDSCAPE ONLY ---- */
-  html, body { min-width:900px; }
+  html, body { min-width:0; }
 
   .osd-keys { padding:5px 14px; font-size:12px; color:#bdbdbd; background:#0a0a0a; border-top:1px solid #2e2e2e; text-align:center; }
   .win-body { padding-bottom:56px; }
+
+  /* ---- Hardware-accelerated smooth rendering & fast scrolling ---- */
+  #infoBanner, #bottomNavBar, .stb-overlay, #audioLangModal, #pinModal, #exitConfirmOverlay {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  #channelListContainer, #settingsOverlay, #epgOverlay, #langModalBody {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    will-change: scroll-position;
+  }
+  .ch-row, .epg-grid-row, .ed-row, .mgmt-row {
+    contain: content;
+  }
+
+  /* ===== ANDROID MOBILE SETTINGS UI & 2D SCROLLING ===== */
+  #settingsOverlay {
+    background: #0F1115 !important;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #settingsOverlay .win-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #161920 !important;
+    border-bottom: 1px solid #2A303C !important;
+    padding: 10px 16px !important;
+  }
+  #settingsOverlay .win-body {
+    max-width: 860px;
+    min-width: 320px;
+    margin: 0 auto;
+    padding: 12px 14px 70px 14px;
+  }
+  #settingsOverlay .admin-jump-bar {
+    background: #171B22;
+    border: 1px solid #2A303C;
+    border-radius: 14px;
+    padding: 8px;
+    margin-bottom: 12px;
+  }
+  #settingsOverlay .admin-jump-btn {
+    background: #232834;
+    border: 1px solid #343B4A;
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 12px;
+    color: #E2E6EE;
+  }
+  #settingsOverlay .set-card {
+    background: #181C24 !important;
+    border: 1px solid #282E3A !important;
+    border-radius: 16px !important;
+    padding: 4px 14px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35) !important;
+  }
+  #settingsOverlay .set-card-title {
+    color: #F2F4F8 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    padding: 12px 4px !important;
+    border-bottom: none !important;
+  }
+  #settingsOverlay .set-card.open .set-card-title {
+    color: #FFA24D !important;
+    border-bottom: 1px solid #2A303C !important;
+    margin-bottom: 10px !important;
+  }
+  #settingsOverlay .set-card-body {
+    padding: 4px 2px 12px 2px;
+  }
+  #settingsOverlay .set-select, #settingsOverlay .set-input {
+    background: #101319 !important;
+    border: 1px solid #313846 !important;
+    border-radius: 10px !important;
+    padding: 9px 11px !important;
+    color: #F4F6FA !important;
+  }
+  #settingsOverlay .action-btn {
+    border-radius: 20px !important;
+    padding: 9px 16px !important;
+  }
+  #settingsOverlay .action-btn-sec, #settingsOverlay .action-btn-danger {
+    border-radius: 20px !important;
+    padding: 8px 14px !important;
+  }
+  .unk-row {
+    background: #12151C;
+    border: 1px solid #2B3240;
+    border-radius: 12px;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .unk-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+  }
+  .unk-controls {
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+
+  /* ===== RIGHT-KEY CATEGORY-ONLY STRIP ===== */
+  #categoryOnlyOverlay {
+    position: fixed;
+    left: 4%;
+    width: 92%;
+    bottom: 64px;
+    background: rgba(16, 18, 24, 0.96);
+    border: 2px solid #EC7A2B;
+    border-radius: 14px;
+    padding: 10px 14px;
+    z-index: 70;
+    display: none;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.85);
+  }
+  .cat-strip-head {
+    font-size: 13px;
+    font-weight: bold;
+    color: #FFA24D;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+    overflow: hidden;
+  }
+  .cat-strip-scroll {
+    white-space: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px;
+  }
+  .cat-strip-pill {
+    display: inline-block;
+    background: #222733;
+    color: #EAECEF;
+    border: 2px solid #353C4B;
+    border-radius: 22px;
+    padding: 8px 18px;
+    margin-right: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .cat-strip-pill.active-cat {
+    border-color: #EC7A2B;
+    color: #FFA24D;
+  }
+  .cat-strip-pill.dpad-focus {
+    background: #EC7A2B !important;
+    color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    outline: 0 !important;
+  }
 </style>
 </head>
 <body>
@@ -1221,6 +1381,7 @@
     <div id="infoBanner">
       <div class="osd-table">
         <div class="osd-col-ch">
+          <div class="osd-logo-box" id="osdLogoBox" style="position:relative; width:74px; height:44px; margin:0 auto 6px auto; border-radius:5px; overflow:hidden;">TV</div>
           <span class="osd-ch-num" id="osdChNum">101</span>
           <span class="osd-ch-name" id="osdChName">DD National HD</span>
         </div>
@@ -1231,19 +1392,20 @@
           <div class="prog-row prog-next"><span class="prog-tag">NEXT:</span><span id="osdNextTitle">Upcoming Program</span> <span class="prog-time2" id="osdNextTime"></span></div>
         </div>
         <div class="osd-col-right">
-          <div class="osd-logo-row"><div class="osd-logo-box" id="osdLogoBox">TV</div><span class="dish-logo sm">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span></div>
+          <div class="osd-logo-row"><span class="dish-logo sm">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span></div>
           <div class="osd-badges">
             <span class="badge-pill badge-hd" id="osdResBadge">HD</span>
             <span class="badge-pill" id="osdFavBadge" style="display:none; color:#FF3B5C;">&#9829; FAV</span>
             <span class="badge-pill" id="osdZapBadge" style="display:none;"></span>
             <span class="badge-pill" id="osdLockBadge" style="display:none; color:#FFA24D;">LOCK</span>
-            <span class="sig-mini-bar"><span class="sig-mini-fill" id="osdSigFill" style="width:88%;"></span></span>
           </div>
+          <div class="osd-audio-row"><span class="color-dot" style="background:#FFA24D;"></span>Category: <b id="osdCatText">Entertainment</b></div>
+          <div class="osd-audio-row"><span class="color-dot" style="background:#2ECC71;"></span>Language: <b id="osdLangText">Hindi</b></div>
           <div class="osd-audio-row"><span class="color-dot" style="background:#FFD200;"></span><b id="osdAudioLang">Hindi / Stereo</b></div>
           <div class="osd-clock" id="osdClockText">07:20 PM</div>
         </div>
       </div>
-      <div class="osd-keys">P+/P- Channel &nbsp;|&nbsp; 0 / R Recall Last &nbsp;|&nbsp; LEFT Mini List &nbsp;|&nbsp; OK Full List &nbsp;|&nbsp; RIGHT Audio / Quality / Sleep &nbsp;|&nbsp; MENU Menu</div>
+      <div class="osd-keys">P+/P- Channel &nbsp;|&nbsp; 0 / R Recall Last &nbsp;|&nbsp; LEFT Mini List &nbsp;|&nbsp; OK Full List &nbsp;|&nbsp; RIGHT Categories (Left/Right) &nbsp;|&nbsp; MENU Menu</div>
     </div>
 
     <!-- 3C. CUSTOMIZABLE BOTTOM NAVIGATION BAR -->
@@ -1254,8 +1416,12 @@
   <div id="miniList">
     <div class="ml-top">
       <span class="ml-arrow">&#9664;</span><span class="ml-catname" id="mlCat">All Channels</span><span class="ml-arrow">&#9654;</span>
+      <button class="mini-act-btn" id="mlMainMenuBtn" onclick="miniClose(); toggleOverlay('menuOverlay');" title="Open Main Menu">&#9776; Main Menu</button>
+      <button class="mini-act-btn" id="mlSettingsBtn" onclick="miniClose(); openSettings();" title="Open Settings">&#9881; Settings</button>
+      <button class="mini-act-btn" id="mlTickModeBtn" onclick="toggleMiniLangTickMode()" title="Toggle Single / Multi Tick">Multi-Tick</button>
       <span class="ml-count" id="mlCount"></span>
     </div>
+    <div id="mlLangBar" style="padding:5px 14px; background:#121212; border-bottom:1px solid #2c2c2c; white-space:nowrap; overflow-x:auto;"></div>
     <div class="ml-viewport" id="mlViewport"><div class="ml-track" id="mlTrack"></div>
       <div id="mlGuide"><div class="mg-top" id="mgTop">GUIDE</div><div class="mg-win"><div class="mg-track" id="mgTrack"></div></div></div>
     </div>
@@ -1276,11 +1442,20 @@
     <div class="ml-keys" id="mlKeys">UP/DOWN Channel &nbsp;|&nbsp; LEFT Category &nbsp;|&nbsp; CH+/CH- Category &nbsp;|&nbsp; RIGHT Guide &nbsp;|&nbsp; OK Watch &nbsp;|&nbsp; BACK Close</div>
   </div>
 
+  
+  <!-- 3D. RIGHT-KEY CATEGORY-ONLY STRIP (NO LANGUAGE / NO MENU) -->
+  <div id="categoryOnlyOverlay">
+    <div class="cat-strip-head">CATEGORIES <span style="float:right; font-size:11px; color:#A9A9A9; font-weight:normal;">&#9664; LEFT / RIGHT Scroll &bull; OK Select &bull; BACK Close</span></div>
+    <div class="cat-strip-scroll" id="catStripScroll"></div>
+  </div>
+
   <!-- RIGHT-KEY POPUP: AUDIO + SUBTITLE + DISPLAY + CHANNEL LANGUAGE -->
   <div id="audioLangModal">
     <div class="lang-modal-head">
       Audio, Display &amp; Language
-      <button class="close-btn" style="float:right;" onclick="closeAudioLangModal()">EXIT</button>
+      <button class="close-btn" style="float:right; background:#B02A37;" onclick="exitApplication()">EXIT APP</button>
+      <button class="close-btn" style="float:right;" onclick="closeAudioLangModal()">&#8592; BACK</button>
+      <button class="close-btn" style="float:right; background:#1E8449;" onclick="saveAudioLangModalAndClose()">&#10004; SAVE</button>
     </div>
     <div class="lang-modal-body" id="langModalBody">
       <div class="lang-sec-title">Audio Track (Multi-Language)</div>
@@ -1305,7 +1480,8 @@
       <span class="dish-logo">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span><span class="win-sep"></span><span class="win-title">Main Menu</span>
       <div class="win-header-right">
         VC: <span id="menuVcDisplay">0154 8829 410</span>
-        <button class="close-btn tnav" onclick="closeAllOverlays()">EXIT</button>
+        <button class="close-btn tnav" onclick="topNavBack()">&#8592; BACK</button>
+        <button class="close-btn tnav" style="background:#B02A37;" onclick="exitApplication()">&#9211; EXIT APP</button>
       </div>
     </div>
     <div class="win-body">
@@ -1350,13 +1526,13 @@
     <div class="win-header">
       <span class="dish-logo">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span><span class="win-sep"></span><span class="win-title">Channel List (<span id="chCountBadge">0</span>)</span>
       <div class="win-header-right">
-        <button class="close-btn tnav" onclick="topNavMenu()">&#9776; MENU</button><button class="close-btn tnav" onclick="topNavBack()">&#8592; BACK</button><button class="close-btn tnav" onclick="topNavSettings()">&#9881; ADMIN</button>
+        <button class="close-btn tnav" onclick="openAudioLangModal()">&#128266; AUDIO</button><button class="close-btn tnav" onclick="topNavMenu()">&#9776; MENU</button><button class="close-btn tnav" onclick="topNavBack()">&#8592; BACK</button><button class="close-btn tnav" onclick="topNavSettings()">&#9881; ADMIN</button>
         <button class="close-btn tnav" onclick="closeAllOverlays()">EXIT</button>
       </div>
     </div>
     <div class="win-body">
       <div class="cat-bar" id="categoryTabs"></div>
-      <input type="text" id="chSearchInput" class="search-input" style="display:none;" placeholder="Search channel name or number..." onkeyup="searchChannelList()" onblur="chSearchBlur()">
+      <input type="text" id="chSearchInput" class="search-input" style="display:none;" placeholder="Search channel name or number..." oninput="debouncedSearchChannelList()" onblur="chSearchBlur()">
       <div id="channelListContainer"></div>
     </div>
     <div class="hint-bar"><span>UP/DOWN Scroll / Genre bar / Buttons</span><span>LEFT/RIGHT Genre</span><span>OK Play</span><span><i class="hint-dot" style="background:#EC7A2B"></i>MENU Favourite &hearts;</span><span>BACK Exit</span></div>
@@ -1368,7 +1544,8 @@
       <span class="dish-logo">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span><span class="win-sep"></span><span class="win-title">Live Program Guide (EPG)</span>
       <div class="win-header-right">
         <button class="close-btn tnav" onclick="refreshLiveEpgNow()">SYNC LIVE</button>
-        <button class="close-btn tnav" onclick="closeAllOverlays()">EXIT</button>
+        <button class="close-btn tnav" onclick="topNavBack()">&#8592; BACK</button>
+        <button class="close-btn tnav" style="background:#B02A37;" onclick="exitApplication()">&#9211; EXIT APP</button>
       </div>
     </div>
     <div class="win-body">
@@ -1394,27 +1571,38 @@
         <span id="hdrSyncStatus" class="sync-badge sync-disconnected">DISCONNECTED</span>
         <button class="close-btn tnav" onclick="topNavMenu()">&#9776; MENU</button>
         <button class="close-btn tnav" onclick="topNavBack()">&#8592; BACK</button>
-        <button class="close-btn tnav" style="background:#1E8449;" onclick="saveAllSettingsNow()">&#10004; SAVE SETTINGS</button>
-        <button class="close-btn tnav" onclick="closeAllOverlays()">EXIT</button>
+        <button class="close-btn tnav" style="background:#1E8449;" onclick="saveAllSettingsNow()">&#10004; SAVE</button>
+        <button class="close-btn tnav" style="background:#B02A37;" onclick="exitApplication()">&#9211; EXIT APP</button>
       </div>
     </div>
     <div class="win-body">
 
-      <!-- Quick Section Open/Jump Bar (Click/Tap to Open Option) -->
+      <!-- Quick Section Bar (Android Settings Style) -->
       <div class="admin-jump-bar">
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secLangMgmt')">1. Languages</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secChannelEditor')">2. Channels &amp; URLs</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secCatMerge')">3. Categories &amp; Folders</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secStreamFilter')">4. Working &amp; Strict Mode</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secLiveSync')">5. Live Sync</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secBottomNav')">6. Bottom Nav</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secPlaylistEpg')">7. M3U &amp; IPTV URL</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secAddSingleCh')">12. + Channel</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secXtreamLogin')">13. Xtream API</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secSleepQuality')">14. Sleep &amp; Quality</button>
-        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secBackupRestore')">15. Backup</button>
-        <button class="admin-jump-btn" style="border-color:#2ECC71; color:#2ECC71;" onclick="toggleAllAdminCards(true)">Expand All</button>
-        <button class="admin-jump-btn" onclick="toggleAllAdminCards(false)">Collapse All</button>
+        <button class="admin-jump-btn" style="background:#EC7A2B; color:#fff; border-color:#FFA24D;" onclick="autoScanAllIptvNow()">&#128269; Auto-Scan All IPTV</button>
+        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secUnknownChannels')">Unknown (<span id="unkJumpCount">0</span>)</button>
+        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secChannelEditor')">Channels</button>
+        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secLangMgmt')">Languages</button>
+        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secCatMerge')">Categories</button>
+        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secM3uEpgSetup')">IPTV &amp; EPG</button>
+        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secDisplayAudio')">Display &amp; Audio</button>
+        <button class="admin-jump-btn" onclick="openAndJumpAdminSec('secParental')">Lock &amp; Backup</button>
+      </div>
+
+      <!-- DEDICATED FOLDER: UNKNOWN CATEGORY & LANGUAGE CHANNELS -->
+      <div class="set-card open" id="secUnknownChannels">
+        <div class="set-card-title">&#128193; Unknown Category &amp; Language (<span id="unkCountBadge">0</span>)<span class="set-card-arrow">&#9650;</span></div>
+        <div class="set-card-body">
+          <div style="font-size:12px; color:#A9B1C0; margin-bottom:8px;">
+            Jin channels ki Category ya Language Unknown/Other hai wo yahan aate hain. Har channel ki Category &amp; Language select karein ya Delete karein.
+          </div>
+          <div style="margin-bottom:8px;">
+            <button class="action-btn" onclick="autoDetectUnknownsNow()">&#9889; Auto-Detect Unknowns</button>
+            <button class="action-btn-sec" onclick="saveAllUnknownEdits()">&#10004; Save All Unknown</button>
+            <button class="action-btn-danger" onclick="deleteAllUnknownChannels()">&#128465; Delete All Unknown</button>
+          </div>
+          <div id="unknownChannelsList" style="max-height:320px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
+        </div>
       </div>
 
       <!-- SECTION 1: LANGUAGE MANAGEMENT -->
@@ -1455,12 +1643,12 @@
         <div class="set-row">
           <label class="set-label">Auto Channel Numbers (When Adding / Importing New Channels):</label>
           <select id="setAutoChannelNum" class="set-select" onchange="saveSettingsFromUI()">
-            <option value="true">ON - Preserve Existing &amp; Auto-Assign Next Available Number</option>
-            <option value="false">OFF - Use Category Block Numbering (100, 200, 300...)</option>
+            <option value="false" selected>Category Block A-Z (Music 100, Movie 200, Ent 300... 900)</option>
+            <option value="true">Sequential Auto-Numbering (101, 102, 103...)</option>
           </select>
         </div>
         <div class="set-row">
-          <input type="text" id="edSearch" class="set-input" placeholder="Search channel name or number..." oninput="edRender(true)">
+          <input type="text" id="edSearch" class="set-input" placeholder="Search channel name or number..." oninput="debouncedEdRender()">
         </div>
         <div class="set-row">
           <label class="set-label">Filter by Category / Folder:</label>
@@ -1475,7 +1663,7 @@
         <div class="ed-status" id="edStatus"></div>
         <button class="action-btn" onclick="edSave()">Save Channel Changes</button>
         <button class="action-btn-sec" onclick="edDiscard()">Discard</button>
-        <button class="action-btn-sec" onclick="sortChannelsByNumber()">Sort List by Channel #</button>
+        <button class="action-btn-sec" onclick="sortChannelsByNumber()">Sort by Channel #</button><button class="action-btn-sec" onclick="sortChannelsAZAndRenumber()">Sort A-Z (Category 100-900)</button>
         <div id="edList" style="margin-top:8px;"></div>
         <button class="action-btn-sec" id="edMoreBtn" onclick="edMore()" style="display:none;">Show More Channels</button>
         <div style="margin-top:6px;">
@@ -1550,54 +1738,6 @@
       </div>
       </div>
 
-      <!-- SECTION 5: LIVE SYNC - FIREBASE / SUPPORTED BACKEND -->
-      <div class="set-card" id="secLiveSync">
-        <div class="set-card-title">5. Live Sync &ndash; Firebase Realtime Backend <span id="cardSyncStatus" class="sync-badge sync-disconnected">DISCONNECTED</span><span class="set-card-arrow">&#9660;</span></div>
-        <div class="set-card-body">
-        <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">
-          Connect your Firebase Realtime Database to publish and live-sync channels, custom channel numbers, merged folders, language settings, and bottom navigation across connected TV devices. Credentials stay stored locally on this device and are masked after save.
-        </div>
-        <div class="set-row">
-          <label class="set-label">Firebase API Key:</label>
-          <input type="password" id="fbApiKey" class="set-input" autocomplete="off" placeholder="AIzaSy...">
-        </div>
-        <div class="set-row">
-          <label class="set-label">Auth Domain:</label>
-          <input type="text" id="fbAuthDomain" class="set-input" autocomplete="off" placeholder="your-project.firebaseapp.com">
-        </div>
-        <div class="set-row">
-          <label class="set-label">Database URL (Required for Live Sync):</label>
-          <input type="text" id="fbDatabaseURL" class="set-input" autocomplete="off" placeholder="https://your-project-default-rtdb.firebaseio.com">
-        </div>
-        <div class="set-row">
-          <label class="set-label">Project ID:</label>
-          <input type="text" id="fbProjectId" class="set-input" autocomplete="off" placeholder="your-project-id">
-        </div>
-        <div class="set-row">
-          <label class="set-label">App ID:</label>
-          <input type="text" id="fbAppId" class="set-input" autocomplete="off" placeholder="1:1234567890:web:abcdef">
-        </div>
-        <div class="set-row">
-          <label class="set-label">Sync Channel / Room Path (Shared across your devices):</label>
-          <input type="text" id="fbSyncRoom" class="set-input" value="tv3_iptv/admin_config" placeholder="tv3_iptv/admin_config">
-        </div>
-        <div class="set-row">
-          <label class="set-label">Live Sync Mode (Auto-Sync Changes Across Connected Devices):</label>
-          <select id="setLiveSyncEnabled" class="set-select" onchange="toggleLiveSyncMode()">
-            <option value="false">OFF - Manual Publish / Pull Only</option>
-            <option value="true">ON - Live Auto-Sync Enabled</option>
-          </select>
-        </div>
-        <div class="ed-status" id="syncStatusMsg">Status: Disconnected. Enter Firebase config and click Save &amp; Test Connection.</div>
-        <div>
-          <button class="action-btn" onclick="saveAndTestFirebase()">Save &amp; Test Connection</button>
-          <button class="action-btn" style="background:#1F6FB2;" onclick="publishToFirebase(false)">Publish Now</button>
-          <button class="action-btn-sec" onclick="pullFromFirebase(false)">Pull Remote State</button>
-          <button class="action-btn-danger" onclick="disconnectFirebase()">Disconnect</button>
-        </div>
-      </div>
-      </div>
-
       <!-- SECTION 6: BOTTOM NAVIGATION MANAGER -->
       <div class="set-card" id="secBottomNav">
         <div class="set-card-title">6. Bottom Navigation Manager<span class="set-card-arrow">&#9660;</span></div>
@@ -1669,20 +1809,17 @@
       </div>
       </div>
 
-      <!-- Remote key test -->
-      <div class="set-card">
-        <div class="set-card-title">8. Remote Key Test (TCL / Android TV Remote)<span class="set-card-arrow">&#9660;</span></div>
-        <div class="set-card-body">
-        <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">Button dabake remote ke kisi bhi key ka code dekho (LIST, P+, P- etc). Band karne ke liye Back dabao.</div>
-        <div id="keyTestOut" style="font-size:15px; color:#fff; margin-bottom:8px;">Not started.</div>
-        <button class="action-btn" onclick="keyTestOn = true; document.getElementById('keyTestOut').innerHTML = 'Press any remote key...';">Start Key Test</button>
-      </div>
-      </div>
-
       <!-- Display & Fullscreen Settings -->
-      <div class="set-card">
+      <div class="set-card" id="secDisplayAudio">
         <div class="set-card-title">9. Audio Default, Display &amp; Fullscreen Settings<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
+        <div class="set-row">
+          <label class="set-label">Extended Codec Player (.ts + HEVC / Audio-Only Fix):</label>
+          <select id="setExtendedCodecPlayer" class="set-select" onchange="saveSettingsFromUI()">
+            <option value="true" selected>ON - Auto-Fix Audio-Only &amp; Play .ts (mpegts.js + movi-player)</option>
+            <option value="false">OFF - Standard HLS Player Only (Fastest for Old Android)</option>
+          </select>
+        </div>
         <div class="set-row">
           <label class="set-label">Preferred Audio Language (Auto-Select):</label>
           <select id="setPrefLang" class="set-select" onchange="saveSettingsFromUI()">
@@ -1698,10 +1835,9 @@
         </div>
         <div class="set-row">
           <label class="set-label">Screen Mode &amp; Browser Toolbar:</label>
-          <button class="action-btn" onclick="toggleAppFullscreen()">Toggle Fullscreen (Hide Toolbar)</button>
+          <button class="action-btn" onclick="requestAppFullscreen(false)">Fullscreen Hide Toolbar: ALWAYS ON</button>
           <select id="setAutoFs" class="set-select" onchange="saveSettingsFromUI()" style="margin-top:6px;">
-            <option value="true">Auto Fullscreen at start: ON (Default)</option>
-            <option value="false">Auto Fullscreen at start: OFF</option>
+            <option value="true" selected>Fullscreen Hide Toolbar: ALWAYS ON</option>
           </select>
         </div>
         <div class="set-row">
@@ -1733,7 +1869,7 @@
       </div>
 
       <!-- Parental Control (Child Lock) -->
-      <div class="set-card">
+      <div class="set-card" id="secParental">
         <div class="set-card-title">10. Parental Control (Child Lock)<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div class="set-row">
@@ -1752,17 +1888,17 @@
       </div>
 
       <!-- Playlist & Live EPG Setup -->
-      <div class="set-card">
+      <div class="set-card" id="secM3uEpgSetup">
         <div class="set-card-title">11. Playlist M3U &amp; Live EPG XMLTV Feed Setup<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div class="set-row">
           <label class="set-label">IPTV M3U Playlist URL (Edit &amp; Save):</label>
-          <input type="text" id="setM3uUrl" class="set-input" placeholder="https://...">
+          <input type="text" id="setM3uUrl" class="set-input" value="https://sanhubweb.github.io/LIVE/playlists/my-channels.m3u" placeholder="https://sanhubweb.github.io/LIVE/playlists/my-channels.m3u">
           <div style="margin-top:6px;">
             <button class="action-btn" onclick="saveAndLoadM3uUrl()">Save &amp; Load IPTV URL</button>
-            <button class="action-btn-sec" onclick="setPresetM3u('https://iptv-org.github.io/iptv/countries/in.m3u')">India (in.m3u)</button>
-            <button class="action-btn-sec" onclick="setPresetM3u('https://iptv-org.github.io/iptv/languages/hin.m3u')">Hindi (hin.m3u)</button>
-            <button class="action-btn-sec" onclick="loadBuiltInChannelsOnly()">Built-In Verified</button>
+            <button class="action-btn-sec" onclick="setPresetM3u('https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_india.m3u8')">Free-TV India</button>
+            <button class="action-btn-sec" onclick="setPresetM3u('https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_in.m3u')">Samsung TV+ IN</button>
+            <button class="action-btn-sec" onclick="setPresetM3u('https://iptv-org.github.io/iptv/countries/in.m3u')">IPTV-Org India</button>
           </div>
         </div>
         <div class="set-row">
@@ -1892,11 +2028,12 @@
           <button class="action-btn" style="background:#1E8449; font-size:14px; padding:10px 20px;" onclick="saveAllSettingsNow()">&#10004; Save All Settings</button>
           <button class="action-btn-sec" onclick="topNavBack()">&#8592; Back</button>
           <button class="action-btn-sec" onclick="topNavMenu()">&#9776; Main Menu</button>
+          <button class="action-btn-danger" onclick="exitApplication()">&#9211; Exit Application</button>
         </div>
       </div>
 
       <!-- Factory Reset -->
-      <div class="set-card">
+      <div class="set-card" id="secSystemReset">
         <div class="set-card-title">16. System Reset<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <p style="font-size:12px; color:#A9A9A9; margin-bottom:8px;">Restore default DishTV settings, PIN (0000), navigation bar, and built-in channel list.</p>
@@ -1912,7 +2049,8 @@
     <div class="win-header">
       <span class="dish-logo">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span><span class="win-sep"></span><span class="win-title">Signal Test &amp; Satellite Auto Scan</span>
       <div class="win-header-right">
-        <button class="close-btn tnav" onclick="closeAllOverlays()">EXIT</button>
+        <button class="close-btn tnav" onclick="topNavBack()">&#8592; BACK</button>
+        <button class="close-btn tnav" style="background:#B02A37;" onclick="exitApplication()">&#9211; EXIT APP</button>
       </div>
     </div>
     <div class="win-body">
@@ -1944,7 +2082,8 @@
     <div class="win-header">
       <span class="dish-logo">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span><span class="win-sep"></span><span class="win-title">My Account &amp; STB Diagnostics</span>
       <div class="win-header-right">
-        <button class="close-btn tnav" onclick="closeAllOverlays()">EXIT</button>
+        <button class="close-btn tnav" onclick="topNavBack()">&#8592; BACK</button>
+        <button class="close-btn tnav" style="background:#B02A37;" onclick="exitApplication()">&#9211; EXIT APP</button>
       </div>
     </div>
     <div class="win-body">
@@ -1979,6 +2118,17 @@
     </div>
   </div>
 
+  <!-- EXIT APPLICATION CONFIRMATION OVERLAY -->
+  <div id="exitConfirmOverlay" class="stb-overlay" style="z-index:120; background:rgba(0,0,0,0.92);">
+    <div style="position:absolute; top:28%; left:50%; width:400px; margin-left:-200px; background:#181C24; border:2px solid #EC7A2B; border-radius:14px; padding:22px; text-align:center;">
+      <div style="font-size:18px; font-weight:bold; color:#EC7A2B; margin-bottom:8px;">EXIT APPLICATION</div>
+      <div style="font-size:13px; color:#EEEEEE; margin-bottom:18px;">Kya aap application band karna chahte hain?</div>
+      <button class="action-btn-danger dpad-focus" id="exitConfirmCloseBtn" onclick="confirmExitCloseApp()">&#9211; Close App</button>
+      <button class="action-btn" id="exitResumeBtn" onclick="resumeFromExitOverlay()">&#9654; Resume TV</button>
+      <button class="action-btn-sec" onclick="topNavBack()">&#8592; Back</button>
+    </div>
+  </div>
+
   <!-- TOAST MESSAGE -->
   <div id="stbToast">Message</div>
 
@@ -2007,23 +2157,25 @@
     { id: 'tab_epg', label: 'TV Guide', icon: '&#128197;', action: 'epgGuide', visible: true, enabled: true },
     { id: 'tab_fav', label: 'Favorites', icon: '&#9829;', action: 'favorites', visible: true, enabled: true },
     { id: 'tab_lang', label: 'Audio / Lang', icon: '&#128266;', action: 'audioLang', visible: true, enabled: true },
-    { id: 'tab_admin', label: 'Admin', icon: '&#9881;', action: 'settings', visible: true, enabled: true }
+    { id: 'tab_admin', label: 'Admin', icon: '&#9881;', action: 'settings', visible: true, enabled: true },
+    { id: 'tab_exit', label: 'Exit App', icon: '&#9211;', action: 'exitApp', visible: true, enabled: true }
   ];
 
   var defaultSettings = {
+    extendedCodecPlayer: true,
     aspectRatio: 'fit',
     bannerTimeout: 5000,
     osdOpacity: '1',
     parentalEnabled: true,
     parentalPin: '0000',
-    prefLang: 'hi',
-    m3uUrl: 'https://iptv-org.github.io/iptv/countries/in.m3u',
+    prefLang: 'mr',
+    m3uUrl: 'https://sanhubweb.github.io/LIVE/playlists/my-channels.m3u',
     epgUrl: 'https://raw.githubusercontent.com/mitthu786/tvepg/main/epg.xml.gz',
     filterWorking: false,
     hideDeadChannels: true,
     strictMode: false,
     autoSkipDead: true,
-    autoChannelNumbers: true,
+    autoChannelNumbers: false,
     autoCategoryMerge: true,
     channelLangs: [],
     hiddenLangs: [],
@@ -2073,6 +2225,123 @@
 
   // Player & OSD Timers
   var hlsPlayer = null;
+
+  var MPEGTS_URL = 'https://cdn.jsdelivr.net/npm/mpegts.js@1.8.0/dist/mpegts.min.js';
+  var MOVI_URL = 'https://cdn.jsdelivr.net/npm/movi-player/dist/element.global.js';
+  var mpegtsPlayer = null;
+  var moviPlayerEl = null;
+  var audioOnlyCheckTimer = null;
+
+  function destroyExtraPlayers() {
+    if (audioOnlyCheckTimer) {
+      clearTimeout(audioOnlyCheckTimer);
+      audioOnlyCheckTimer = null;
+    }
+    if (mpegtsPlayer) {
+      try {
+        mpegtsPlayer.pause();
+        mpegtsPlayer.unload();
+        mpegtsPlayer.detachMediaElement();
+        mpegtsPlayer.destroy();
+      } catch (eMp) {}
+      mpegtsPlayer = null;
+    }
+    if (moviPlayerEl) {
+      try {
+        if (moviPlayerEl.pause) moviPlayerEl.pause();
+        if (moviPlayerEl.parentNode) moviPlayerEl.parentNode.removeChild(moviPlayerEl);
+      } catch (eMv) {}
+      moviPlayerEl = null;
+    }
+    var vid = document.getElementById('tvVideo');
+    if (vid) vid.style.display = '';
+  }
+
+  function isMpegTsUrl(u) {
+    if (!u) return false;
+    return /\.(ts|flv)(\?|$)/i.test(u) || /output=ts/i.test(u);
+  }
+
+  function playWithMpegTs(ch, streamUrl, onFail) {
+    var vid = document.getElementById('tvVideo');
+    function start() {
+      if (typeof mpegts === 'undefined' || !mpegts.isSupported || !mpegts.isSupported()) {
+        if (onFail) onFail();
+        return;
+      }
+      try {
+        mpegtsPlayer = mpegts.createPlayer({
+          type: /\.flv(\?|$)/i.test(streamUrl) ? 'flv' : 'mpegts',
+          isLive: true,
+          url: streamUrl
+        }, {
+          enableWorker: true,
+          enableStashBuffer: false,
+          stashInitialSize: 128
+        });
+        mpegtsPlayer.attachMediaElement(vid);
+        mpegtsPlayer.load();
+        var pr = mpegtsPlayer.play();
+        if (pr && pr.catch) pr.catch(function() {});
+        mpegtsPlayer.on(mpegts.Events.ERROR, function() {
+          if (channels[currentChannelIndex] === ch && onFail) onFail();
+        });
+      } catch (e) {
+        if (onFail) onFail();
+      }
+    }
+    if (typeof mpegts !== 'undefined') start();
+    else loadScriptOnce(MPEGTS_URL, function(ok) { if (ok && channels[currentChannelIndex] === ch) start(); else if (onFail) onFail(); });
+  }
+
+  function playWithMoviPlayer(ch, streamUrl) {
+    if (channels[currentChannelIndex] !== ch) return;
+    if (hlsPlayer) { try { hlsPlayer.destroy(); } catch (e) {} hlsPlayer = null; }
+    destroyExtraPlayers();
+    var vid = document.getElementById('tvVideo');
+    var container = document.getElementById('videoContainer');
+    var statusBox = document.getElementById('streamStatusBox');
+    var statusTitle = document.getElementById('statusTitle');
+    var statusMsg = document.getElementById('statusMsg');
+    if (vid) {
+      try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (eV) {}
+      vid.style.display = 'none';
+    }
+    if (statusTitle) statusTitle.innerHTML = 'Loading Extended Codec Player...';
+    if (statusMsg) statusMsg.innerHTML = 'Decoding ' + esc(ch.name) + ' via Movi WASM Player...';
+    if (statusBox) statusBox.style.setProperty('display', 'block', 'important');
+
+    function mount() {
+      if (channels[currentChannelIndex] !== ch) return;
+      try {
+        moviPlayerEl = document.createElement('movi-player');
+        moviPlayerEl.setAttribute('src', streamUrl);
+        moviPlayerEl.setAttribute('autoplay', '');
+        moviPlayerEl.style.width = '100%';
+        moviPlayerEl.style.height = '100%';
+        moviPlayerEl.style.display = 'block';
+        moviPlayerEl.style.backgroundColor = '#000';
+        container.appendChild(moviPlayerEl);
+        setTimeout(function() {
+          if (statusBox) statusBox.style.display = 'none';
+          scheduleOsdHide(stbSettings.bannerTimeout > 0 ? stbSettings.bannerTimeout : 3500);
+        }, 1200);
+      } catch (eM) {
+        if (statusTitle) statusTitle.innerHTML = 'Codec Not Supported';
+        if (statusMsg) statusMsg.innerHTML = esc(ch.name) + ' cannot be decoded on this device.';
+      }
+    }
+
+    if (window.customElements && window.customElements.get && window.customElements.get('movi-player')) {
+      mount();
+    } else {
+      loadScriptOnce(MOVI_URL, function(ok) {
+        if (ok) mount();
+        else if (statusMsg) statusMsg.innerHTML = 'Could not load Movi WASM Player.';
+      });
+    }
+  }
+
   var bannerTimer = null;
   var waitBoxTimer = null;
   var OSD_ALWAYS = false; try { OSD_ALWAYS = /[?&]bar=1(&|$)/.test(window.location.search || ''); } catch (eQ) {}
@@ -2141,8 +2410,11 @@
   function createCorsSafeHlsPlayer(useProxyMode) {
     if (typeof Hls === 'undefined' || !Hls.isSupported()) return null;
     var cfg = {
-      maxBufferLength: 6,
-      maxMaxBufferLength: 15,
+      maxBufferLength: 3,
+      maxMaxBufferLength: 8,
+      manifestLoadingTimeOut: 4000,
+      levelLoadingTimeOut: 4000,
+      fragLoadingTimeOut: 5000,
       startLevel: -1,
       enableWorker: true,
       xhrSetup: function(xhr, url) {
@@ -2204,19 +2476,9 @@
   }
 
   function markChannelDead(ch, reason) {
+    // Channels are never deleted or permanently hidden automatically; only try alternative/next stream
     if (!ch || !ch.url) return;
-    if (navigator.onLine === false || !sessionPlayedOk) return;
-    var others = 0;
-    for (var q = 0; q < channels.length; q++) {
-      if (channels[q].url !== ch.url && !deadChannelsMap[channels[q].url]) others++;
-    }
-    if (others === 0) return;
-    deadChannelsMap[ch.url] = reason || 'failed';
     if (verifiedUrlsMap[ch.url]) delete verifiedUrlsMap[ch.url];
-    saveDeadMap();
-    if (stbSettings.hideDeadChannels !== false && isElementTrulyVisible('channelListOverlay')) {
-      renderChannelList();
-    }
   }
 
   function markChannelVerified(ch) {
@@ -2255,12 +2517,20 @@
   // ===== Channel logo badge =====
   var BADGE_COLORS = ['#C0392B','#1F6FB2','#1E8449','#8E44AD','#D35400','#117A65','#B03A2E','#2C3E50','#9A7D0A','#6C3483'];
   function logoTileHtml(ch, noImg) {
-    var words = String(ch.name || 'TV').replace(/\b(HD|SD|LIVE)\b/ig, ' ').replace(/[^A-Za-z0-9\u0900-\u097F]+/g, ' ').replace(/^\s+|\s+$/g, '').split(/\s+/);
-    var big = (words[0] || 'TV').substring(0, 7).toUpperCase();
-    var small = words[1] ? words[1].substring(0, 9).toUpperCase() : '';
-    var h = 0, key = words[0] || 'TV';
-    for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 1000;
-    var bg = BADGE_COLORS[h % BADGE_COLORS.length];
+    var brand = getChannelBrandLogo(ch);
+    var bg, big, small;
+    if (brand) {
+      bg = brand.bg;
+      big = brand.top;
+      small = brand.sub;
+    } else {
+      var words = String(ch.name || 'TV').replace(/\b(HD|SD|LIVE)\b/ig, ' ').replace(/[^A-Za-z0-9\u0900-\u097F]+/g, ' ').replace(/^\s+|\s+$/g, '').split(/\s+/);
+      big = (words[0] || 'TV').substring(0, 7).toUpperCase();
+      small = words[1] ? words[1].substring(0, 9).toUpperCase() : '';
+      var h = 0, key = words[0] || 'TV';
+      for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 1000;
+      bg = BADGE_COLORS[h % BADGE_COLORS.length];
+    }
     var html = '<div class="logo-badge" style="background:' + bg + ';"><span><b>' + esc(big) + '</b>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</span></div>';
     if (ch.logo && !noImg) html += '<img src="' + esc(ch.logo) + '" onerror="this.style.display=\'none\'">';
     return html;
@@ -2284,7 +2554,7 @@
   }
 
   var LANG_HINTS = [
-    ['Marathi', 'marathi|majha|saam tv|lokmat|pravah|jai maharashtra|mi marathi|zee talkies|fakt marathi|sahyadri|zee 24 taas|maharashtra'],
+    ['Marathi', 'marathi|majha|saam tv|lokmat|pravah|jai maharashtra|mi marathi|zee talkies|fakt marathi|sahyadri|zee 24 taas|maharashtra|jhakaas|maiboli|sangeet marathi|zee vajwa|zee yuva|chitramandir|lokshahi|pudhari|tv9 marathi|ndtv marathi|sony marathi|colors marathi|star pravah|sun marathi|marathibana|pravah picture'],
     ['Tamil', 'tamil|sun tv|sun news|sun music|vijay|polimer|thanthi|puthiya|kalaignar|raj tv|raj news|captain tv|jaya tv|news7|news j|win tv|vendhar|makkal|murasu|seithigal'],
     ['Telugu', 'telugu|etv telugu|etv cinema|etv life|etv plus|etv abhiruchi|gemini|maa tv|maa music|maa movies|maa gold|ntv|sakshi|abn|v6|hmtv|tv5 news|studio n|suman tv|sumantv'],
     ['Kannada', 'kannada|suvarna|udaya|kasturi|public tv|digvijay|news first'],
@@ -2317,10 +2587,13 @@
     return '';
   }
   function getChLang(ch) {
-    if (!ch) return '';
+    if (!ch) return 'Other';
     if (ch.lang) return ch.lang;
     var k = ch.url || ch.name;
-    if (langCache[k] === undefined) langCache[k] = inferLang(ch);
+    if (langCache[k] === undefined) {
+      var inf = inferLang(ch);
+      langCache[k] = inf || 'Other';
+    }
     return langCache[k];
   }
   function langSelected(list, name) {
@@ -2724,6 +2997,209 @@
     };
   }
 
+  /* ============================================================================
+     FREE IPTV AUTO-SOURCE DISCOVERY, LIVE STATUS SHOW & AUTO URL FAILOVER
+     ============================================================================ */
+  var FREE_IPTV_SOURCES = [
+    'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_india.m3u8',
+    'https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/main/playlists/samsungtvplus_in.m3u',
+    'https://iptv-org.github.io/iptv/countries/in.m3u'
+  ];
+  var channelAltUrlsMap = {};
+  var autoDiscoveryStarted = false;
+
+  function canonicalChannelKey(name) {
+    var s = String(name || '').toLowerCase();
+    s = s.replace(/\([^)]*\)/g, ' ').replace(/\[[^\]]*\]/g, ' ');
+    s = s.replace(/\b(4k|uhd|fhd|full\s*hd|1080p?|720p?|576p?|575p?|480p?|360p?|240p?|hd|sd|hevc|h264|h265|live|india|indian|tv|channel|\d{3,4})\b/gi, ' ');
+    return s.replace(/[^a-z0-9]/g, '');
+  }
+
+  function qualityScoreOfChannel(ch) {
+    var score = 0;
+    var blob = (String(ch && ch.name || '') + ' ' + String(ch && ch.res || '') + ' ' + String(ch && ch.url || '')).toLowerCase();
+    if (blob.indexOf('4k') !== -1 || blob.indexOf('uhd') !== -1 || blob.indexOf('2160') !== -1) score += 60;
+    else if (blob.indexOf('fhd') !== -1 || blob.indexOf('1080') !== -1) score += 45;
+    else if (blob.indexOf('hd') !== -1 || blob.indexOf('720') !== -1 || (ch && ch.res === 'HD')) score += 30;
+    else score += 10;
+    if (ch && ch.logo) score += 15;
+    if (ch && /^https:\/\//i.test(ch.url || '')) score += 10;
+    return score;
+  }
+
+  function deduplicateBestQualityChannels(list) {
+    var byKey = {};
+    var order = [];
+    var i, ch, key, existing;
+    for (i = 0; i < list.length; i++) {
+      ch = list[i];
+      if (!ch || !ch.url) continue;
+      if (!ch.lang) {
+        var det = inferLang(ch);
+        if (det) ch.lang = det;
+      }
+      key = canonicalChannelKey(ch.name) || normalizeKey(ch.url);
+      registerAltStreamUrl(ch.name, ch.url);
+      if (!byKey.hasOwnProperty(key)) {
+        byKey[key] = ch;
+        order.push(key);
+      } else {
+        existing = byKey[key];
+        if (!existing.logo && ch.logo) existing.logo = ch.logo;
+        if (qualityScoreOfChannel(ch) > qualityScoreOfChannel(existing)) {
+          var keepNum = existing.num;
+          var keepNow = existing.now;
+          var keepNext = existing.next;
+          byKey[key] = ch;
+          if (keepNum) byKey[key].num = keepNum;
+          if (!byKey[key].now && keepNow) byKey[key].now = keepNow;
+          if (!byKey[key].next && keepNext) byKey[key].next = keepNext;
+        }
+      }
+    }
+    var out = [];
+    for (i = 0; i < order.length; i++) out.push(byKey[order[i]]);
+    return out;
+  }
+
+  function registerAltStreamUrl(chName, url) {
+    var key = canonicalChannelKey(chName || '');
+    if (!key || !url || !/^https?:\/\//i.test(url)) return;
+    if (!channelAltUrlsMap[key]) channelAltUrlsMap[key] = [];
+    if (channelAltUrlsMap[key].indexOf(url) === -1) {
+      channelAltUrlsMap[key].push(url);
+    }
+  }
+
+  function seedAltUrlsFromCatalog() {
+    var i;
+    for (i = 0; i < channels.length; i++) {
+      if (channels[i] && channels[i].name && channels[i].url) {
+        registerAltStreamUrl(channels[i].name, channels[i].url);
+      }
+    }
+    if (typeof HINDI_CHANNELS_CATALOG !== 'undefined') {
+      for (i = 0; i < HINDI_CHANNELS_CATALOG.length; i++) {
+        registerAltStreamUrl(HINDI_CHANNELS_CATALOG[i].name, HINDI_CHANNELS_CATALOG[i].url);
+      }
+    }
+    if (typeof ENGLISH_CHANNELS_CATALOG !== 'undefined') {
+      for (i = 0; i < ENGLISH_CHANNELS_CATALOG.length; i++) {
+        registerAltStreamUrl(ENGLISH_CHANNELS_CATALOG[i].name, ENGLISH_CHANNELS_CATALOG[i].url);
+      }
+    }
+    if (typeof builtInChannels !== 'undefined') {
+      for (i = 0; i < builtInChannels.length; i++) {
+        registerAltStreamUrl(builtInChannels[i].name, builtInChannels[i].url);
+      }
+    }
+  }
+
+  function autoDiscoverFreeIptvSources(silent) {
+    seedAltUrlsFromCatalog();
+    var addedNewChannels = 0;
+    var srcList = FREE_IPTV_SOURCES.slice(0);
+    if (stbSettings && stbSettings.m3uUrl && srcList.indexOf(stbSettings.m3uUrl) === -1) {
+      srcList.unshift(stbSettings.m3uUrl);
+    }
+    var i;
+
+    for (i = 0; i < srcList.length; i++) {
+      (function(srcUrl) {
+        fetchExternalText(srcUrl, 12000, function(m3uText) {
+          if (!m3uText || m3uText.indexOf('#EXTINF') === -1) return;
+          var parsed = parseM3uRaw(m3uText, Infinity, false);
+          var dedupParsed = deduplicateBestQualityChannels(parsed);
+          var existingByKey = {};
+          var k, p, cKey;
+          for (k = 0; k < channels.length; k++) {
+            cKey = canonicalChannelKey(channels[k].name) || normalizeKey(channels[k].url);
+            existingByKey[cKey] = k;
+          }
+          for (k = 0; k < dedupParsed.length; k++) {
+            p = dedupParsed[k];
+            if (!p || !p.url) continue;
+            registerAltStreamUrl(p.name, p.url);
+            var pLang = p.lang || inferLang(p);
+            var pKey = canonicalChannelKey(p.name) || normalizeKey(p.url);
+            if (true) {
+              p.lang = pLang || 'Other';
+              p.cat = normalizeCategory(p.rawGroup || p.cat, p.name) || 'Other';
+              if (!existingByKey.hasOwnProperty(pKey)) {
+                existingByKey[pKey] = channels.length;
+                channels.push(p);
+                addedNewChannels++;
+              } else {
+                var exIdx = existingByKey[pKey];
+                var exCh = channels[exIdx];
+                if (!exCh.logo && p.logo) exCh.logo = p.logo;
+                if (qualityScoreOfChannel(p) > qualityScoreOfChannel(exCh)) {
+                  exCh.url = p.url;
+                  exCh.res = p.res || exCh.res;
+                  if (p.logo) exCh.logo = p.logo;
+                }
+              }
+            }
+          }
+          if (addedNewChannels > 0) {
+            var curUrl = channels[currentChannelIndex] ? channels[currentChannelIndex].url : '';
+            channels = assignCategoryNumbers(deduplicateBestQualityChannels(channels));
+            if (curUrl) {
+              for (var uIdx = 0; uIdx < channels.length; uIdx++) {
+                if (channels[uIdx].url === curUrl) { currentChannelIndex = uIdx; break; }
+              }
+            }
+            try { saveChannelsToStorage(channels); } catch (eS) {}
+            applyLiveEpgToChannels();
+            rebuildChannelListTabs();
+            renderChannelList();
+            if (!silent) {
+              showToast('Auto-added ' + addedNewChannels + ' new Hindi/Marathi/English channels');
+            }
+          }
+        }, function() {});
+      })(srcList[i]);
+    }
+  }
+
+  function findNextAltUrlForChannel(ch, currentTriedUrl) {
+    if (!ch) return '';
+    seedAltUrlsFromCatalog();
+    var key = canonicalChannelKey(ch.name || '');
+    var pool = channelAltUrlsMap[key] || [];
+    for (var i = 0; i < pool.length; i++) {
+      var cand = pool[i];
+      if (cand && cand !== currentTriedUrl && cand !== ch.url && !deadChannelsMap[cand]) {
+        return cand;
+      }
+    }
+    return '';
+  }
+
+  function autoSwitchChannelStreamUrl(ch, failedUrl, reasonText) {
+    if (!ch || channels[currentChannelIndex] !== ch) return false;
+    var nextUrl = findNextAltUrlForChannel(ch, failedUrl);
+    if (!nextUrl) return false;
+    ch.url = nextUrl;
+    try { saveChannelsToStorage(channels); } catch (e) {}
+    var statusBox = document.getElementById('streamStatusBox');
+    var statusTitle = document.getElementById('statusTitle');
+    var statusMsg = document.getElementById('statusMsg');
+    if (statusTitle) statusTitle.innerHTML = 'Channel Link Stopped - Switching URL';
+    if (statusMsg) statusMsg.innerHTML = esc(ch.name) + ' (' + esc(reasonText || 'Stream stopped') + '). Auto-changing link...';
+    if (statusBox) {
+      statusBox.setAttribute('data-err', '1');
+      statusBox.style.setProperty('display', 'block', 'important');
+    }
+    showToast('Link Stopped! Auto-changing URL for ' + ch.name);
+    setTimeout(function() {
+      if (channels[currentChannelIndex] === ch) {
+        playStream(ch, false, 0);
+      }
+    }, 650);
+    return true;
+  }
+
   function fetchExternalText(url, timeoutMs, onSuccess, onFail) {
     var cleanUrl = String(url || '').replace(/^\s+|\s+$/g, '');
     if (!cleanUrl) { if (onFail) onFail(); return; }
@@ -2779,17 +3255,137 @@
     launch(0);
   }
 
+  var MARATHI_BRAND_LOGOS = {
+    '9xjhakaas': { bg: '#E91E63', fg: '#FFFFFF', top: '9X', sub: 'JHAKAAS' },
+    'abpmajha': { bg: '#D32F2F', fg: '#FFFFFF', top: 'ABP', sub: 'MAJHA' },
+    'colorsmarathi': { bg: '#8E24AA', fg: '#FFFFFF', top: 'COLORS', sub: 'MARATHI' },
+    'colorsmarathihd': { bg: '#8E24AA', fg: '#FFFFFF', top: 'COLORS', sub: 'MARATHI HD' },
+    'ddsahyadri': { bg: '#1565C0', fg: '#FFFFFF', top: 'DD', sub: 'SAHYADRI' },
+    'sahyadri': { bg: '#1565C0', fg: '#FFFFFF', top: 'DD', sub: 'SAHYADRI' },
+    'faktmarathi': { bg: '#EF6C00', fg: '#FFFFFF', top: 'FAKT', sub: 'MARATHI' },
+    'jaimaharashtra': { bg: '#C62828', fg: '#FFFFFF', top: 'JAI', sub: 'MAHARASHTRA' },
+    'lokshahinews': { bg: '#B71C1C', fg: '#FFFFFF', top: 'LOKSHAHI', sub: 'NEWS' },
+    'lokshahi': { bg: '#B71C1C', fg: '#FFFFFF', top: 'LOKSHAHI', sub: 'NEWS' },
+    'maiboli': { bg: '#AD1457', fg: '#FFFFFF', top: 'MAIBOLI', sub: 'MUSIC' },
+    'mimarathi': { bg: '#2E7D32', fg: '#FFFFFF', top: 'MI', sub: 'MARATHI' },
+    'ndtvmarathi': { bg: '#1B5E20', fg: '#FFFFFF', top: 'NDTV', sub: 'MARATHI' },
+    'news18lokmat': { bg: '#D84315', fg: '#FFFFFF', top: 'NEWS18', sub: 'LOKMAT' },
+    'pravahpicture': { bg: '#283593', fg: '#FFFFFF', top: 'PRAVAH', sub: 'PICTURE' },
+    'pudharinews': { bg: '#00695C', fg: '#FFFFFF', top: 'PUDHARI', sub: 'NEWS' },
+    'pudhari': { bg: '#00695C', fg: '#FFFFFF', top: 'PUDHARI', sub: 'NEWS' },
+    'saamtv': { bg: '#0277BD', fg: '#FFFFFF', top: 'SAAM', sub: 'TV' },
+    'saam': { bg: '#0277BD', fg: '#FFFFFF', top: 'SAAM', sub: 'TV' },
+    'sangeetmarathi': { bg: '#6A1B9A', fg: '#FFFFFF', top: 'SANGEET', sub: 'MARATHI' },
+    'shemaroomarathibana': { bg: '#E65100', fg: '#FFFFFF', top: 'MARATHI', sub: 'BANA' },
+    'sonymarathi': { bg: '#00838F', fg: '#FFFFFF', top: 'SONY', sub: 'MARATHI' },
+    'starpravah': { bg: '#1976D2', fg: '#FFFFFF', top: 'STAR', sub: 'PRAVAH' },
+    'starpravahhd': { bg: '#1976D2', fg: '#FFFFFF', top: 'STAR', sub: 'PRAVAH HD' },
+    'sunmarathi': { bg: '#F57C00', fg: '#FFFFFF', top: 'SUN', sub: 'MARATHI' },
+    'tv9marathi': { bg: '#0D47A1', fg: '#FFFFFF', top: 'TV9', sub: 'MARATHI' },
+    'zee24taas': { bg: '#B71C1C', fg: '#FFFFFF', top: 'ZEE', sub: '24 TAAS' },
+    '24taas': { bg: '#B71C1C', fg: '#FFFFFF', top: 'ZEE', sub: '24 TAAS' },
+    'zeechitramandir': { bg: '#4527A0', fg: '#FFFFFF', top: 'ZEE', sub: 'CHITRAMANDIR' },
+    'chitramandir': { bg: '#4527A0', fg: '#FFFFFF', top: 'ZEE', sub: 'CHITRAMANDIR' },
+    'zeemarathi': { bg: '#512DA8', fg: '#FFFFFF', top: 'ZEE', sub: 'MARATHI' },
+    'zeemarathihd': { bg: '#512DA8', fg: '#FFFFFF', top: 'ZEE', sub: 'MARATHI HD' },
+    'zeetalkies': { bg: '#6A1B9A', fg: '#FFFFFF', top: 'ZEE', sub: 'TALKIES' },
+    'zeetalkieshd': { bg: '#6A1B9A', fg: '#FFFFFF', top: 'ZEE', sub: 'TALKIES HD' },
+    'zeevajwa': { bg: '#C2185B', fg: '#FFFFFF', top: 'ZEE', sub: 'VAJWA' },
+    'vajwa': { bg: '#C2185B', fg: '#FFFFFF', top: 'ZEE', sub: 'VAJWA' },
+    'zeeyuva': { bg: '#00796B', fg: '#FFFFFF', top: 'ZEE', sub: 'YUVA' },
+    'yuva': { bg: '#00796B', fg: '#FFFFFF', top: 'ZEE', sub: 'YUVA' }
+  };
+
+  function getChannelBrandLogo(ch) {
+    if (!ch) return null;
+    var k = normalizeKey(ch.name || '').replace(/(sd|4k|fhd|live|in|hindi|marathi)$/g, '');
+    if (HINDI_EXTRA_LOGOS[k]) return HINDI_EXTRA_LOGOS[k];
+    if (MARATHI_BRAND_LOGOS[k]) return MARATHI_BRAND_LOGOS[k];
+    var kNoHd = k.replace(/hd$/g, '');
+    if (HINDI_EXTRA_LOGOS[kNoHd]) return HINDI_EXTRA_LOGOS[kNoHd];
+    if (MARATHI_BRAND_LOGOS[kNoHd]) return MARATHI_BRAND_LOGOS[kNoHd];
+    return null;
+  }
+
+  var HINDI_EXTRA_LOGOS = {
+    '9xm': { bg: '#E53935', fg: '#FFFFFF', top: '9XM', sub: 'HINDI' },
+    'b4umovies': { bg: '#D81B60', fg: '#FFFFFF', top: 'B4U', sub: 'MOVIES' },
+    'b4umusic': { bg: '#8E24AA', fg: '#FFFFFF', top: 'B4U', sub: 'MUSIC' },
+    'bigmagic': { bg: '#FB8C00', fg: '#FFFFFF', top: 'BIG', sub: 'MAGIC' },
+    'colorsrishtey': { bg: '#7B1FA2', fg: '#FFFFFF', top: 'RISHTEY', sub: 'HINDI' },
+    'dangaltv': { bg: '#E65100', fg: '#FFFFFF', top: 'DANGAL', sub: 'HINDI' },
+    'ddnationalhd': { bg: '#1565C0', fg: '#FFFFFF', top: 'DD', sub: 'NATIONAL' },
+    'ddnews': { bg: '#0D47A1', fg: '#FFFFFF', top: 'DD', sub: 'NEWS' },
+    'goldmines': { bg: '#F9A825', fg: '#FFFFFF', top: 'GOLD', sub: 'MINES' },
+    'goldminesbollywood': { bg: '#F57F17', fg: '#FFFFFF', top: 'GOLDMINES', sub: 'BOLLYWOOD' },
+    'goldminesmovies': { bg: '#EF6C00', fg: '#FFFFFF', top: 'GOLDMINES', sub: 'MOVIES' },
+    'mastiii': { bg: '#C2185B', fg: '#FFFFFF', top: 'MASTIII', sub: 'MUSIC' },
+    'mtvbeats': { bg: '#AD1457', fg: '#FFFFFF', top: 'MTV', sub: 'BEATS' },
+    'shemaroobollywood': { bg: '#D84315', fg: '#FFFFFF', top: 'SHEMAROO', sub: 'BOLLYWOOD' },
+    'shemarootv': { bg: '#E64A19', fg: '#FFFFFF', top: 'SHEMAROO', sub: 'TV' },
+    'sonywah': { bg: '#1E88E5', fg: '#FFFFFF', top: 'SONY', sub: 'WAH' },
+    'starutsav': { bg: '#1976D2', fg: '#FFFFFF', top: 'STAR', sub: 'UTSAV' },
+    'starutsavmovies': { bg: '#0288D1', fg: '#FFFFFF', top: 'UTSAV', sub: 'MOVIES' },
+    'zeeanmol': { bg: '#5E35B1', fg: '#FFFFFF', top: 'ZEE', sub: 'ANMOL' },
+    'zeeanmolcinema': { bg: '#4527A0', fg: '#FFFFFF', top: 'ZEE ANMOL', sub: 'CINEMA' },
+    'zing': { bg: '#6A1B9A', fg: '#FFFFFF', top: 'ZING', sub: 'HINDI' },
+    'aajtak': { bg: '#C62828', fg: '#FFFFFF', top: 'AAJ', sub: 'TAK' },
+    'ndtvindia': { bg: '#1B5E20', fg: '#FFFFFF', top: 'NDTV', sub: 'INDIA' },
+    'news18india': { bg: '#D84315', fg: '#FFFFFF', top: 'NEWS18', sub: 'INDIA' }
+  };
+
+  var ENGLISH_CHANNELS_CATALOG = [
+    // English Music
+    { name: 'Trace Urban', tvgId: 'TraceUrban.fr', lang: 'English', cat: 'Music', res: 'HD', logo: '', url: 'https://lightning-traceurban-samsungau.amagi.tv/playlist.m3u8', now: 'International Hit Music', next: 'Urban Beats Non-Stop' },
+    { name: 'Vevo Pop', tvgId: 'VevoPop.us', lang: 'English', cat: 'Music', res: 'HD', logo: '', url: 'https://5dcc6a54d90e8c5dc4345c16-s-5.ssai.zype.com/5dcc6a54d90e8c5dc4345c16-s-5/manifest.m3u8', now: 'Global Pop Chartbusters', next: 'Top 40 Hits' },
+    { name: 'Clubbing TV', tvgId: 'ClubbingTV.fr', lang: 'English', cat: 'Music', res: 'HD', logo: '', url: 'https://clubbingtv-samsunguk.amagi.tv/playlist.m3u8', now: 'Electronic & Dance Music', next: 'DJ Live Sessions' },
+    { name: 'Deluxe Music', tvgId: 'DeluxeMusic.de', lang: 'English', cat: 'Music', res: 'HD', logo: '', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8', now: 'Classic & Modern English Hits', next: 'Lounge & Soul' },
+    // English Movies
+    { name: 'Rakuten Action Movies', tvgId: 'RakutenAction.uk', lang: 'English', cat: 'Movie', res: 'HD', logo: '', url: 'https://rakuten-actionmovies-1-eu.rakuten.wurl.tv/playlist.m3u8', now: 'Hollywood Action Blockbuster', next: 'Adrenaline Cinema' },
+    { name: 'Rakuten Comedy Movies', tvgId: 'RakutenComedy.uk', lang: 'English', cat: 'Movie', res: 'HD', logo: '', url: 'https://rakuten-comedymovies-1-eu.rakuten.wurl.tv/playlist.m3u8', now: 'Hollywood Comedy Feature', next: 'Laugh Out Loud Movie' },
+    { name: 'Rakuten Drama Movies', tvgId: 'RakutenDrama.uk', lang: 'English', cat: 'Movie', res: 'HD', logo: '', url: 'https://rakuten-dramamovies-1-eu.rakuten.wurl.tv/playlist.m3u8', now: 'Award-Winning English Drama', next: 'Prime Cinema' },
+    { name: 'FilmRise Action', tvgId: 'FilmRiseAction.us', lang: 'English', cat: 'Movie', res: 'HD', logo: '', url: 'https://dai2.xumo.com/amagi_hls_data_xumo1212A-filmriseaction/CDN/playlist.m3u8', now: 'Action Thriller Feature', next: 'Late Night Action' },
+    { name: 'Plex Movies', tvgId: 'PlexMovies.us', lang: 'English', cat: 'Movie', res: 'HD', logo: '', url: 'https://epg.provider.plex.tv/library/parts/5e20b730f2f8d5003d739db7-5e20b730f2f8d5003d739db8.m3u8', now: 'Hollywood Movie Showcase', next: 'Cinema Premiere' },
+    // English Documentary
+    { name: 'NASA TV', tvgId: 'NASATV.us', lang: 'English', cat: 'Documentary', res: 'HD', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/NASA_logo.svg/512px-NASA_logo.svg.png', url: 'https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8', now: 'ISS Live Earth View & Space Docs', next: 'Space Exploration Documentary' },
+    { name: 'Love Nature', tvgId: 'LoveNature.ca', lang: 'English', cat: 'Documentary', res: 'HD', logo: '', url: 'https://d18dyiwu97wm6q.cloudfront.net/playlist.m3u8', now: 'Wildlife & Planet Earth 4K', next: 'Wild Africa Documentary' },
+    { name: 'Real Stories', tvgId: 'RealStories.uk', lang: 'English', cat: 'Documentary', res: 'HD', logo: '', url: 'https://lds-realstories-samsunguk.amagi.tv/playlist.m3u8', now: 'True Human Stories & Science', next: 'World Investigation Doc' },
+    { name: 'Timeline World History', tvgId: 'Timeline.uk', lang: 'English', cat: 'Documentary', res: 'HD', logo: '', url: 'https://lds-timeline-samsunguk.amagi.tv/playlist.m3u8', now: 'Ancient Civilizations & History', next: 'World War Chronicles' },
+    { name: 'Discovery Channel', tvgId: 'Discovery.us', lang: 'English', cat: 'Documentary', res: 'HD', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Discovery_Channel_-_logo_2019.svg/512px-Discovery_Channel_-_logo_2019.svg.png', url: 'https://dai2.xumo.com/amagi_hls_data_xumo1212A-discovery/CDN/playlist.m3u8', now: 'Expedition Unknown & Science Docs', next: 'Gold Rush & Survival' },
+    { name: 'National Geographic', tvgId: 'NatGeo.us', lang: 'English', cat: 'Documentary', res: 'HD', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeo_logo_2017.svg/512px-Natgeo_logo_2017.svg.png', url: 'https://dai2.xumo.com/amagi_hls_data_xumo1212A-natgeo/CDN/playlist.m3u8', now: 'Planet Earth & Wild Exploration', next: 'Inside Mega Structures' },
+    { name: 'BBC Earth', tvgId: 'BBCEarth.uk', lang: 'English', cat: 'Documentary', res: 'HD', logo: '', url: 'https://bbcearth-samsunguk.amagi.tv/playlist.m3u8', now: 'Natural World & Ocean Life', next: 'Seven Worlds One Planet' },
+    { name: 'History Channel', tvgId: 'History.us', lang: 'English', cat: 'Documentary', res: 'HD', logo: '', url: 'https://dai2.xumo.com/amagi_hls_data_xumo1212A-history/CDN/playlist.m3u8', now: 'Ancient Aliens & World Mysteries', next: 'Forged in Fire' },
+    // English Travel
+    { name: 'Tastemade Travel', tvgId: 'TastemadeTravel.us', lang: 'English', cat: 'Travel', res: 'HD', logo: '', url: 'https://tastemadetravel-vizio.amagi.tv/playlist.m3u8', now: 'Global Destinations & Food Trails', next: 'Hidden Wonders Travel' },
+    { name: 'Insight TV Travel', tvgId: 'InsightTV.nl', lang: 'English', cat: 'Travel', res: 'HD', logo: '', url: 'https://insighttv-samsunguk.amagi.tv/playlist.m3u8', now: 'Extreme Adventure & World Travel', next: 'Expedition Global' },
+    { name: 'GoTraveler', tvgId: 'GoTraveler.us', lang: 'English', cat: 'Travel', res: 'HD', logo: '', url: 'https://gotraveler-xumo.amagi.tv/playlist.m3u8', now: 'World Heritage & City Guides', next: 'Island Escapes' }
+  ];
+
+  var HINDI_CHANNELS_CATALOG = [
+    { name: '9XM', tvgId: '9XM.in', lang: 'Hindi', cat: 'Music', res: 'HD', logo: 'https://upload.wikimedia.org/wikipedia/en/2/2d/9XM_logo.png', url: 'https://d2q8p4pe5spbak.cloudfront.net/bpk-tv/9XM/9XM.isml/index.m3u8', now: 'Bade Chote Non-Stop Hits', next: 'Superhit Bollywood Beats' },
+    { name: 'B4U Music', tvgId: 'B4UMusic.in', lang: 'Hindi', cat: 'Music', res: 'SD', logo: 'https://upload.wikimedia.org/wikipedia/en/6/63/B4U_Music_logo.png', url: 'https://cdnb4u.wiseplayout.com/B4U_Music/master.m3u8', now: 'Top 20 Bollywood Chartbusters', next: 'Solid Hits Hindi' },
+    { name: 'B4U Movies', tvgId: 'B4UMovies.in', lang: 'Hindi', cat: 'Movie', res: 'SD', logo: 'https://upload.wikimedia.org/wikipedia/en/5/5d/B4U_Movies_logo.png', url: 'https://cdnb4u.wiseplayout.com/B4U_Movies/master.m3u8', now: 'Blockbuster Hindi Movie', next: 'Bollywood Superhit Cinema' },
+    { name: 'DD National HD', tvgId: 'DDNational.in', lang: 'Hindi', cat: 'Entertainment', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/2e9e32a4-c4f7-49c3-96d6-c4e3660c7e3f/2.m3u8', now: 'Samachar & Prime Drama', next: 'Bharat Ek Khoj' },
+    { name: 'Aaj Tak', tvgId: 'AajTak.in', lang: 'Hindi', cat: 'News', res: 'HD', logo: '', url: 'https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8', now: 'Khabardar Special Bulletin', next: '10 Tak Non-Stop' },
+    { name: 'DD News', tvgId: 'DDNews.in', lang: 'Hindi', cat: 'News', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/5658844c-9895-4729-b2d3-138a66c71722/2.m3u8', now: '24x7 National News Live', next: 'Headlines Tonight' }
+  ];
+
   var builtInChannels = [
-    { num: 101, name: 'DD National HD', tvgId: 'DDNational.in', lang: 'Hindi', cat: 'Entertainment', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/2e9e32a4-c4f7-49c3-96d6-c4e3660c7e3f/2.m3u8', now: 'Samachar & Prime Drama', next: 'Bharat Ek Khoj' },
-    { num: 102, name: 'DD News India', tvgId: 'DDNews.in', lang: 'Hindi', cat: 'News', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/5658844c-9895-4729-b2d3-138a66c71722/2.m3u8', now: '24x7 National News Live', next: 'Headlines Tonight' },
-    { num: 103, name: 'India Today HD', tvgId: 'IndiaToday.in', lang: 'English', cat: 'News', res: 'HD', logo: '', url: 'https://indiatodaylive.akamaized.net/hls/live/2014320/indiatoday/indiatodaylive/playlist.m3u8', now: 'News Today at Prime Time', next: 'India First Report' },
-    { num: 104, name: 'Aaj Tak Live', tvgId: 'AajTak.in', lang: 'Hindi', cat: 'News', res: 'HD', logo: '', url: 'https://aajtaklive-amd.akamaized.net/hls/live/2014416/aajtak/aajtaklive/live_720p/chunks.m3u8', now: 'Khabardar Special Bulletin', next: '10 Tak Non-Stop' },
-    { num: 105, name: 'NDTV 24x7', tvgId: 'NDTV24x7.in', lang: 'English', cat: 'News', res: 'SD', logo: '', url: 'https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/master.m3u8', now: 'Left, Right & Centre', next: 'The 9 O Clock News' },
-    { num: 106, name: '9XM Bollywood Music', tvgId: '9XM.in', lang: 'Hindi', cat: 'Music', res: 'HD', logo: '', url: 'https://d2q8p4pe5spbak.cloudfront.net/bpk-tv/9XM/9XM.isml/index.m3u8', now: 'Bade Chote Non-Stop Hits', next: 'Superhit Bollywood Beats' },
-    { num: 107, name: 'B4U Movies India', tvgId: 'B4UMovies.in', lang: 'Hindi', cat: 'Movies', res: 'SD', logo: '', url: 'https://cdnb4u.wiseplayout.com/B4U_Movies/master.m3u8', now: 'Blockbuster Hindi Cinema', next: 'Classic Bollywood Night' },
-    { num: 108, name: 'B4U Music', tvgId: 'B4UMusic.in', lang: 'Hindi', cat: 'Music', res: 'SD', logo: '', url: 'https://cdnb4u.wiseplayout.com/B4U_Music/master.m3u8', now: 'Top 20 Chartbusters', next: 'Solid Hits' },
-    { num: 109, name: 'DD Sports', tvgId: 'DDSports.in', lang: 'Hindi / English', cat: 'Sports', res: 'HD', logo: '', url: 'https://d3eyhgoylams0m.cloudfront.net/v1/manifest/93ce20f0f52760bf38be911ff4c91ed02aa2fd92/ed7bd2c7-8d10-4051-b397-2f6b90f99acb/53482441-5625-445e-968d-490801c3a500/2.m3u8', now: 'Live Cricket & Sports Arena', next: 'Sports Highlights' },
-    { num: 110, name: 'Big Buck Bunny 24/7', tvgId: '', lang: 'English', cat: 'Kids', res: 'HD', logo: '', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', now: 'Animated Kids Adventure', next: 'Cartoon Fun Hour' }
+    { num: 100, name: '9X Jhakaas', tvgId: '9XJhakaas.in', lang: 'Marathi', cat: 'Music', res: 'HD', logo: 'https://upload.wikimedia.org/wikipedia/en/6/6b/9X_Jhakaas_logo.png', url: 'https://9xjio.wiseplayout.com/9X_Jhakaas/master.m3u8', now: 'Jhakaas Marathi Hits', next: 'Non-Stop Marathi Beats' },
+    { num: 102, name: 'Sangeet Marathi', tvgId: 'SangeetMarathi.in', lang: 'Marathi', cat: 'Music', res: 'SD', logo: '', url: 'http://107.167.16.138/sangeetmarathi/index.m3u8', now: 'Sangeet Marathi Top Hits', next: 'Evergreen Marathi Songs' },
+    { num: 103, name: 'Zee Vajwa', tvgId: 'ZeeVajwa.in', lang: 'Marathi', cat: 'Music', res: 'SD', logo: '', url: 'http://z5ams.akamaized.net/zeevajwa/tracks-v1a1/index.m3u8', now: 'Vajwa Marathi Hits', next: 'Party Marathi Beats' },
+    { num: 204, name: 'Zee Chitramandir', tvgId: 'ZeeChitramandir.in', lang: 'Marathi', cat: 'Movie', res: 'SD', logo: '', url: 'http://z5ams.akamaized.net/zeechitramandir/tracks-v1a1/index.m3u8', now: 'Chitramandir Classic Movie', next: 'Family Marathi Film' },
+    { num: 205, name: 'Zee Talkies', tvgId: 'ZeeTalkies.in', lang: 'Marathi', cat: 'Movie', res: 'SD', logo: '', url: 'http://z5ams.akamaized.net/zeetalkies/tracks-v1a1/index.m3u8', now: 'Zee Talkies Superhit', next: 'Gajar Kirtanacha' },
+    { num: 206, name: 'Zee Talkies HD', tvgId: 'ZeeTalkiesHD.in', lang: 'Marathi', cat: 'Movie', res: 'HD', logo: '', url: 'http://z5ams.akamaized.net/ztalkieshd/tracks-v1a1/index.m3u8', now: 'Zee Talkies HD Premiere', next: 'Marathi Blockbuster' },
+    { num: 302, name: 'DD Sahyadri', tvgId: 'DDSahyadri.in', lang: 'Marathi', cat: 'Entertainment', res: 'SD', logo: '', url: 'https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/66927c4435364a859283823978481959/index.m3u8', now: 'Sahyadri Batmya & Kala', next: 'Krishi Darshan Marathi' },
+    { num: 308, name: 'Zee Marathi', tvgId: 'ZeeMarathi.in', lang: 'Marathi', cat: 'Entertainment', res: 'SD', logo: '', url: 'http://z5ams.akamaized.net/zmarathisd/tracks-v1a1/index.m3u8', now: 'Chala Hawa Yeu Dya & Serials', next: 'Sa Re Ga Ma Pa Marathi' },
+    { num: 309, name: 'Zee Marathi HD', tvgId: 'ZeeMarathiHD.in', lang: 'Marathi', cat: 'Entertainment', res: 'HD', logo: '', url: 'http://z5ams.akamaized.net/zmarathihd/tracks-v1a1/index.m3u8', now: 'Zee Marathi HD Prime', next: 'Marathi Kutumb Show' },
+    { num: 310, name: 'Zee Yuva', tvgId: 'ZeeYuva.in', lang: 'Marathi', cat: 'Entertainment', res: 'SD', logo: '', url: 'http://z5ams.akamaized.net/zyuva/tracks-v1a1/index.m3u8', now: 'Yuva Entertainment & Music', next: 'Youth Special Show' },
+    { num: 400, name: 'ABP Majha', tvgId: 'ABPMajha.in', lang: 'Marathi', cat: 'News', res: 'HD', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/ABP_Majha_logo.svg/512px-ABP_Majha_logo.svg.png', url: 'https://abplivetv.akamaized.net/hls/live/2043011/manjha/master.m3u8', now: 'Majha Maharashtra Live', next: '7 chya Batmya' },
+    { num: 404, name: 'News18 Lokmat', tvgId: 'News18Lokmat.in', lang: 'Marathi', cat: 'News', res: 'HD', logo: '', url: 'http://ibn_lokmat_hls-lh.akamaihd.net/i/ibn_lokmat_hls_n_1@178974/index_5.m3u8', now: 'News18 Lokmat Live', next: 'Bedhadak Maharashtra' },
+    { num: 406, name: 'Saam TV', tvgId: 'SaamTV.in', lang: 'Marathi', cat: 'News', res: 'HD', logo: '', url: 'https://live.wmncdn.net/saam/live.stream/index.m3u8', now: 'Saam TV Live Batmya', next: 'Special Report Marathi' },
+    { num: 407, name: 'TV9 Marathi', tvgId: 'TV9Marathi.in', lang: 'Marathi', cat: 'News', res: 'HD', logo: 'https://i.imgur.com/k7urrIv.jpeg', url: 'https://vidcdn.vidgyor.com/tv9marathi-origin/live/playlist.m3u8', now: 'TV9 Marathi Non-Stop News', next: 'Awaaz Maharashtracha' },
+    { num: 408, name: 'Zee 24 Taas', tvgId: 'Zee24Taas.in', lang: 'Marathi', cat: 'News', res: 'HD', logo: '', url: 'http://z5ams.akamaized.net/24taas/tracks-v1a1/index.m3u8', now: '24 Taas Live News', next: 'Superfast 50 Batmya' }
   ];
 
   window.onload = function() {
@@ -2803,14 +3399,22 @@
       updateClock();
       applyLiveEpgToChannels();
     }, 60000);
-    setInterval(function() { fetchLiveEpgXml(stbSettings.epgUrl, true); }, 3 * 3600 * 1000 + 60000);
+    setInterval(function() {
+      applyLiveEpgToChannels();
+      if (isElementTrulyVisible('epgOverlay')) openEpgGuide();
+      if (isElementTrulyVisible('infoBanner')) showInfoBanner();
+    }, 30000);
+    setInterval(function() { fetchLiveEpgXml(stbSettings.epgUrl, true, null, true); }, 15 * 60 * 1000);
     startSignalFluctuation();
     setupKeyboardAndRemote();
 
     loadChannelsFromIdbIfNeeded(function() {
       if (channels.length === 0) {
         channels = freshBuiltIn();
+      } else {
+        channels = mergeWithMarathiCatalog(channels);
       }
+      channels = assignCategoryNumbers(deduplicateBestQualityChannels(channels));
       applyLiveEpgToChannels();
 
       loadHls();
@@ -2833,7 +3437,7 @@
       };
     } catch (eSc) {}
 
-    var epgDelay = 25000;
+    var epgDelay = 2000;
     try {
       var rawE = localStorage.getItem(EPG_CACHE_KEY);
       if (rawE) {
@@ -2843,6 +3447,11 @@
     } catch (eD) {}
     setTimeout(function() {
       fetchLiveEpgXml(stbSettings.epgUrl, true);
+      if (!autoDiscoveryStarted) {
+        autoDiscoveryStarted = true;
+        autoDiscoverFreeIptvSources(true);
+        setInterval(function() { autoDiscoverFreeIptvSources(true); }, 600000);
+      }
     }, epgDelay);
   };
 
@@ -2870,7 +3479,7 @@
     bootTimer = setInterval(function() {
       if (bootPct < 90) bootSetStatus('Loading channels...', bootPct + 3);
     }, 300);
-    setTimeout(function() { if (!bootDone) bootComplete(channels.length || builtInChannels.length, true); }, 3500);
+    setTimeout(function() { if (!bootDone) bootComplete(channels.length || 0, true); }, 6000);
 
     function done(count, builtIn) {
       var wait = 900 - (new Date().getTime() - started);
@@ -2880,7 +3489,7 @@
       done(channels.length, false);
     } else {
       fetchM3uPlaylist(stbSettings.m3uUrl, true, function(n) {
-        done(n, n === builtInChannels.length);
+        done(n, n === 0);
       });
     }
   }
@@ -2904,8 +3513,14 @@
     if (bootEl && bootEl.style.display !== 'none') {
       bootEl.style.display = 'none';
       if (stbSettings.autoFullscreen !== false) requestAppFullscreen(true);
-      tuneToChannelIndex(firstVisibleIndex(), false, true);
-      if (!healthAutoScheduled) { healthAutoScheduled = true; scheduleAutoHealthCheck(6000, false); }
+      if (channels.length > 0) {
+        tuneToChannelIndex(firstVisibleIndex(), false, true);
+        if (!healthAutoScheduled) { healthAutoScheduled = true; scheduleAutoHealthCheck(6000, false); }
+      } else {
+        showOsdChrome();
+        showToast('No channels loaded - Add M3U or Channel in Settings');
+        openSettings();
+      }
     }
   }
 
@@ -2966,25 +3581,22 @@
   } catch (eAf) {}
 
   function exitAppFullscreen(silent) {
-    try {
-      if (document.exitFullscreen) {
-        var r1 = document.exitFullscreen();
-        if (r1 && r1.catch) r1.catch(function() {});
-      } else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen();
-      } else if (document.mozCancelFullScreen) {
-        document.mozCancelFullScreen();
-      } else if (document.msExitFullscreen) {
-        document.msExitFullscreen();
-      }
-      if (!silent) showToast('Exited Fullscreen');
-    } catch (e) {}
+    requestAppFullscreen(true);
   }
 
   function toggleAppFullscreen() {
-    if (isAppFullscreen()) exitAppFullscreen(false);
-    else requestAppFullscreen(false);
+    requestAppFullscreen(false);
   }
+
+  // Re-enforce Fullscreen Hide Toolbar if user/browser tries to exit fullscreen
+  try {
+    var fsReLock = function() {
+      stbSettings.autoFullscreen = true;
+      if (!isAppFullscreen()) requestAppFullscreen(true);
+    };
+    document.addEventListener('fullscreenchange', fsReLock, false);
+    document.addEventListener('webkitfullscreenchange', fsReLock, false);
+  } catch (eFsRe) {}
 
   /* ============================================================================
      BOTTOM NAVIGATION MANAGER (ADMIN-CONFIGURABLE DOCK)
@@ -2997,7 +3609,8 @@
     audioLang: 'Open Audio & Language',
     settings: 'Open Admin Settings',
     signalScan: 'Open Signal & Scan',
-    account: 'Open Account Info'
+    account: 'Open Account Info',
+    exitApp: 'Exit Application'
   };
 
   function getBottomNavTabs() {
@@ -3024,6 +3637,7 @@
     else if (act === 'settings') openSettings();
     else if (act === 'signalScan') openSignalScan();
     else if (act === 'account') openAccountInfo();
+    else if (act === 'exitApp') exitApplication();
     else showToast('Unsupported navigation action');
   }
 
@@ -3180,8 +3794,18 @@
     document.getElementById('audioLangModal').style.display = 'block';
     var body = document.getElementById('langModalBody');
     if (body) body.style.maxHeight = Math.max(160, (layoutH() || 400) - 150) + 'px';
+    var lBtns = document.getElementById('audioLangModal').querySelectorAll('.lang-modal-head .close-btn');
+    setHdrFocus(lBtns, -1);
     dpadLangIndex = 0;
     highlightLangRow();
+  }
+
+  function saveAudioLangModalAndClose() {
+    persistState();
+    applyVisualSettings();
+    closeAudioLangModal();
+    showInfoBanner();
+    showToast('Audio & Display Settings Saved!');
   }
 
   function closeAudioLangModal() {
@@ -3258,7 +3882,7 @@
       dispHtml += langRowHtml(langItemsCache.length - 1, DISPLAY_MODES[d][1], curAspect === DISPLAY_MODES[d][0]);
     }
     langItemsCache.push({ type: 'fullscreen' });
-    dispHtml += langRowHtml(langItemsCache.length - 1, 'Fullscreen (hide toolbar): ' + (isAppFullscreen() ? 'ON' : 'OFF'), false);
+    dispHtml += langRowHtml(langItemsCache.length - 1, 'Fullscreen Hide Toolbar: ALWAYS ON', true);
 
     var sleepHtml = '';
     var sleepOpts = [[0, 'Sleep Timer: OFF'], [15, '15 Minutes'], [30, '30 Minutes'], [60, '60 Minutes'], [120, '120 Minutes']];
@@ -3334,8 +3958,8 @@
       return;
     }
     if (opt.type === 'fullscreen') {
-      toggleAppFullscreen();
-      setTimeout(function() { refreshLangModal(idx); }, 450);
+      requestAppFullscreen(false);
+      setTimeout(function() { refreshLangModal(idx); }, 300);
       return;
     }
     if (opt.type === 'chLangAll') {
@@ -3437,8 +4061,12 @@
   }
 
   function findChannelEpgEntry(ch) {
+    if (!ch) return null;
     var l = ch.url ? liveEpgMap['u:' + ch.url] : null;
-    return (l && l.length > 0) ? l : null;
+    if (l && l.length > 0) return l;
+    var k = ch.name ? liveEpgMap['k:' + canonicalChannelKey(ch.name)] : null;
+    if (k && k.length > 0) return k;
+    return null;
   }
 
   function applyLiveEpgToChannels() {
@@ -3477,12 +4105,11 @@
         ch.liveProgress = pct;
         ch.hasRealEpg = true;
       } else {
-        var nextSlotDt = new Date(nowMs + 1800000);
-        ch.liveNow = ch.now || ('Live ' + ch.cat + ' Broadcast');
+        ch.liveNow = ch.now || ('Live ' + (ch.cat || 'TV'));
         ch.liveNowTime = 'LIVE';
-        ch.liveNext = ch.next || ('Upcoming ' + ch.cat + ' Show');
-        ch.liveNextTime = formatShortTime(nextSlotDt);
-        ch.liveProgress = 30 + ((ch.num * 7) % 60);
+        ch.liveNext = ch.next || 'Upcoming Program';
+        ch.liveNextTime = '';
+        ch.liveProgress = 35 + ((ch.num * 7) % 50);
         ch.hasRealEpg = false;
       }
     }
@@ -3490,28 +4117,39 @@
 
   var EPG_FALLBACK_URLS = [
     'https://mitthu786.github.io/tvepg/epg.xml.gz',
+    'https://raw.githubusercontent.com/mitthu786/tvepg/main/epg.xml.gz',
     'https://raw.githubusercontent.com/mitthu786/tvepg/main/jiotv/epg.xml.gz',
     'https://mitthu786.github.io/tvepg/jiotv/epg.xml.gz',
-    'https://raw.githubusercontent.com/mitthu786/tvepg/main/tataplay/epg.xml.gz'
+    'https://raw.githubusercontent.com/mitthu786/tvepg/main/tataplay/epg.xml.gz',
+    'https://mitthu786.github.io/tvepg/tataplay/epg.xml.gz',
+    'https://raw.githubusercontent.com/mitthu786/tvepg/main/airtel/epg.xml.gz',
+    'https://mitthu786.github.io/tvepg/airtel/epg.xml.gz'
   ];
   var EPG_CACHE_KEY = 'dishtv_stb_epg_v2';
   var EPG_MAX_AGE_MS = 3 * 3600 * 1000;
   var epgFetching = false;
 
   function epgFetchBinary(url, timeoutMs, onOk, onFail) {
-    var xhr = new XMLHttpRequest();
-    try {
-      xhr.open('GET', url, true);
-      xhr.responseType = 'arraybuffer';
-      xhr.timeout = timeoutMs;
-    } catch (e0) { onFail(); return; }
-    xhr.onload = function() {
-      if (xhr.status === 200 && xhr.response && xhr.response.byteLength > 100) onOk(xhr.response);
-      else onFail();
-    };
-    xhr.onerror = onFail;
-    xhr.ontimeout = onFail;
-    try { xhr.send(); } catch (e1) { onFail(); }
+    var pIdx = 0;
+    function attempt() {
+      if (pIdx >= CORS_PROXY_LIST.length) { onFail(); return; }
+      var targetUrl = buildProxiedUrl(CORS_PROXY_LIST[pIdx], url);
+      pIdx++;
+      var xhr = new XMLHttpRequest();
+      try {
+        xhr.open('GET', targetUrl, true);
+        xhr.responseType = 'arraybuffer';
+        xhr.timeout = timeoutMs;
+      } catch (e0) { attempt(); return; }
+      xhr.onload = function() {
+        if (xhr.status === 200 && xhr.response && xhr.response.byteLength > 100) onOk(xhr.response);
+        else attempt();
+      };
+      xhr.onerror = attempt;
+      xhr.ontimeout = attempt;
+      try { xhr.send(); } catch (e1) { attempt(); }
+    }
+    attempt();
   }
 
   function epgBytesToText(buf) {
@@ -3625,6 +4263,9 @@
         if (!map[mk]) map[mk] = [];
         map[mk].push(item);
       }
+      var kRef = 'k:' + normalizeKey(chRef);
+      if (!map[kRef]) map[kRef] = [];
+      map[kRef].push(item);
       count++;
     }
     for (var mkey in map) if (map.hasOwnProperty(mkey)) map[mkey].sort(function(a, b) { return a.start - b.start; });
@@ -3738,13 +4379,17 @@
       if (!stbSettings.epgUrl || stbSettings.epgUrl.indexOf('iptv-org.github.io/epg') !== -1) stbSettings.epgUrl = defaultSettings.epgUrl;
       try { localStorage.removeItem('dishtv_stb_epg_xml'); } catch (eOld) {}
       if (!stbSettings.perfV) { stbSettings.autoCheck = false; stbSettings.perfV = 1; }
+    } catch (e) {}
+    try {
       var rawFav = localStorage.getItem('dishtv_stb_favs');
       if (rawFav) favoritesMap = JSON.parse(rawFav);
-
+    } catch (eFav) { favoritesMap = {}; }
+    try {
       var rawLock = localStorage.getItem('dishtv_stb_locks');
       if (rawLock) lockedMap = JSON.parse(rawLock);
-
-      loadDeadMap();
+    } catch (eLock) { lockedMap = {}; }
+    try { loadDeadMap(); } catch (eDead) {}
+    try {
       var rawCh = localStorage.getItem('dishtv_stb_channels');
       if (rawCh) {
         var parsedCh = JSON.parse(rawCh);
@@ -3752,7 +4397,7 @@
           channels = parsedCh;
         }
       }
-    } catch (e) {}
+    } catch (eCh) {}
     syncSettingsToUI();
   }
 
@@ -3836,7 +4481,8 @@
 
     var autoSel0 = document.getElementById('setAutoCheck');
     if (autoSel0) autoSel0.value = String(stbSettings.autoCheck === true);
-    var afs0 = document.getElementById('setAutoFs'); if (afs0) afs0.value = String(stbSettings.autoFullscreen !== false);
+    stbSettings.autoFullscreen = true; var afs0 = document.getElementById('setAutoFs'); if (afs0) afs0.value = 'true';
+    var extSel0 = document.getElementById('setExtendedCodecPlayer'); if (extSel0) extSel0.value = String(stbSettings.extendedCodecPlayer !== false);
     document.getElementById('setPrefLang').value = stbSettings.prefLang || 'hi';
     document.getElementById('setAspectRatio').value = stbSettings.aspectRatio;
     document.getElementById('setBannerTimeout').value = String(stbSettings.bannerTimeout);
@@ -3865,7 +4511,8 @@
   }
 
   function saveSettingsFromUI() {
-    var afs1 = document.getElementById('setAutoFs'); if (afs1) stbSettings.autoFullscreen = (afs1.value === 'true');
+    stbSettings.autoFullscreen = true;
+    var extSel1 = document.getElementById('setExtendedCodecPlayer'); if (extSel1) stbSettings.extendedCodecPlayer = (extSel1.value === 'true');
     stbSettings.prefLang = document.getElementById('setPrefLang').value;
     stbSettings.aspectRatio = document.getElementById('setAspectRatio').value;
     stbSettings.bannerTimeout = parseInt(document.getElementById('setBannerTimeout').value, 10);
@@ -4012,6 +4659,7 @@
     currentAudioLabel = (getChLang(ch) || formatLangName(stbSettings.prefLang) || 'Hindi') + ' / Stereo';
     selectedSubTrack = -1;
 
+    destroyExtraPlayers();
     if (hlsPlayer) {
       try { hlsPlayer.destroy(); } catch (e) {}
       hlsPlayer = null;
@@ -4031,10 +4679,17 @@
     }
 
     var mediaRecovered = false;
+    if (stbSettings.extendedCodecPlayer !== false && isMpegTsUrl(streamUrl)) {
+      playWithMpegTs(ch, streamUrl, function() {
+        if (channels[currentChannelIndex] === ch) playWithMoviPlayer(ch, streamUrl);
+      });
+      return;
+    }
+
     var canPlayNative = video.canPlayType('application/vnd.apple.mpegurl') || video.canPlayType('application/x-mpegURL');
-    if (typeof Hls === 'undefined' && (!canPlayNative || retryWithCorsProxy) && hlsWaitTries < 40) {
+    if (typeof Hls === 'undefined' && (!canPlayNative || retryWithCorsProxy) && hlsWaitTries < 15) {
       hlsWaitTries++;
-      setTimeout(function() { if (channels[currentChannelIndex] === ch) playStream(ch, retryWithCorsProxy, reconnectAttempt); }, 250);
+      setTimeout(function() { if (channels[currentChannelIndex] === ch) playStream(ch, retryWithCorsProxy, reconnectAttempt); }, 80);
       return;
     }
 
@@ -4071,11 +4726,13 @@
             playStream(ch, true, reconnectAttempt);
             return;
           }
+          if (autoSwitchChannelStreamUrl(ch, streamUrl, 'HLS stream error')) return;
           markChannelDead(ch, 'hls_fatal');
-          statusTitle.innerHTML = 'Signal Weak / Offline - Hidden';
-          statusMsg.innerHTML = 'Channel ' + ch.num + ' hidden. Switching next...';
+          statusTitle.innerHTML = 'Channel Band Ho Gaya (Stream Offline)';
+          statusMsg.innerHTML = esc(ch.name) + ' ka link band hai. Agle channel par ja rahe hain...';
           statusBox.setAttribute('data-err', '1');
           statusBox.style.setProperty('display', 'block', 'important');
+          showToast(ch.name + ' link band ho gaya!');
           setTimeout(function() { autoSkipChannel(ch); }, 900);
         }
       });
@@ -4088,12 +4745,31 @@
 
     video.onplaying = function() {
       autoSkipCount = 0;
+      if (audioOnlyCheckTimer) clearTimeout(audioOnlyCheckTimer);
+      if (stbSettings.extendedCodecPlayer !== false) {
+        audioOnlyCheckTimer = setTimeout(function() {
+          if (channels[currentChannelIndex] === ch && !video.paused && video.videoWidth === 0) {
+            showToast('Audio-only detected - Switching to Extended Codec Player...');
+            playWithMoviPlayer(ch, streamUrl);
+          }
+        }, 3800);
+      }
       sessionPlayedOk = true;
       if (stallRecoveryTimer) clearTimeout(stallRecoveryTimer);
       markChannelVerified(ch);
       if (waitBoxTimer) clearTimeout(waitBoxTimer);
       statusBox.style.display = 'none';
+      if (!isAnyOverlayOpen()) showInfoBanner();
       scheduleOsdHide(stbSettings.bannerTimeout > 0 ? stbSettings.bannerTimeout : 3500);
+    };
+    video.onended = function() {
+      if (autoSwitchChannelStreamUrl(ch, streamUrl, 'Broadcast ended')) return;
+      statusTitle.innerHTML = 'Channel Band Ho Gaya (Stream Ended)';
+      statusMsg.innerHTML = esc(ch.name) + ' ki stream ruk gayi hai.';
+      statusBox.setAttribute('data-err', '1');
+      statusBox.style.setProperty('display', 'block', 'important');
+      showToast(ch.name + ' stream band ho gayi');
+      setTimeout(function() { autoSkipChannel(ch); }, 1000);
     };
     video.onerror = function() {
       if (reconnectAttempt < maxRetries && !retryWithCorsProxy) {
@@ -4109,11 +4785,13 @@
         playStream(ch, true, reconnectAttempt);
         return;
       }
+      if (autoSwitchChannelStreamUrl(ch, streamUrl, 'Stream unreachable')) return;
       markChannelDead(ch, 'video_error');
-      statusTitle.innerHTML = 'No Signal (E04-4) - Hidden';
-      statusMsg.innerHTML = esc(ch.name) + ' hidden from list. Switching...';
+      statusTitle.innerHTML = 'Channel Band Ho Gaya (No Signal)';
+      statusMsg.innerHTML = esc(ch.name) + ' ka link band hai. Switching...';
       statusBox.setAttribute('data-err', '1');
       statusBox.style.setProperty('display', 'block', 'important');
+      showToast(ch.name + ' link band ho gaya!');
       setTimeout(function() { autoSkipChannel(ch); }, 900);
       blankIfIdle(7000);
     };
@@ -4173,10 +4851,10 @@
     if (!ch.liveNow) applyLiveEpgToChannels();
     showOsdChrome();
 
-    var nowTitle = ch.liveNow || ch.now || ('Live ' + ch.cat + ' Broadcast');
-    var nextTitle = ch.liveNext || ch.next || 'Upcoming Scheduled Show';
-    var nowTime = ch.liveNowTime ? ('[' + ch.liveNowTime + ']') : '[LIVE]';
-    var nextTime = ch.liveNextTime ? ('[' + ch.liveNextTime + ']') : '';
+    var nowTitle = (ch.hasRealEpg && ch.liveNow && ch.liveNow !== 'no Information') ? ch.liveNow : 'no Information';
+    var nextTitle = (ch.hasRealEpg && ch.liveNext && ch.liveNext !== 'no Information') ? ch.liveNext : 'no Information';
+    var nowTime = (ch.hasRealEpg && ch.liveNowTime) ? ('[' + ch.liveNowTime + ']') : '';
+    var nextTime = (ch.hasRealEpg && ch.liveNextTime) ? ('[' + ch.liveNextTime + ']') : '';
 
     document.getElementById('osdChNum').innerHTML = ch.num;
     document.getElementById('osdChName').innerHTML = esc(ch.name);
@@ -4185,6 +4863,10 @@
     document.getElementById('osdNowTime').innerHTML = esc(nowTime);
     document.getElementById('osdNextTitle').innerHTML = esc(nextTitle);
     document.getElementById('osdNextTime').innerHTML = esc(nextTime);
+    var catEl = document.getElementById('osdCatText');
+    if (catEl) catEl.innerHTML = esc(ch.cat || 'Entertainment');
+    var langEl = document.getElementById('osdLangText');
+    if (langEl) langEl.innerHTML = esc(getChLang(ch) || formatLangName(stbSettings.prefLang) || 'Hindi');
     document.getElementById('osdAudioLang').innerHTML = esc(currentAudioLabel);
 
     document.getElementById('osdFavBadge').style.display = favoritesMap[ch.num] ? 'inline-block' : 'none';
@@ -4268,7 +4950,7 @@
 
   // Overlay Management & Full Remote D-Pad Sync
   function isAnyOverlayOpen() {
-    var ids = ['menuOverlay', 'channelListOverlay', 'epgOverlay', 'settingsOverlay', 'signalScanOverlay', 'accountOverlay', 'audioLangModal', 'pinModal'];
+    var ids = ['menuOverlay', 'channelListOverlay', 'epgOverlay', 'settingsOverlay', 'signalScanOverlay', 'accountOverlay', 'audioLangModal', 'pinModal', 'exitConfirmOverlay', 'categoryOnlyOverlay'];
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
       if (el && el.style.display === 'block') return true;
@@ -4277,13 +4959,14 @@
   }
 
   function closeAllOverlays() {
-    var ids = ['menuOverlay', 'channelListOverlay', 'epgOverlay', 'settingsOverlay', 'signalScanOverlay', 'accountOverlay', 'audioLangModal'];
+    var ids = ['menuOverlay', 'channelListOverlay', 'epgOverlay', 'settingsOverlay', 'signalScanOverlay', 'accountOverlay', 'audioLangModal', 'exitConfirmOverlay'];
     for (var i = 0; i < ids.length; i++) {
       var el = document.getElementById(ids[i]);
       if (el) el.style.display = 'none';
     }
     navIndex = -1; allowTyping = false; hdrMode = false; tabMode = false; try { tabFocusApply(); } catch (eTf) {}
     try { miniClose(); } catch (eMc) {}
+    try { closeCategoryStripOnly(); } catch (eCs) {}
     try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (eBl) {}
   }
 
@@ -4302,6 +4985,27 @@
 
   // ===== Top bar remote focus =====
   var hdrMode = false, hdrIdx = 0;
+  function exitApplication() {
+    showToast('Closing Application...');
+    try {
+      var v = document.getElementById('tvVideo');
+      if (v) { v.pause(); v.src = ''; }
+      if (hlsPlayer) { hlsPlayer.destroy(); hlsPlayer = null; }
+    } catch (e0) {}
+    try {
+      if (window.Android && typeof window.Android.exitApp === 'function') { window.Android.exitApp(); return; }
+      if (window.Android && typeof window.Android.closeApp === 'function') { window.Android.closeApp(); return; }
+      if (window.AndroidInterface && typeof window.AndroidInterface.exitApp === 'function') { window.AndroidInterface.exitApp(); return; }
+      if (navigator.app && typeof navigator.app.exitApp === 'function') { navigator.app.exitApp(); return; }
+    } catch (e1) {}
+    try { window.close(); } catch (e2) {}
+    setTimeout(function() {
+      closeAllOverlays();
+      var ov = document.getElementById('exitConfirmOverlay');
+      if (ov) ov.style.display = 'block';
+    }, 200);
+  }
+
   function topNavMenu() { toggleOverlay('menuOverlay'); }
   function topNavBack() { handleBackOrExitAction(); }
   function topNavSettings() { openSettings(); }
@@ -4346,7 +5050,13 @@
       if (els[tabIdx]) els[tabIdx].className += ' dpad-focus';
       var rows = document.getElementById('channelListContainer').querySelectorAll('.dpad-focus');
       for (i = 0; i < rows.length; i++) rows[i].className = rows[i].className.replace(/\s*dpad-focus/g, '');
-      try { if (els[tabIdx] && els[tabIdx].scrollIntoView) els[tabIdx].scrollIntoView(false); } catch (eSv) {}
+      try {
+        var bar = document.getElementById('categoryTabs');
+        var curTab = els[tabIdx];
+        if (bar && curTab) {
+          bar.scrollLeft = Math.max(0, curTab.offsetLeft - Math.floor(bar.clientWidth / 2) + Math.floor(curTab.offsetWidth / 2));
+        }
+      } catch (eSv) {}
     }
   }
   function enterTabMode() {
@@ -4380,13 +5090,31 @@
     if (t) {
       setHdrFocus(t.items, -1);
       if (t.id === 'menuOverlay') { dpadMenuIndex = 0; highlightMainMenuTile(); }
-      if (t.id === 'channelListOverlay') { dpadListIndex = 0; highlightChannelListRow(); }
+      else if (t.id === 'channelListOverlay') { dpadListIndex = 0; highlightChannelListRow(); }
+      else if (t.id === 'epgOverlay') { dpadEpgIndex = 0; highlightEpgRow(); }
+      else {
+        var ov = document.getElementById(t.id);
+        if (ov) {
+          var items = getNavItems(ov);
+          if (items.length) focusNavItem(ov, items, 0);
+        }
+      }
     }
   }
 
   // ===== CATEGORY MERGE & MERGED FOLDERS ENGINE =====
-  var CAT_BASE = { 'Movies': 100, 'Music': 200, 'Entertainment': 300, 'News': 400, 'Sports': 500, 'Kids': 600, 'Documentary': 700, 'Travel': 800, 'Cooking': 900 };
-  var CAT_ORDER = ['Movies', 'Music', 'Entertainment', 'News', 'Sports', 'Kids', 'Documentary', 'Travel', 'Cooking'];
+  var CAT_BASE = {
+    'Music': 100,
+    'Movie': 200,
+    'Entertainment': 300,
+    'News': 400,
+    'Documentary': 500,
+    'Travel': 600,
+    'Kids': 700,
+    'Information': 800,
+    'Other': 900
+  };
+  var CAT_ORDER = ['Music', 'Movie', 'Entertainment', 'News', 'Documentary', 'Travel', 'Kids', 'Information', 'Other'];
 
   function getAllCategories() {
     var out = CAT_ORDER.slice(0);
@@ -4432,7 +5160,7 @@
     }
     stbSettings.customCategories = out;
     for (var c = 0; c < channels.length; c++) {
-      if (channels[c].cat === catName) channels[c].cat = 'Entertainment';
+      if (channels[c].cat === catName) channels[c].cat = 'Other';
     }
     if (activeCategory === catName) activeCategory = 'ALL';
     if (stbSettings.zapCategory === catName) stbSettings.zapCategory = 'ALL';
@@ -4447,16 +5175,18 @@
   }
 
   function normalizeCategory(group, name) {
-    var combo = (String(group || '') + ' ' + String(name || '')).toLowerCase();
-    if (combo.indexOf('news') !== -1 || combo.indexOf('aaj') !== -1 || combo.indexOf('ndtv') !== -1 || combo.indexOf('samachar') !== -1 || combo.indexOf('bharat') !== -1) return 'News';
-    if (combo.indexOf('movie') !== -1 || combo.indexOf('cinema') !== -1 || combo.indexOf('film') !== -1 || combo.indexOf('talkies') !== -1 || combo.indexOf('plex') !== -1) return 'Movies';
-    if (combo.indexOf('music') !== -1 || combo.indexOf('9xm') !== -1 || combo.indexOf('mtv') !== -1 || combo.indexOf('song') !== -1 || combo.indexOf('beats') !== -1) return 'Music';
-    if (combo.indexOf('sport') !== -1 || combo.indexOf('cricket') !== -1 || /(^|[^a-z])ten([^a-z]|$)/.test(combo)) return 'Sports';
-    if (combo.indexOf('kid') !== -1 || combo.indexOf('cartoon') !== -1 || combo.indexOf('pogo') !== -1 || combo.indexOf('nick') !== -1 || combo.indexOf('disney') !== -1) return 'Kids';
-    if (combo.indexOf('documentar') !== -1 || combo.indexOf('discovery') !== -1 || combo.indexOf('nat geo') !== -1 || combo.indexOf('national geographic') !== -1 || combo.indexOf('history') !== -1 || combo.indexOf('animal planet') !== -1 || combo.indexOf('science') !== -1 || combo.indexOf('docu') !== -1) return 'Documentary';
+    var gLow = String(group || '').toLowerCase();
+    var combo = (gLow + ' ' + String(name || '')).toLowerCase();
+    if (combo.indexOf('music') !== -1 || combo.indexOf('9xm') !== -1 || combo.indexOf('9x jhakaas') !== -1 || combo.indexOf('jhakaas') !== -1 || combo.indexOf('maiboli') !== -1 || combo.indexOf('vajwa') !== -1 || combo.indexOf('sangeet') !== -1 || combo.indexOf('mtv') !== -1 || combo.indexOf('song') !== -1 || combo.indexOf('beats') !== -1 || combo.indexOf('zing') !== -1) return 'Music';
+    if (combo.indexOf('movie') !== -1 || combo.indexOf('cinema') !== -1 || combo.indexOf('film') !== -1 || combo.indexOf('talkies') !== -1 || combo.indexOf('chitramandir') !== -1 || combo.indexOf('pravah picture') !== -1 || combo.indexOf('marathibana') !== -1 || combo.indexOf('fakt marathi') !== -1 || combo.indexOf('goldmines') !== -1 || combo.indexOf('sony wah') !== -1 || combo.indexOf('shemaroo bollywood') !== -1 || combo.indexOf('utsav movies') !== -1 || combo.indexOf('anmol cinema') !== -1 || combo.indexOf('plex') !== -1) return 'Movie';
+    if (combo.indexOf('news') !== -1 || combo.indexOf('majha') !== -1 || combo.indexOf('24 taas') !== -1 || combo.indexOf('lokmat') !== -1 || combo.indexOf('saam') !== -1 || combo.indexOf('lokshahi') !== -1 || combo.indexOf('pudhari') !== -1 || combo.indexOf('jai maharashtra') !== -1 || combo.indexOf('aaj') !== -1 || combo.indexOf('ndtv') !== -1 || combo.indexOf('samachar') !== -1 || combo.indexOf('bharat') !== -1 || combo.indexOf('tv9') !== -1 || combo.indexOf('republic') !== -1) return 'News';
+    if (combo.indexOf('documentar') !== -1 || combo.indexOf('documer') !== -1 || combo.indexOf('discovery') !== -1 || combo.indexOf('nat geo') !== -1 || combo.indexOf('national geographic') !== -1 || combo.indexOf('history') !== -1 || combo.indexOf('animal planet') !== -1 || combo.indexOf('science') !== -1 || combo.indexOf('docu') !== -1 || combo.indexOf('wildlife') !== -1) return 'Documentary';
     if (combo.indexOf('travel') !== -1 || combo.indexOf('tourism') !== -1 || combo.indexOf('trvl') !== -1 || combo.indexOf('tlc') !== -1) return 'Travel';
-    if (combo.indexOf('cook') !== -1 || combo.indexOf('food') !== -1 || combo.indexOf('kitchen') !== -1 || combo.indexOf('recipe') !== -1 || combo.indexOf('chef') !== -1) return 'Cooking';
-    return 'Entertainment';
+    if (combo.indexOf('kid') !== -1 || combo.indexOf('cartoon') !== -1 || combo.indexOf('pogo') !== -1 || combo.indexOf('nick') !== -1 || combo.indexOf('disney') !== -1 || combo.indexOf('hungama') !== -1 || combo.indexOf('sonic') !== -1) return 'Kids';
+    if (combo.indexOf('info') !== -1 || combo.indexOf('educat') !== -1 || combo.indexOf('knowledge') !== -1 || combo.indexOf('gyan') !== -1 || combo.indexOf('sansad') !== -1 || combo.indexOf('lok sabha') !== -1 || combo.indexOf('rajya sabha') !== -1 || combo.indexOf('kisan') !== -1 || combo.indexOf('business') !== -1 || combo.indexOf('cnbc') !== -1) return 'Information';
+    if (combo.indexOf('entertain') !== -1 || combo.indexOf('general') !== -1 || combo.indexOf('gec') !== -1 || combo.indexOf('star pravah') !== -1 || combo.indexOf('zee marathi') !== -1 || combo.indexOf('colors marathi') !== -1 || combo.indexOf('sony marathi') !== -1 || combo.indexOf('sun marathi') !== -1 || combo.indexOf('zee yuva') !== -1 || combo.indexOf('mi marathi') !== -1 || combo.indexOf('sahyadri') !== -1 || combo.indexOf('star plus') !== -1 || combo.indexOf('zee tv') !== -1 || combo.indexOf('sony') !== -1 || combo.indexOf('colors') !== -1 || combo.indexOf('sab') !== -1 || combo.indexOf('dangal') !== -1 || combo.indexOf('dd national') !== -1) return 'Entertainment';
+    if (gLow.indexOf('other') !== -1 || gLow.indexOf('misc') !== -1 || gLow.indexOf('undefined') !== -1 || !gLow) return 'Other';
+    return 'Other';
   }
 
   function onAutoCatMergeChange() {
@@ -4506,6 +5236,11 @@
       var folder = findMergedFolderById(catOrFolderId.substring(7));
       if (!folder || !folder.cats) return false;
       return folder.cats.indexOf(ch.cat) !== -1;
+    }
+    if (catOrFolderId === 'Other') {
+      var cName = String(ch.cat || '').trim();
+      var lName = String(ch.lang || '').trim();
+      return (!cName || cName === 'Other' || !lName || lName === 'Other');
     }
     return ch.cat === catOrFolderId;
   }
@@ -4653,8 +5388,8 @@
         items.push({ t: list[j].startStr + (list[j].stopStr ? ' - ' + list[j].stopStr : ''), title: list[j].title, now: j === cur });
       }
     } else if (ch) {
-      items.push({ t: ch.liveNowTime || 'LIVE', title: ch.liveNow || ch.now || ('Live ' + ch.cat + ' Broadcast'), now: true });
-      items.push({ t: ch.liveNextTime || '', title: ch.liveNext || ch.next || 'Upcoming Show', now: false });
+      items.push({ t: '', title: 'no Information', now: true });
+      items.push({ t: '', title: 'no Information', now: false });
     }
     return { items: items, real: !!(list && list.length) };
   }
@@ -4775,6 +5510,59 @@
     miniTimer = setTimeout(function() { miniClose(); }, 8000);
   }
 
+  var miniMultiTick = true;
+
+  function toggleMiniLangTickMode() {
+    miniMultiTick = !miniMultiTick;
+    var btn = document.getElementById('mlTickModeBtn');
+    if (btn) btn.innerHTML = miniMultiTick ? 'Multi-Tick' : 'Single-Tick';
+    if (!miniMultiTick && stbSettings.channelLangs && stbSettings.channelLangs.length > 1) {
+      applyChannelLangs([stbSettings.channelLangs[0]], false);
+    }
+    renderMiniLangBar();
+    miniIdx = miniList(miniCat);
+    miniRender();
+    miniSelect(0, false);
+    showToast(miniMultiTick ? 'Language Mode: Multi-Tick (Multiple select)' : 'Language Mode: Single-Tick (One at a time)');
+  }
+
+  function miniToggleLang(langName) {
+    var cur = (stbSettings.channelLangs || []).slice(0);
+    if (langName === 'ALL') {
+      applyChannelLangs([], false);
+    } else if (miniMultiTick) {
+      var out = [], found = false;
+      for (var i = 0; i < cur.length; i++) {
+        if (cur[i] === langName) found = true;
+        else out.push(cur[i]);
+      }
+      if (!found) out.push(langName);
+      applyChannelLangs(out, false);
+    } else {
+      var isAlreadyOnly = (cur.length === 1 && cur[0] === langName);
+      applyChannelLangs(isAlreadyOnly ? [] : [langName], false);
+    }
+    renderMiniLangBar();
+    miniIdx = miniList(miniCat);
+    miniRender();
+    miniSelect(0, false);
+  }
+
+  function renderMiniLangBar() {
+    var bar = document.getElementById('mlLangBar');
+    if (!bar) return;
+    var sel = stbSettings.channelLangs || [];
+    var names = ['Hindi', 'Marathi', 'English', 'Other'];
+    var html = '<button class="mini-act-btn' + (sel.length === 0 ? ' dpad-focus' : '') + '" style="padding:2px 8px; font-size:11px;" onclick="miniToggleLang(\'ALL\')">' + (sel.length === 0 ? '&#10004; ' : '') + 'All</button>';
+    for (var i = 0; i < names.length; i++) {
+      var n = names[i];
+      if (isLangHidden(n)) continue;
+      var ticked = langSelected(sel, n);
+      html += '<button class="mini-act-btn' + (ticked ? ' dpad-focus' : '') + '" style="padding:2px 8px; font-size:11px;" onclick="miniToggleLang(\'' + esc(n) + '\')">' + (ticked ? '&#10004; ' : '&#9744; ') + esc(n) + '</button>';
+    }
+    bar.innerHTML = html;
+  }
+
   function miniOpen() {
     if (isAnyOverlayOpen()) return;
     if (miniHideTimer) { clearTimeout(miniHideTimer); miniHideTimer = null; }
@@ -4783,6 +5571,9 @@
     miniFocus = 'list';
     document.getElementById('mlGuide').className = '';
     document.getElementById('mlKeys').innerHTML = 'UP/DOWN Channel &nbsp;|&nbsp; LEFT Category &nbsp;|&nbsp; CH+/CH- Category &nbsp;|&nbsp; RIGHT Guide &nbsp;|&nbsp; OK Watch &nbsp;|&nbsp; BACK Close';
+    var tBtn = document.getElementById('mlTickModeBtn');
+    if (tBtn) tBtn.innerHTML = miniMultiTick ? 'Multi-Tick' : 'Single-Tick';
+    renderMiniLangBar();
     miniIdx = miniList(miniCat);
     miniRender();
     var pos = 0;
@@ -4839,6 +5630,12 @@
     }
   }
 
+  function openCategoryDrawer() {
+    openChannelList();
+    enterTabMode();
+    showToast('Categories: Press LEFT / RIGHT to select Category');
+  }
+
   function openChannelList() {
     closeAllOverlays();
     activeCategory = 'ALL';
@@ -4846,7 +5643,7 @@
     dpadListIndex = 0;
     chRenderLimit = CH_PAGE;
     renderChannelList();
-    document.getElementById('channelListOverlay').style.display = 'block';
+    var clo = document.getElementById('channelListOverlay'); clo.style.display = 'block'; var clc = document.getElementById('channelListContainer'); if (clc) clc.scrollTop = 0;
     sizeChannelList();
     var curPos = visibleChannelIndices.indexOf(currentChannelIndex);
     if (curPos !== -1) { dpadListIndex = curPos; }
@@ -4948,6 +5745,17 @@
         sizeChannelList();
       }, 150);
     }
+  }
+
+  var chSearchDebounceTimer = null;
+  function debouncedSearchChannelList() {
+    if (chSearchDebounceTimer) clearTimeout(chSearchDebounceTimer);
+    chSearchDebounceTimer = setTimeout(function() { searchChannelList(); }, 110);
+  }
+  var edDebounceTimer = null;
+  function debouncedEdRender() {
+    if (edDebounceTimer) clearTimeout(edDebounceTimer);
+    edDebounceTimer = setTimeout(function() { edRender(true); }, 120);
   }
 
   function searchChannelList() {
@@ -5147,8 +5955,8 @@
     for (var i = 0; i < epgVisibleCount; i++) {
       var chIdx = epgIndices[i];
       var ch = channels[chIdx];
-      var nowProg = ch.liveNow || ch.now || ('Live ' + ch.cat);
-      var nextProg = ch.liveNext || ch.next || 'Scheduled Show';
+      var nowProg = (ch.hasRealEpg && ch.liveNow && ch.liveNow !== 'no Information') ? ch.liveNow : 'no Information';
+      var nextProg = (ch.hasRealEpg && ch.liveNext && ch.liveNext !== 'no Information') ? ch.liveNext : 'no Information';
       var nowTimeTag = ch.liveNowTime ? ('<span class="epg-time-tag">' + esc(ch.liveNowTime) + (ch.hasRealEpg ? (' (' + ch.liveProgress + '%)') : '') + '</span>') : '';
       var nextTimeTag = ch.liveNextTime ? ('<span class="epg-time-tag">' + esc(ch.liveNextTime) + '</span>') : '';
       var focusCls = (i === 0) ? ' dpad-focus' : '';
@@ -5160,7 +5968,7 @@
       html += '</div>';
     }
     container.innerHTML = html;
-    document.getElementById('epgOverlay').style.display = 'block';
+    var eo = document.getElementById('epgOverlay'); eo.style.display = 'block'; eo.scrollTop = 0;
   }
 
   function highlightEpgRow() {
@@ -5184,8 +5992,11 @@
     closeAllOverlays();
     initSettingsAccordion();
     syncSettingsToUI();
-    edPending = {}; edLimit = ED_PAGE; edRender(true);
-    document.getElementById('settingsOverlay').style.display = 'block';
+    edPending = {}; edLimit = ED_PAGE; edRender(true); renderUnknownChannelsFolder();
+    var ov = document.getElementById('settingsOverlay');
+    ov.style.display = 'block';
+    ov.scrollTop = 0;
+    navIndex = -1;
   }
 
   function jumpToAdminSec(secId) {
@@ -5198,7 +6009,7 @@
 
   function openSignalScan() {
     closeAllOverlays();
-    document.getElementById('signalScanOverlay').style.display = 'block';
+    var sso = document.getElementById('signalScanOverlay'); sso.style.display = 'block'; sso.scrollTop = 0;
   }
 
   function openAccountInfo() {
@@ -5210,7 +6021,7 @@
     document.getElementById('diagSyncState').innerHTML = fbSyncState.status.toUpperCase();
     document.getElementById('diagEpgCount').innerHTML = totalEpgProgrammes;
     document.getElementById('diagScreenRes').innerHTML = layoutW() + ' x ' + layoutH();
-    document.getElementById('accountOverlay').style.display = 'block';
+    var ao = document.getElementById('accountOverlay'); ao.style.display = 'block'; ao.scrollTop = 0;
   }
 
   function setPresetM3u(url) {
@@ -5237,6 +6048,9 @@
 
   function saveAllSettingsNow() {
     saveSettingsFromUI();
+    if (pendingLangs.join('|') !== (stbSettings.channelLangs || []).join('|')) {
+      applyChannelLangs(pendingLangs.slice(0), true);
+    }
     if (edCount() > 0) edSave();
     renderBottomNavBar();
     rebuildChannelListTabs();
@@ -5292,6 +6106,16 @@
     if (sec) setCardOpenState(sec, true);
     if (sec && ov) {
       ov.scrollTop = Math.max(0, sec.offsetTop - 65);
+      if (navIndex >= 0) {
+        var titleEl = sec.querySelector('.set-card-title');
+        var items = getNavItems(ov);
+        for (var i = 0; i < items.length; i++) {
+          if (items[i] === titleEl) {
+            focusNavItem(ov, items, i);
+            break;
+          }
+        }
+      }
     }
   }
 
@@ -5340,21 +6164,37 @@
     return list;
   }
 
+  function sortAlphaAZ(a, b) {
+    var na = String(a && a.name ? a.name : '').toLowerCase();
+    var nb = String(b && b.name ? b.name : '').toLowerCase();
+    if (na < nb) return -1;
+    if (na > nb) return 1;
+    return 0;
+  }
+
   function assignCategoryNumbers(list) {
-    if (stbSettings.autoChannelNumbers !== false) {
-      return assignPreservingChannelNumbers(list);
+    if (stbSettings && stbSettings.autoChannelNumbers === true) {
+      var seq = list.slice(0);
+      seq.sort(sortAlphaAZ);
+      for (var s = 0; s < seq.length; s++) {
+        if (seq[s].cat === 'Movies') seq[s].cat = 'Movie';
+        seq[s].num = 101 + s;
+      }
+      return seq;
     }
     var allCats = getAllCategories();
     var buckets = {}, i, c;
     for (i = 0; i < allCats.length; i++) buckets[allCats[i]] = [];
     for (i = 0; i < list.length; i++) {
       c = list[i].cat;
-      if (!buckets.hasOwnProperty(c)) { c = 'Entertainment'; list[i].cat = c; }
+      if (c === 'Movies') { c = 'Movie'; list[i].cat = c; }
+      if (!buckets.hasOwnProperty(c)) { c = 'Other'; list[i].cat = c; }
       buckets[c].push(list[i]);
     }
     var out = [], nextBase = 1000;
     for (i = 0; i < allCats.length; i++) {
       c = allCats[i];
+      buckets[c].sort(sortAlphaAZ);
       var base = CAT_BASE[c] || nextBase;
       if (!CAT_BASE[c]) nextBase += Math.max(100, buckets[c].length + 10);
       for (var j = 0; j < buckets[c].length; j++) {
@@ -5556,6 +6396,14 @@
       return;
     }
     var target = idx + dir;
+    if (edMatches && edMatches.length > 1) {
+      var pos = edMatches.indexOf(idx);
+      if (pos !== -1) {
+        var nextPos = pos + dir;
+        if (nextPos < 0 || nextPos >= edMatches.length) return;
+        target = edMatches[nextPos];
+      }
+    }
     if (target < 0 || target >= channels.length) return;
     var curPlayingUrl = channels[currentChannelIndex] ? channels[currentChannelIndex].url : '';
     var tmp = channels[idx];
@@ -5588,6 +6436,18 @@
     triggerLiveSyncAutoPush();
   }
 
+  function sortChannelsAZAndRenumber() {
+    if (edCount() > 0) {
+      showToast('Save or discard pending edits first');
+      return;
+    }
+    renumberAndRemap(channels);
+    renderChannelList();
+    edRender(false);
+    showToast('Sorted A-Z with Category Numbers (100-999)');
+    triggerLiveSyncAutoPush();
+  }
+
   function edApplyBulk() {
     var bc = document.getElementById('edBulkCat').value;
     var bl = document.getElementById('edBulkLang').value;
@@ -5616,7 +6476,7 @@
       if (lockedMap[c.num]) lockU[c.url] = true;
     }
     var curUrl = channels[currentChannelIndex] ? channels[currentChannelIndex].url : '';
-    var out = assignCategoryNumbers(list);
+    var out = assignCategoryNumbers(deduplicateBestQualityChannels(list));
     var nf = {}, nl = {};
     for (i = 0; i < out.length; i++) {
       if (favU[out[i].url]) nf[out[i].num] = true;
@@ -5891,6 +6751,8 @@
         var mXhr = new XMLHttpRequest();
         mXhr.open('PUT', buildFirebaseEndpoint(creds, '/meta'), true);
         mXhr.setRequestHeader('Content-Type', 'application/json');
+        mXhr.timeout = 8000;
+        mXhr.onerror = function() {}; mXhr.ontimeout = function() {};
         mXhr.send(JSON.stringify({ updatedAt: payload.updatedAt, deviceLabel: payload.deviceLabel }));
 
         updateSyncStatusUI('published', 'Published at ' + formatShortTime(new Date()) + ' (' + channels.length + ' channels synced).');
@@ -6122,7 +6984,10 @@
     channels = freshBuiltIn();
     applyLiveEpgToChannels();
     try { saveChannelsToStorage(channels); } catch (e) {}
-    showToast('Loaded 10 Verified Channels');
+    rebuildChannelListTabs();
+    renderChannelList();
+    edRender(true);
+    showToast('Loaded All ' + channels.length + ' Marathi Channels (With Logos)');
     closeAllOverlays();
     tuneToChannelIndex(0, true);
     triggerLiveSyncAutoPush();
@@ -6160,6 +7025,30 @@
     });
   }
 
+  function mergeWithMarathiCatalog(parsedList) {
+    var base = freshBuiltIn().concat(HINDI_CHANNELS_CATALOG).concat(ENGLISH_CHANNELS_CATALOG);
+    var seenNames = {}, seenUrls = {};
+    var i, item;
+    for (i = 0; i < parsedList.length; i++) {
+      item = parsedList[i];
+      if (!item.lang) {
+        var det = inferLang(item);
+        if (det) item.lang = det;
+      }
+      seenNames[normalizeKey(item.name)] = true;
+      seenUrls[item.url] = true;
+    }
+    var merged = parsedList.slice(0);
+    for (i = 0; i < base.length; i++) {
+      var b = base[i];
+      var bKey = normalizeKey(b.name);
+      if (!seenNames[bKey] && !seenUrls[b.url]) {
+        merged.push(b);
+      }
+    }
+    return assignCategoryNumbers(deduplicateBestQualityChannels(merged));
+  }
+
   function fetchM3uPlaylist(url, silent, callback) {
     var finished = false;
 
@@ -6170,9 +7059,11 @@
       applyLiveEpgToChannels();
       if (currentChannelIndex >= channels.length) currentChannelIndex = 0;
       if (replaced && silent && !userTuned && document.getElementById('bootScreen').style.display === 'none') {
-        tuneToChannelIndex(0, false);
+        closeAllOverlays();
+        tuneToChannelIndex(firstVisibleIndex(), false, true);
+        showToast('Loaded ' + channels.length + ' channels');
       }
-      if (!replaced && !silent) showToast('Using Built-in Verified List');
+      if (!replaced && !silent) showToast('Loaded ' + channels.length + ' Marathi Channels');
       if (replaced) {
         scheduleAutoHealthCheck(1500, true);
         try { localStorage.removeItem(EPG_CACHE_KEY); } catch (eEc) {}
@@ -6194,7 +7085,8 @@
         if (m3uText && m3uText.indexOf('#EXTM3U') !== -1) {
           var parsed = parseM3uText(m3uText);
           if (parsed.length > 0) {
-            channels = parsed;
+            var existingNow = channels.slice(0);
+            channels = mergeWithMarathiCatalog(existingNow.concat(parsed));
             try { saveChannelsToStorage(channels); } catch (e) {}
             finish(true);
             return;
@@ -6209,9 +7101,10 @@
   }
 
   function freshBuiltIn() {
+    var allSeed = builtInChannels.concat(HINDI_CHANNELS_CATALOG).concat(ENGLISH_CHANNELS_CATALOG);
     var copy = [];
-    for (var i = 0; i < builtInChannels.length; i++) {
-      var o = {}, src = builtInChannels[i];
+    for (var i = 0; i < allSeed.length; i++) {
+      var o = {}, src = allSeed[i];
       for (var k in src) if (src.hasOwnProperty(k)) o[k] = src[k];
       copy.push(o);
     }
@@ -6220,7 +7113,7 @@
 
   function migrateSavedNumbering() {
     try {
-      if (localStorage.getItem('dishtv_stb_numscheme') === '2') return;
+      if (localStorage.getItem('dishtv_stb_numscheme') === '18') return;
       if (channels.length > 0) {
         var oldNumByUrl = {}, k;
         for (k = 0; k < channels.length; k++) oldNumByUrl[channels[k].url] = channels[k].num;
@@ -6236,16 +7129,12 @@
         saveChannelsToStorage(channels);
         persistState();
       }
-      localStorage.setItem('dishtv_stb_numscheme', '2');
+      localStorage.setItem('dishtv_stb_numscheme', '18');
     } catch (eMig) {}
   }
 
   function parseM3uText(text) {
     var raw = parseM3uRaw(text, Infinity, false);
-    if (stbSettings.autoChannelNumbers !== false) {
-      for (var i = 0; i < raw.length; i++) raw[i].num = 101 + i;
-      return raw;
-    }
     return assignCategoryNumbers(raw);
   }
 
@@ -6258,7 +7147,7 @@
     var tempTvgId = '';
     var tempLang = '';
     var tempRawGroup = '';
-    var tempCat = 'Entertainment';
+    var tempCat = 'Other';
 
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i].replace(/^\s+|\s+$/g, '');
@@ -6270,9 +7159,7 @@
         var rawLang = extractAttr(line, 'tvg-language');
         tempLang = rawLang ? formatLangName(rawLang) : '';
         tempRawGroup = extractAttr(line, 'group-title');
-        tempCat = (stbSettings.autoCategoryMerge !== false)
-          ? normalizeCategory(tempRawGroup, tempName)
-          : (tempRawGroup || 'Entertainment');
+        tempCat = normalizeCategory(tempRawGroup, tempName);
       } else if (line.indexOf('http') === 0) {
         if (!ignoreFilter && stbSettings.filterWorking && line.indexOf('https://') !== 0) {
           tempName = ''; tempLogo = ''; tempTvgId = ''; tempLang = ''; tempRawGroup = '';
@@ -6284,16 +7171,19 @@
           tvgId: tempTvgId,
           rawGroup: tempRawGroup,
           lang: tempLang,
-          cat: tempCat,
+          cat: tempCat || 'Other',
           res: (tempName.toUpperCase().indexOf('HD') !== -1) ? 'HD' : 'SD',
           logo: tempLogo,
           url: line,
-          now: 'Live ' + tempCat + ' Broadcast',
+          now: 'Live ' + (tempCat || 'Other') + ' Broadcast',
           next: 'Upcoming Program'
         };
         if (!chObj.lang) {
           var autoL = inferLang(chObj);
-          if (autoL) chObj.lang = autoL;
+          chObj.lang = autoL || 'Other';
+        }
+        if (!chObj.lang || chObj.lang === 'Other' || !tempRawGroup) {
+          chObj.cat = 'Other';
         }
         list.push(chObj);
         chNum++;
@@ -6315,11 +7205,10 @@
   }
 
   function startSignalFluctuation() {
-    var sBar = document.getElementById('sigStrengthBar'), qBar = document.getElementById('sigQualityBar'), mini = document.getElementById('osdSigFill');
+    var sBar = document.getElementById('sigStrengthBar'), qBar = document.getElementById('sigQualityBar');
     var sVal = document.getElementById('sigStrengthVal'), qVal = document.getElementById('sigQualityVal');
     if (sVal) sVal.innerHTML = '91%'; if (sBar) sBar.style.width = '91%';
     if (qVal) qVal.innerHTML = '95%'; if (qBar) qBar.style.width = '95%';
-    if (mini) mini.style.width = '95%';
   }
 
   function confirmFactoryReset() {
@@ -6365,13 +7254,28 @@
     return !!(el && el.style.display !== 'none');
   }
 
+  function resumeFromExitOverlay() {
+    var ov = document.getElementById('exitConfirmOverlay');
+    if (ov) ov.style.display = 'none';
+    if (channels.length > 0) tuneToChannelIndex(currentChannelIndex, false, true);
+    else openSettings();
+  }
+
   function handleBackOrExitAction() {
     var activeTag = document.activeElement ? document.activeElement.tagName.toUpperCase() : '';
     if (activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA') {
       try { document.activeElement.blur(); } catch (e) {}
       return true;
     }
-    if (miniOpenFlag) { miniClose(); return true; }
+    if (catStripOpen) {
+        if (isRight) moveCategoryStrip(1);
+        else if (isLeft) moveCategoryStrip(-1);
+        else if (isOk) selectCategoryFromStrip(catStripIdx);
+        else if (isBack) closeCategoryStripOnly();
+        return false;
+      }
+
+      if (miniOpenFlag) { miniClose(); return true; }
     if (isElementTrulyVisible('pinModal')) {
       closePinModal();
       return true;
@@ -6384,11 +7288,16 @@
       closeAllOverlays();
       return true;
     }
+    if (isElementTrulyVisible('exitConfirmOverlay')) {
+      resumeFromExitOverlay();
+      return true;
+    }
     if (isElementTrulyVisible('infoBanner')) {
       document.getElementById('infoBanner').style.display = 'none';
       return true;
     }
-    return false;
+    exitApplication();
+    return true;
   }
 
   window.onAndroidBackPressed = function() {
@@ -6400,9 +7309,10 @@
 
   function getNavItems(overlay) {
     var out = [];
-    var nodes = overlay.querySelectorAll('button, select, input, textarea');
+    var nodes = overlay.querySelectorAll('.set-card-title, button, select, input, textarea');
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
+      if (n.className && n.className.indexOf('tnav') !== -1) continue;
       var r = n.getBoundingClientRect();
       if (r.width > 0 && r.height > 0) out.push(n);
     }
@@ -6419,6 +7329,10 @@
     }
     var el = items[idx];
     el.className += ' dpad-focus';
+    if (el.parentNode && el.parentNode.className && el.parentNode.className.indexOf('admin-jump-bar') !== -1) {
+      var bar = el.parentNode;
+      bar.scrollLeft = Math.max(0, el.offsetLeft - Math.floor(bar.clientWidth / 2) + Math.floor(el.offsetWidth / 2));
+    }
     var r = layoutRect(el);
     var vh = layoutH();
     if (r.top < 70) overlay.scrollTop += (r.top - 90);
@@ -6449,7 +7363,10 @@
     var cur = items[navIndex];
     var tag = cur.tagName.toUpperCase();
     if (isDown) { focusNavItem(overlay, items, navIndex + 1); }
-    else if (isUp) { focusNavItem(overlay, items, navIndex - 1); }
+    else if (isUp) {
+      if (navIndex <= 0) { enterHeaderMode(); return true; }
+      focusNavItem(overlay, items, navIndex - 1);
+    }
     else if (isRight) {
       if (tag === 'SELECT') cycleSelect(cur, 1); else focusNavItem(overlay, items, navIndex + 1);
     }
@@ -6635,6 +7552,12 @@
         return false;
       }
 
+      if (isElementTrulyVisible('exitConfirmOverlay')) {
+        var exOv = document.getElementById('exitConfirmOverlay');
+        handleGenericOverlayKey(exOv, isUp, isDown, isLeft, isRight, isOk);
+        return false;
+      }
+
       if (isElementTrulyVisible('pinModal')) {
         var pinEl = document.getElementById('pinPromptInput');
         var dg = (code >= 48 && code <= 57) ? (code - 48) : ((code >= 96 && code <= 105) ? (code - 96) : -1);
@@ -6645,9 +7568,37 @@
       }
 
       if (isElementTrulyVisible('audioLangModal')) {
+        var langHdrBtns = document.getElementById('audioLangModal').querySelectorAll('.lang-modal-head .close-btn');
+        if (dpadLangIndex < 0) {
+          var hPos = (-dpadLangIndex) - 1;
+          if (isLeft) {
+            hPos = (hPos + 1) % langHdrBtns.length;
+            dpadLangIndex = -(hPos + 1);
+            setHdrFocus(langHdrBtns, hPos);
+          } else if (isRight) {
+            hPos = (hPos - 1 + langHdrBtns.length) % langHdrBtns.length;
+            dpadLangIndex = -(hPos + 1);
+            setHdrFocus(langHdrBtns, hPos);
+          } else if (isDown) {
+            setHdrFocus(langHdrBtns, -1);
+            dpadLangIndex = 0;
+            highlightLangRow();
+          } else if (isOk) {
+            setHdrFocus(langHdrBtns, -1);
+            if (langHdrBtns[hPos]) langHdrBtns[hPos].click();
+          }
+          return false;
+        }
         if (isUp) {
-          dpadLangIndex = (dpadLangIndex - 1 + langItemsCache.length) % Math.max(1, langItemsCache.length);
-          highlightLangRow();
+          if (dpadLangIndex <= 0 && langHdrBtns.length > 0) {
+            var rows0 = document.getElementById('audioLangModal').getElementsByClassName('lang-opt-row');
+            for (var r0 = 0; r0 < rows0.length; r0++) rows0[r0].className = rows0[r0].className.replace(' dpad-focus', '');
+            dpadLangIndex = -1;
+            setHdrFocus(langHdrBtns, 0);
+          } else {
+            dpadLangIndex = (dpadLangIndex - 1 + langItemsCache.length) % Math.max(1, langItemsCache.length);
+            highlightLangRow();
+          }
         } else if (isDown) {
           dpadLangIndex = (dpadLangIndex + 1) % Math.max(1, langItemsCache.length);
           highlightLangRow();
@@ -6768,7 +7719,7 @@
       } else if (isChDown || isDown) {
         prevChannel();
       } else if (isRight) {
-        openAudioLangModal();
+        openCategoryStripOnly();
       } else if (isLeft) {
         miniOpen();
       } else if (isOk && dialBuffer.length > 0) {
@@ -6805,7 +7756,7 @@
   function populateSingleChannelForm() {
     var catSel = document.getElementById('newChCat');
     var langSel = document.getElementById('newChLang');
-    if (catSel) catSel.innerHTML = edCatOptions('Entertainment');
+    if (catSel) catSel.innerHTML = edCatOptions('Other');
     if (langSel) {
       var allL = getAllLanguageNames();
       var h = '<option value="Hindi">Hindi</option>';
@@ -6820,7 +7771,7 @@
   function addSingleChannelDirect() {
     var name = String(document.getElementById('newChName').value || '').replace(/^\s+|\s+$/g, '');
     var rawNum = parseInt(document.getElementById('newChNum').value, 10);
-    var cat = document.getElementById('newChCat').value || 'Entertainment';
+    var cat = document.getElementById('newChCat').value || 'Other';
     var lang = document.getElementById('newChLang').value || 'Hindi';
     var url = String(document.getElementById('newChUrl').value || '').replace(/^\s+|\s+$/g, '');
     var logo = String(document.getElementById('newChLogo').value || '').replace(/^\s+|\s+$/g, '');
@@ -7044,6 +7995,231 @@
     } catch (e) {
       showToast('Restore failed on this device');
     }
+  }
+
+
+  // ===== 1-CLICK AUTO-SCAN ALL IPTV SOURCES =====
+  function autoScanAllIptvNow() {
+    showToast('Auto-Scanning all IPTV URLs & removing duplicates...');
+    autoDiscoverFreeIptvSources(false);
+    if (stbSettings.m3uUrl) {
+      fetchM3uPlaylist(stbSettings.m3uUrl, true, function() {
+        channels = assignCategoryNumbers(deduplicateBestQualityChannels(channels));
+        saveChannelsToStorage(channels);
+        renderUnknownChannelsFolder();
+        edRender(true);
+        renderChannelList();
+        showToast('All IPTV Scanned: ' + channels.length + ' unique channels!');
+      });
+    }
+  }
+
+  // ===== UNKNOWN CATEGORY & LANGUAGE FOLDER IN SETTINGS =====
+  var unkPendingEdits = {};
+  function isChannelUnknown(ch) {
+    if (!ch) return false;
+    var c = String(ch.cat || '').trim();
+    var l = String(getChLang(ch) || '').trim();
+    return (!c || c === 'Other' || !l || l === 'Other');
+  }
+
+  function renderUnknownChannelsFolder() {
+    var box = document.getElementById('unknownChannelsList');
+    var badge = document.getElementById('unkCountBadge');
+    var jBadge = document.getElementById('unkJumpCount');
+    var unkIndices = [];
+    for (var i = 0; i < channels.length; i++) {
+      if (isChannelUnknown(channels[i])) unkIndices.push(i);
+    }
+    if (badge) badge.innerHTML = unkIndices.length;
+    if (jBadge) jBadge.innerHTML = unkIndices.length;
+    if (!box) return;
+    if (!unkIndices.length) {
+      box.innerHTML = '<div style="font-size:12px; color:#2ECC71; padding:8px;">Sabhi channels ki Category &amp; Language set hai! Koi Unknown channel nahi hai.</div>';
+      return;
+    }
+    var html = '';
+    var shown = Math.min(unkIndices.length, 80);
+    for (var r = 0; r < shown; r++) {
+      var idx = unkIndices[r];
+      var ch = channels[idx];
+      var pe = unkPendingEdits[idx] || {};
+      var curCat = pe.cat !== undefined ? pe.cat : (ch.cat || 'Other');
+      var curLang = pe.lang !== undefined ? pe.lang : (ch.lang || 'Other');
+      html += '<div class="unk-row" id="unkRow_' + idx + '">';
+      html += '<div class="unk-title"><span class="text-yellow">#' + ch.num + '</span> ' + esc(ch.name) + '</div>';
+      html += '<div class="unk-controls">';
+      html += '<select class="set-select" style="width:36%; display:inline-block; margin-right:5px; padding:5px;" onchange="unkSet(' + idx + ',\'cat\',this.value)">' + edCatOptions(curCat) + '</select>';
+      html += '<select class="set-select" style="width:36%; display:inline-block; margin-right:5px; padding:5px;" onchange="unkSet(' + idx + ',\'lang\',this.value)">' + edLangOptions(ch, curLang) + '</select>';
+      html += '<button class="mini-act-btn" style="border-color:#2ECC71; color:#2ECC71;" onclick="saveSingleUnknown(' + idx + ')">&#10004;</button>';
+      html += '<button class="mini-act-btn" style="border-color:#FF4D4D; color:#FF4D4D;" onclick="deleteUnknownChannel(' + idx + ')">&#128465;</button>';
+      html += '</div></div>';
+    }
+    if (unkIndices.length > shown) {
+      html += '<div style="font-size:11px; color:#A9A9A9; padding:6px;">Showing first ' + shown + ' of ' + unkIndices.length + ' unknown channels.</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function unkSet(idx, field, val) {
+    if (!unkPendingEdits[idx]) unkPendingEdits[idx] = {};
+    unkPendingEdits[idx][field] = val;
+  }
+
+  function saveSingleUnknown(idx) {
+    var ch = channels[idx];
+    if (!ch) return;
+    var pe = unkPendingEdits[idx];
+    if (pe) {
+      if (pe.cat) ch.cat = pe.cat;
+      if (pe.lang !== undefined) ch.lang = pe.lang || 'Other';
+      delete unkPendingEdits[idx];
+    }
+    saveChannelsToStorage(channels);
+    langCache = {};
+    renderUnknownChannelsFolder();
+    renderChannelList();
+    edRender(false);
+    showToast('Saved: ' + ch.name + ' (' + ch.cat + ' / ' + ch.lang + ')');
+  }
+
+  function saveAllUnknownEdits() {
+    var count = 0;
+    for (var idxStr in unkPendingEdits) {
+      if (!unkPendingEdits.hasOwnProperty(idxStr)) continue;
+      var idx = parseInt(idxStr, 10);
+      var ch = channels[idx];
+      var pe = unkPendingEdits[idxStr];
+      if (ch && pe) {
+        if (pe.cat) ch.cat = pe.cat;
+        if (pe.lang !== undefined) ch.lang = pe.lang || 'Other';
+        count++;
+      }
+    }
+    unkPendingEdits = {};
+    saveChannelsToStorage(channels);
+    langCache = {};
+    renderUnknownChannelsFolder();
+    renderChannelList();
+    edRender(false);
+    showToast(count ? ('Saved ' + count + ' unknown channels!') : 'No changes to save');
+  }
+
+  function deleteUnknownChannel(idx) {
+    deleteSingleChannel(idx);
+    unkPendingEdits = {};
+    renderUnknownChannelsFolder();
+  }
+
+  function deleteAllUnknownChannels() {
+    var kept = [];
+    var removed = 0;
+    for (var i = 0; i < channels.length; i++) {
+      if (isChannelUnknown(channels[i])) removed++;
+      else kept.push(channels[i]);
+    }
+    if (!removed) { showToast('No unknown channels to delete'); return; }
+    if (!kept.length) { showToast('Cannot delete all channels'); return; }
+    channels = kept;
+    if (currentChannelIndex >= channels.length) currentChannelIndex = 0;
+    unkPendingEdits = {};
+    saveChannelsToStorage(channels);
+    renderUnknownChannelsFolder();
+    renderChannelList();
+    edRender(true);
+    showToast('Deleted ' + removed + ' unknown channels');
+  }
+
+  function autoDetectUnknownsNow() {
+    autoDetectAllLanguages();
+    runAutoCategoryMergeNow();
+    renderUnknownChannelsFolder();
+  }
+
+  // ===== RIGHT-KEY CATEGORY-ONLY STRIP (LEFT/RIGHT SCROLL, NO LANGUAGE, NO MENU) =====
+  var catStripOpen = false;
+  var catStripList = [];
+  var catStripIdx = 0;
+
+  function openCategoryStripOnly() {
+    closeAllOverlays();
+    catStripList = getActiveCategorySequence();
+    var cur = stbSettings.zapCategory || 'ALL';
+    catStripIdx = Math.max(0, catStripList.indexOf(cur));
+    renderCategoryStripOnly();
+    document.getElementById('categoryOnlyOverlay').style.display = 'block';
+    catStripOpen = true;
+    scrollCategoryStripToFocus();
+  }
+
+  function closeCategoryStripOnly() {
+    catStripOpen = false;
+    var el = document.getElementById('categoryOnlyOverlay');
+    if (el) el.style.display = 'none';
+  }
+
+  function renderCategoryStripOnly() {
+    var box = document.getElementById('catStripScroll');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < catStripList.length; i++) {
+      var c = catStripList[i];
+      var cls = 'cat-strip-pill' + (i === catStripIdx ? ' dpad-focus' : '') + (c === (stbSettings.zapCategory || 'ALL') ? ' active-cat' : '');
+      html += '<span class="' + cls + '" id="catPill_' + i + '" onclick="selectCategoryFromStrip(' + i + ')">' + esc(catLabel(c)) + '</span>';
+    }
+    box.innerHTML = html;
+  }
+
+  function scrollCategoryStripToFocus() {
+    var box = document.getElementById('catStripScroll');
+    var pill = document.getElementById('catPill_' + catStripIdx);
+    if (box && pill) {
+      box.scrollLeft = Math.max(0, pill.offsetLeft - Math.floor(box.clientWidth / 2) + Math.floor(pill.offsetWidth / 2));
+    }
+  }
+
+  function moveCategoryStrip(dir) {
+    if (!catStripList.length) return;
+    catStripIdx = (catStripIdx + dir + catStripList.length) % catStripList.length;
+    renderCategoryStripOnly();
+    scrollCategoryStripToFocus();
+  }
+
+  function selectCategoryFromStrip(idx) {
+    var c = catStripList[idx];
+    if (!c) return;
+    closeCategoryStripOnly();
+    setZapCategory(c);
+    // Open Mini List directly on that category so user can watch channels in that category
+    miniOpen();
+    miniCat = c;
+    miniIdx = miniList(miniCat);
+    miniRender();
+    miniSelect(0, false);
+  }
+
+  // ===== ACTUAL APPLICATION CLOSE =====
+  function confirmExitCloseApp() {
+    try {
+      var v = document.getElementById('tvVideo');
+      if (v) { v.pause(); v.src = ''; }
+      if (hlsPlayer) { hlsPlayer.destroy(); hlsPlayer = null; }
+    } catch (e0) {}
+    try {
+      if (window.Android && typeof window.Android.exitApp === 'function') { window.Android.exitApp(); return; }
+      if (window.Android && typeof window.Android.closeApp === 'function') { window.Android.closeApp(); return; }
+      if (window.AndroidInterface && typeof window.AndroidInterface.exitApp === 'function') { window.AndroidInterface.exitApp(); return; }
+      if (navigator.app && typeof navigator.app.exitApp === 'function') { navigator.app.exitApp(); return; }
+    } catch (e1) {}
+    try { window.open('', '_self', ''); window.close(); } catch (e2) {}
+    try { window.close(); } catch (e3) {}
+    setTimeout(function() {
+      document.body.innerHTML = '<div style="background:#000;color:#fff;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;text-align:center;">' +
+        '<h2 style="color:#EC7A2B;margin-bottom:10px;">Application Closed</h2>' +
+        '<p style="color:#aaa;font-size:13px;margin-bottom:18px;">Playback stopped. You can now close this window/tab.</p>' +
+        '<button onclick="location.reload()" style="background:#EC7A2B;color:#fff;border:none;padding:10px 22px;border-radius:20px;font-weight:bold;cursor:pointer;">Reopen TV</button>' +
+        '</div>';
+    }, 250);
   }
 
 </script>
