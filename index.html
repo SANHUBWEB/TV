@@ -1712,7 +1712,7 @@
       <div id="displayContainer"></div>
       <div class="lang-sec-title" style="margin-top:10px;">Sleep Timer</div>
       <div id="sleepContainer"></div>
-      <div class="lang-sec-title" style="margin-top:10px;">Channel Language</div>
+      <div class="lang-sec-title" style="margin-top:10px;">Channel Language (Multi-Select)</div>
       <div id="chLangContainer"></div>
     </div>
     <div class="lang-modal-foot">Remote: Up/Down Select &bull; OK Apply &bull; Left / Back Close</div>
@@ -4068,8 +4068,14 @@
      ============================================================================ */
   var DISPLAY_MODES = [['fit', '16:9 Wide Fit (Original)'], ['stretch', '16:9 Full Stretch'], ['43', '4:3 Standard']];
 
+  var modalPendingChLangs = [];
+  function saveModalChLangs() {
+    applyChannelLangs(modalPendingChLangs.slice(0), true);
+    renderAudioLangOptions();
+  }
   function openAudioLangModal() {
     closeAllOverlays();
+    modalPendingChLangs = (stbSettings.channelLangs || []).slice(0);
     renderAudioLangOptions();
     document.getElementById('audioLangModal').style.display = 'block';
     var body = document.getElementById('langModalBody');
@@ -4081,6 +4087,9 @@
   }
 
   function saveAudioLangModalAndClose() {
+    if (modalPendingChLangs.join('|') !== (stbSettings.channelLangs || []).join('|')) {
+      applyChannelLangs(modalPendingChLangs.slice(0), true);
+    }
     persistState();
     applyVisualSettings();
     closeAudioLangModal();
@@ -4171,17 +4180,20 @@
       sleepHtml += langRowHtml(langItemsCache.length - 1, sleepOpts[sl][1], activeSleepMinutes === sleepOpts[sl][0]);
     }
 
-    var sel = stbSettings.channelLangs || [];
+    var sel = modalPendingChLangs || [];
     langItemsCache.push({ type: 'chLangAll' });
-    langHtml += langRowHtml(langItemsCache.length - 1, 'All Visible Languages (' + channels.length + ')', sel.length === 0);
+    langHtml += langRowHtml(langItemsCache.length - 1, (sel.length === 0 ? '[✓] ' : '[ ] ') + 'All Visible Languages (' + channels.length + ')', sel.length === 0);
     var names = getAllLanguageNames().concat(['Other']);
     for (var n = 0; n < names.length; n++) {
       if (isLangHidden(names[n])) continue;
       var cnt = langCountFor(names[n]);
       if (cnt === 0) continue;
+      var isTick = langSelected(sel, names[n]);
       langItemsCache.push({ type: 'chLang', name: names[n] });
-      langHtml += langRowHtml(langItemsCache.length - 1, (names[n] === 'Other' ? 'Other / Unknown' : names[n]) + ' (' + cnt + ')', langSelected(sel, names[n]));
+      langHtml += langRowHtml(langItemsCache.length - 1, (isTick ? '[✓] ' : '[ ] ') + (names[n] === 'Other' ? 'Other / Unknown' : names[n]) + ' (' + cnt + ')', isTick);
     }
+    langItemsCache.push({ type: 'chLangSave' });
+    langHtml += '<div class="lang-opt-row" style="background:#1E8449; border-color:#2ECC71; text-align:center; color:#fff; margin-top:6px;" onclick="selectLanguageOption(' + (langItemsCache.length - 1) + ')">&#10004; Save Selected Languages (' + (sel.length ? sel.length : 'All') + ')</div>';
 
     document.getElementById('audioTracksContainer').innerHTML = audioHtml;
     document.getElementById('subtitleTracksContainer').innerHTML = subHtml;
@@ -4243,16 +4255,22 @@
       return;
     }
     if (opt.type === 'chLangAll') {
-      applyChannelLangs([], false);
+      modalPendingChLangs = [];
       refreshLangModal(idx);
       return;
     }
     if (opt.type === 'chLang') {
-      var cur = (stbSettings.channelLangs || []).slice(0), out = [], found = false;
+      var cur = modalPendingChLangs.slice(0), out = [], found = false;
       for (var k = 0; k < cur.length; k++) { if (cur[k] === opt.name) found = true; else out.push(cur[k]); }
       if (!found) out.push(opt.name);
-      applyChannelLangs(out, false);
+      modalPendingChLangs = out;
       refreshLangModal(idx);
+      return;
+    }
+    if (opt.type === 'chLangSave') {
+      saveModalChLangs();
+      closeAudioLangModal();
+      showInfoBanner();
       return;
     }
 
