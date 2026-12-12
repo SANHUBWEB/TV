@@ -818,7 +818,7 @@
 
   /* idle screen = plain black */
   html, body { background:#000 !important; }
-  #tvVideo::-webkit-media-controls, #tvVideo::-webkit-media-controls-panel, #tvVideo::-webkit-media-controls-start-playback-button { display:none !important; -webkit-appearance:none; }
+  #tvVideo::-webkit-media-controls, #tvVideo::-webkit-media-controls-panel, #tvVideo::-webkit-media-controls-start-playback-button, #tvVideo::-webkit-media-controls-overlay-play-button { display:none !important; opacity:0 !important; -webkit-appearance:none; pointer-events:none; }
 
   /* Channel editor + importer */
   .ed-row { border:1px solid #2e2e2e; border-radius:5px; padding:6px 8px; margin-bottom:6px; background:#1a1a1a; overflow:hidden; }
@@ -1117,7 +1117,7 @@
   .win-body { padding-bottom:56px; }
 
   /* ---- Hardware-accelerated smooth rendering & fast scrolling ---- */
-  #infoBanner, #bottomNavBar, .stb-overlay, #audioLangModal, #pinModal, #exitConfirmOverlay {
+  #infoBanner, #bottomNavBar, #audioLangModal, #pinModal, #exitConfirmOverlay {
     -webkit-transform: translateZ(0);
     transform: translateZ(0);
     -webkit-backface-visibility: hidden;
@@ -1274,6 +1274,245 @@
     border-color: #FFFFFF !important;
     outline: 0 !important;
   }
+
+  /* ===== ATTRACTIVE 3x2 MAIN MENU ===== */
+  #menuOverlay {
+    background: radial-gradient(circle at 50% 0%, #3d1d09 0%, #111318 58%, #090a0d 100%) !important;
+  }
+  #menuOverlay .win-body {
+    max-width: 1020px;
+    margin: 18px auto 0 auto;
+    padding: 16px 24px 70px 24px;
+  }
+  #menuOverlay .menu-tile {
+    width: 31.33% !important;
+    margin: 1% !important;
+    padding: 26px 14px 22px 14px !important;
+    background: linear-gradient(160deg, #1e232e 0%, #14171f 100%) !important;
+    border: 1px solid #2e3545 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.45) !important;
+  }
+  #menuOverlay .menu-tile .tile-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px auto;
+    border-radius: 16px;
+    background: rgba(236, 122, 43, 0.14);
+    border: 1px solid rgba(236, 122, 43, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #menuOverlay .menu-tile .tile-icon svg {
+    width: 34px;
+    height: 34px;
+    stroke: #FFA24D;
+  }
+  #menuOverlay .menu-tile .tile-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  #menuOverlay .menu-tile .tile-desc {
+    font-size: 12px;
+    color: #9AA3B2;
+    margin-top: 5px;
+  }
+  #menuOverlay .menu-tile:hover, #menuOverlay .menu-tile.dpad-focus {
+    background: linear-gradient(160deg, #EC7A2B 0%, #C85A12 100%) !important;
+    border-color: #FFFFFF !important;
+    box-shadow: 0 0 0 3px rgba(255,162,77,0.45), 0 12px 28px rgba(236,122,43,0.4) !important;
+  }
+  #menuOverlay .menu-tile:hover .tile-icon, #menuOverlay .menu-tile.dpad-focus .tile-icon {
+    background: rgba(255,255,255,0.2);
+    border-color: #FFFFFF;
+  }
+  #menuOverlay .menu-tile:hover .tile-icon svg, #menuOverlay .menu-tile.dpad-focus .tile-icon svg {
+    stroke: #FFFFFF;
+  }
+  #menuOverlay .menu-tile:hover .tile-desc, #menuOverlay .menu-tile.dpad-focus .tile-desc {
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* ===== APPLE iOS / iPadOS LIGHT WHITE SETTINGS UI ===== */
+  #settingsOverlay {
+    background: #F2F2F7 !important;
+    color: #1C1C1E !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #settingsOverlay .hint-bar {
+    display: none !important;
+  }
+  #settingsOverlay .win-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(249, 249, 249, 0.96) !important;
+    color: #000000 !important;
+    border-bottom: 1px solid #D1D1D6 !important;
+    padding: 10px 14px !important;
+    text-transform: none !important;
+  }
+  #settingsOverlay .win-title {
+    color: #000000 !important;
+    font-weight: 700 !important;
+    font-size: 17px !important;
+  }
+  #settingsOverlay .win-sep {
+    background: #D1D1D6 !important;
+  }
+  #settingsOverlay .win-header-right {
+    margin-top: 4px !important;
+  }
+  #settingsOverlay .close-btn {
+    background: #E5E5EA !important;
+    color: #007AFF !important;
+    border: none !important;
+    border-radius: 16px !important;
+    padding: 5px 11px !important;
+    font-weight: 600 !important;
+  }
+  #settingsOverlay .close-btn[style*="1E8449"] {
+    background: #34C759 !important;
+    color: #FFFFFF !important;
+  }
+  #settingsOverlay .close-btn[style*="B02A37"] {
+    background: #FF3B30 !important;
+    color: #FFFFFF !important;
+  }
+  #settingsOverlay .win-body {
+    max-width: 820px;
+    min-width: 320px;
+    margin: 0 auto;
+    padding: 14px 14px 40px 14px !important;
+  }
+  #settingsOverlay .admin-jump-bar {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E5EA !important;
+    border-radius: 14px !important;
+    padding: 8px !important;
+    margin-bottom: 14px !important;
+  }
+  #settingsOverlay .admin-jump-btn {
+    background: #F2F2F7 !important;
+    border: 1px solid #D1D1D6 !important;
+    border-radius: 18px !important;
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #1C1C1E !important;
+  }
+  #settingsOverlay .set-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E5E5EA !important;
+    border-radius: 14px !important;
+    padding: 2px 14px !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+    color: #1C1C1E !important;
+  }
+  #settingsOverlay .set-card-title {
+    color: #1C1C1E !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    padding: 12px 4px !important;
+    border-bottom: none !important;
+  }
+  #settingsOverlay .set-card-arrow {
+    color: #8E8E93 !important;
+  }
+  #settingsOverlay .set-card.open .set-card-title {
+    color: #007AFF !important;
+    border-bottom: 1px solid #E5E5EA !important;
+    margin-bottom: 10px !important;
+  }
+  #settingsOverlay .set-card.open .set-card-arrow {
+    color: #007AFF !important;
+  }
+  #settingsOverlay .set-label {
+    color: #3A3A3C !important;
+    font-weight: 600;
+  }
+  #settingsOverlay .set-select, #settingsOverlay .set-input {
+    background: #F2F2F7 !important;
+    border: 1px solid #D1D1D6 !important;
+    border-radius: 10px !important;
+    padding: 9px 11px !important;
+    color: #000000 !important;
+  }
+  #settingsOverlay .action-btn {
+    background: #007AFF !important;
+    color: #FFFFFF !important;
+    border-radius: 18px !important;
+    padding: 8px 15px !important;
+  }
+  #settingsOverlay .action-btn-sec {
+    background: #E5E5EA !important;
+    color: #1C1C1E !important;
+    border: none !important;
+    border-radius: 18px !important;
+    padding: 8px 14px !important;
+  }
+  #settingsOverlay .action-btn-danger {
+    background: #FF3B30 !important;
+    color: #FFFFFF !important;
+    border-radius: 18px !important;
+    padding: 8px 14px !important;
+  }
+  #settingsOverlay .unk-row, #settingsOverlay .ed-row, #settingsOverlay .mgmt-row {
+    background: #F9F9FB !important;
+    border: 1px solid #E5E5EA !important;
+    border-radius: 12px !important;
+    color: #1C1C1E !important;
+  }
+  #settingsOverlay .unk-title, #settingsOverlay .ed-name {
+    color: #1C1C1E !important;
+  }
+  #settingsOverlay .ed-num-inp, #settingsOverlay .inline-inp, #settingsOverlay .ed-url-inp {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #C7C7CC !important;
+  }
+  #settingsOverlay .ed-ord-btn, #settingsOverlay .mini-act-btn {
+    background: #E5E5EA !important;
+    color: #1C1C1E !important;
+    border: 1px solid #D1D1D6 !important;
+  }
+  #settingsOverlay .lang-chip {
+    background: #F2F2F7 !important;
+    color: #1C1C1E !important;
+    border: 1px solid #D1D1D6 !important;
+  }
+  #settingsOverlay .lang-chip.on {
+    background: #007AFF !important;
+    color: #FFFFFF !important;
+    border-color: #007AFF !important;
+  }
+  #settingsOverlay .pill-tag {
+    background: #F2F2F7 !important;
+    color: #1C1C1E !important;
+    border: 1px solid #D1D1D6 !important;
+  }
+  #settingsOverlay .ed-status {
+    color: #007AFF !important;
+  }
+  #settingsOverlay .dpad-focus {
+    outline: 3px solid #007AFF !important;
+    background-color: #007AFF !important;
+    color: #FFFFFF !important;
+    border-color: #007AFF !important;
+  }
+  #settingsOverlay div[style*="color:#d2d2d2"], #settingsOverlay div[style*="color:#A9B1C0"], #settingsOverlay div[style*="color:#a9a9a9"], #settingsOverlay p[style*="color:#A9A9A9"] {
+    color: #6E6E73 !important;
+  }
+
+  .epg-prog-wrap { display: table; width: 100%; }
+  .epg-prog-thumb { display: table-cell; width: 56px; vertical-align: middle; padding-right: 8px; }
+  .epg-prog-thumb img { width: 52px; height: 34px; object-fit: cover; border-radius: 4px; background: #1B1F28; border: 1px solid #383E4A; display: block; }
+  .epg-prog-txt { display: table-cell; vertical-align: middle; }
 </style>
 </head>
 <body>
@@ -1362,7 +1601,7 @@
     <div id="topCornerBadge">dishTV HD | <span id="clockCorner">--:--</span> | <span id="epgLiveBadge" style="color:#2ECC71;">EPG SYNC</span></div>
 
     <div id="videoContainer" onclick="onViewportTap()">
-      <video id="tvVideo" class="aspect-fit" preload="auto" playsinline webkit-playsinline autoplay></video>
+      <video id="tvVideo" class="aspect-fit" preload="auto" playsinline webkit-playsinline autoplay poster="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs="></video>
     </div>
 
     <!-- Stream Status / Error OSD -->
@@ -1380,32 +1619,37 @@
     <!-- 3. CLASSIC DISHTV BOTTOM INFO BANNER (OSD) -->
     <div id="infoBanner">
       <div class="osd-table">
-        <div class="osd-col-ch">
-          <div class="osd-logo-box" id="osdLogoBox" style="position:relative; width:74px; height:44px; margin:0 auto 6px auto; border-radius:5px; overflow:hidden;">TV</div>
-          <span class="osd-ch-num" id="osdChNum">101</span>
-          <span class="osd-ch-name" id="osdChName">DD National HD</span>
-        </div>
-        <div class="osd-col-prog">
-          <div class="prog-row prog-live"><span class="prog-tag">LIVE :</span><span id="osdNowTitle">Live Broadcast</span></div>
-          <div class="prog-time" id="osdNowTime"></div>
+        <div class="osd-col-prog" style="padding:12px 18px;">
+          <div style="margin-bottom:6px; overflow:hidden;">
+            <span class="osd-ch-name" id="osdChName" style="display:inline-block; font-size:18px; color:#FFA24D; margin:0 10px 0 0; vertical-align:middle;">DD National HD</span>
+            <span class="osd-badges" style="display:inline-block; vertical-align:middle;">
+              <span class="badge-pill badge-hd" id="osdResBadge">HD</span>
+              <span class="badge-pill" id="osdFavBadge" style="display:none; color:#FF3B5C;">&#9829; FAV</span>
+              <span class="badge-pill" id="osdZapBadge" style="display:none;"></span>
+              <span class="badge-pill" id="osdLockBadge" style="display:none; color:#FFA24D;">LOCK</span>
+            </span>
+          </div>
+          <div class="prog-row prog-live"><span class="prog-tag">LIVE :</span><span id="osdNowTitle">Live Broadcast</span> <span class="prog-time" id="osdNowTime" style="display:inline; margin-left:8px;"></span></div>
           <div class="prog-progress-bg"><div class="prog-progress-fill" id="osdProgBar"></div></div>
           <div class="prog-row prog-next"><span class="prog-tag">NEXT:</span><span id="osdNextTitle">Upcoming Program</span> <span class="prog-time2" id="osdNextTime"></span></div>
-        </div>
-        <div class="osd-col-right">
-          <div class="osd-logo-row"><span class="dish-logo sm">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span></div>
-          <div class="osd-badges">
-            <span class="badge-pill badge-hd" id="osdResBadge">HD</span>
-            <span class="badge-pill" id="osdFavBadge" style="display:none; color:#FF3B5C;">&#9829; FAV</span>
-            <span class="badge-pill" id="osdZapBadge" style="display:none;"></span>
-            <span class="badge-pill" id="osdLockBadge" style="display:none; color:#FFA24D;">LOCK</span>
+          <div style="margin-top:6px; font-size:12px; color:#d8d8d8;">
+            <span class="color-dot" style="background:#FFA24D;"></span>Category: <b id="osdCatText" style="color:#fff; margin-right:10px;">Entertainment</b>
+            <span class="color-dot" style="background:#2ECC71;"></span>Language: <b id="osdLangText" style="color:#fff; margin-right:10px;">Hindi</b>
+            <span class="color-dot" style="background:#FFD200;"></span><b id="osdAudioLang" style="color:#fff;">Hindi / Stereo</b>
           </div>
-          <div class="osd-audio-row"><span class="color-dot" style="background:#FFA24D;"></span>Category: <b id="osdCatText">Entertainment</b></div>
-          <div class="osd-audio-row"><span class="color-dot" style="background:#2ECC71;"></span>Language: <b id="osdLangText">Hindi</b></div>
-          <div class="osd-audio-row"><span class="color-dot" style="background:#FFD200;"></span><b id="osdAudioLang">Hindi / Stereo</b></div>
-          <div class="osd-clock" id="osdClockText">07:20 PM</div>
+        </div>
+        <div class="osd-col-right" style="width:240px; border-left:2px solid #3b2615; padding:12px 16px; text-align:right; vertical-align:middle;">
+          <div style="margin-bottom:8px;">
+            <span class="osd-clock" id="osdClockText" style="display:inline-block; margin:0 10px 0 0; font-size:14px; color:#ccc; vertical-align:middle;">07:20 PM</span>
+            <span class="dish-logo sm" style="vertical-align:middle;">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span>
+          </div>
+          <div style="white-space:nowrap;">
+            <div class="osd-logo-box" id="osdLogoBox" style="display:inline-block; position:relative; width:82px; height:48px; border-radius:6px; overflow:hidden; vertical-align:middle; margin-right:12px; background:#1B1F28; border:1px solid #383E4A;">TV</div>
+            <span class="osd-ch-num" id="osdChNum" style="display:inline-block; vertical-align:middle; font-size:40px; line-height:1; color:#EC7A2B; font-weight:bold;">101</span>
+          </div>
         </div>
       </div>
-      <div class="osd-keys">P+/P- Channel &nbsp;|&nbsp; 0 / R Recall Last &nbsp;|&nbsp; LEFT Mini List &nbsp;|&nbsp; OK Full List &nbsp;|&nbsp; RIGHT Categories (Left/Right) &nbsp;|&nbsp; MENU Menu</div>
+      <div class="osd-keys">P+/P- Channel &nbsp;|&nbsp; 0 / R Recall Last &nbsp;|&nbsp; LEFT Mini List &nbsp;|&nbsp; OK Full List &nbsp;|&nbsp; RIGHT Quick Settings &nbsp;|&nbsp; MENU Menu</div>
     </div>
 
     <!-- 3C. CUSTOMIZABLE BOTTOM NAVIGATION BAR -->
@@ -1566,7 +1810,7 @@
   <!-- 5D. FULL DISHTV / TV3 ADMIN DASHBOARD & SETTINGS OVERLAY -->
   <div id="settingsOverlay" class="stb-overlay">
     <div class="win-header">
-      <span class="dish-logo">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span><span class="win-sep"></span><span class="win-title">TV3 Admin Dashboard &amp; System Settings</span>
+      <span class="dish-logo">dish<i>tv</i><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M2 29 C 28 4, 70 -4, 98 12" fill="none" stroke="#EC7A2B" stroke-width="5" stroke-linecap="round"/></svg></span><span class="win-sep"></span><span class="win-title">Settings</span>
       <div class="win-header-right">
         <span id="hdrSyncStatus" class="sync-badge sync-disconnected">DISCONNECTED</span>
         <button class="close-btn tnav" onclick="topNavMenu()">&#9776; MENU</button>
@@ -1591,7 +1835,7 @@
 
       <!-- DEDICATED FOLDER: UNKNOWN CATEGORY & LANGUAGE CHANNELS -->
       <div class="set-card open" id="secUnknownChannels">
-        <div class="set-card-title">&#128193; Unknown Category &amp; Language (<span id="unkCountBadge">0</span>)<span class="set-card-arrow">&#9650;</span></div>
+        <div class="set-card-title">Unknown (<span id="unkCountBadge">0</span>)<span class="set-card-arrow">&#9650;</span></div>
         <div class="set-card-body">
           <div style="font-size:12px; color:#A9B1C0; margin-bottom:8px;">
             Jin channels ki Category ya Language Unknown/Other hai wo yahan aate hain. Har channel ki Category &amp; Language select karein ya Delete karein.
@@ -1601,13 +1845,17 @@
             <button class="action-btn-sec" onclick="saveAllUnknownEdits()">&#10004; Save All Unknown</button>
             <button class="action-btn-danger" onclick="deleteAllUnknownChannels()">&#128465; Delete All Unknown</button>
           </div>
-          <div id="unknownChannelsList" style="max-height:320px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
+          <div id="unknownChannelsList" style="max-height:360px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
+          <div style="margin-top:8px; text-align:center;">
+            <button class="action-btn-sec" id="unkNextBtn" onclick="unkShowMore()" style="display:none;">Next List (+50)</button>
+            <button class="action-btn" id="unkAllBtn" onclick="unkShowAllNow()" style="display:none;">Show All Unknown</button>
+          </div>
         </div>
       </div>
 
       <!-- SECTION 1: LANGUAGE MANAGEMENT -->
       <div class="set-card" id="secLangMgmt">
-        <div class="set-card-title">1. Language Management (Filter, Show/Hide &amp; Custom Languages)<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Languages<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">
           Select active languages for Channel List, EPG &amp; Zapping. Auto-detection runs automatically on channel metadata/names, and you can override individual channels below.
@@ -1635,7 +1883,7 @@
 
       <!-- SECTION 2: MANUAL CHANNEL NUMBERS, REORDERING & LANGUAGE OVERRIDE -->
       <div class="set-card" id="secChannelEditor">
-        <div class="set-card-title">2. Channel Numbers, Manual Reorder, Category &amp; Language Assignment<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Channels &amp; Order<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">
           Edit channel numbers directly, reorder with <b>&#9650; / &#9660;</b>, or update Category &amp; Language. Existing channel numbers stay preserved unless changed; duplicate numbers are blocked automatically.
@@ -1674,7 +1922,7 @@
 
       <!-- SECTION 3: CATEGORY MERGE & MERGED FOLDERS -->
       <div class="set-card" id="secCatMerge">
-        <div class="set-card-title">3. Category Merge &amp; Custom Merged Folders<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Categories &amp; Folders<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div class="set-row">
           <label class="set-label">Auto Category Merge (Normalize Duplicate / Similar Categories like Film/Cinema &rarr; Movies):</label>
@@ -1705,7 +1953,7 @@
 
       <!-- SECTION 4: WORKING CHANNELS ONLY & STRICT MODE -->
       <div class="set-card" id="secStreamFilter">
-        <div class="set-card-title">4. Working Channels Only &amp; Strict Verification Mode<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Stream Filter<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">
           <b>Working Channels Only</b> hides unreachable/failed streams. <b>Strict Mode</b> hides all unverified channels until they pass a live stream verification check.
@@ -1740,7 +1988,7 @@
 
       <!-- SECTION 6: BOTTOM NAVIGATION MANAGER -->
       <div class="set-card" id="secBottomNav">
-        <div class="set-card-title">6. Bottom Navigation Manager<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Bottom Bar<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">
           Customize the TV bottom navigation tabs: edit tab labels, pick icons, Show/Hide or Enable/Disable tabs, reorder with <b>&#9650;/&#9660;</b> or drag-and-drop, and add custom tabs mapped to supported TV actions.
@@ -1780,7 +2028,7 @@
 
       <!-- SECTION 7: IMPORT CHANNEL LIST -->
       <div class="set-card" id="secPlaylistEpg">
-        <div class="set-card-title">7. Import Channel List (M3U / File / URL / Text)<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Import M3U<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">M3U / M3U8 file, link ya paste kiya hua list import karo. Plain format bhi chalega: har line mein <b>Channel Name,http://stream-url</b>.</div>
         <div class="set-row">
@@ -1811,7 +2059,7 @@
 
       <!-- Display & Fullscreen Settings -->
       <div class="set-card" id="secDisplayAudio">
-        <div class="set-card-title">9. Audio Default, Display &amp; Fullscreen Settings<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Display &amp; Audio<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div class="set-row">
           <label class="set-label">Extended Codec Player (.ts + HEVC / Audio-Only Fix):</label>
@@ -1870,7 +2118,7 @@
 
       <!-- Parental Control (Child Lock) -->
       <div class="set-card" id="secParental">
-        <div class="set-card-title">10. Parental Control (Child Lock)<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Parental Lock<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div class="set-row">
           <label class="set-label">Parental Lock Status:</label>
@@ -1889,7 +2137,7 @@
 
       <!-- Playlist & Live EPG Setup -->
       <div class="set-card" id="secM3uEpgSetup">
-        <div class="set-card-title">11. Playlist M3U &amp; Live EPG XMLTV Feed Setup<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">IPTV &amp; EPG URL<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <div class="set-row">
           <label class="set-label">IPTV M3U Playlist URL (Edit &amp; Save):</label>
@@ -1905,7 +2153,8 @@
           <label class="set-label">Live EPG XMLTV Feed URL:</label>
           <input type="text" id="setEpgUrl" class="set-input" placeholder="https://...xml">
           <div style="margin-top:4px;">
-            <button class="action-btn-sec" onclick="setPresetEpg('https://iptv-org.github.io/epg/guides/in.xml')">India XMLTV</button>
+            <button class="action-btn-sec" onclick="setPresetEpg('https://iptv-org.github.io/epg/guides/in/dishtv.in.epg.xml.gz')">DishTV India EPG</button>
+            <button class="action-btn-sec" onclick="setPresetEpg('https://mitthu786.github.io/tvepg/epg.xml.gz')">India Backup EPG</button>
             <button class="action-btn-sec" onclick="refreshLiveEpgNow()">Sync EPG Now</button>
           </div>
         </div>
@@ -1922,7 +2171,7 @@
 
       <!-- SECTION 12: ADD SINGLE CHANNEL DIRECTLY -->
       <div class="set-card" id="secAddSingleCh">
-        <div class="set-card-title">12. Add Single Channel Directly<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Add Channel<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
           <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">Bina poori M3U list import kiye seedhe ek naya channel add karein.</div>
           <div class="set-row">
@@ -1952,7 +2201,7 @@
 
       <!-- SECTION 13: XTREAM CODES API LOGIN -->
       <div class="set-card" id="secXtreamLogin">
-        <div class="set-card-title">13. Xtream Codes API Login (Portal + User + Pass)<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Xtream Login<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
           <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">Apne IPTV provider ka Xtream Codes Server URL, Username aur Password daal kar saare Live TV channels &amp; categories load karein.</div>
           <div class="set-row">
@@ -1974,7 +2223,7 @@
 
       <!-- SECTION 14: SLEEP TIMER, STREAM QUALITY & RECALL -->
       <div class="set-card" id="secSleepQuality">
-        <div class="set-card-title">14. Sleep Timer, Stream Quality &amp; Playback Memory<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Sleep &amp; Playback<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
           <div class="set-row">
             <label class="set-label">Sleep Timer (Auto-Stop TV Playback):</label>
@@ -2009,12 +2258,13 @@
 
       <!-- SECTION 15: BACKUP & RESTORE (EXPORT / IMPORT JSON & M3U) -->
       <div class="set-card" id="secBackupRestore">
-        <div class="set-card-title">15. Backup &amp; Restore (Export / Import Full Setup)<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Backup &amp; Restore<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
           <div style="font-size:12px; color:#d2d2d2; margin-bottom:8px;">Apne saare unlimited channels, custom categories, channel numbers, favorites aur settings ka backup file download karein ya restore karein.</div>
           <div class="set-row">
             <button class="action-btn" onclick="exportFullBackupJson()">&#11015; Download Full Backup (.json)</button>
             <button class="action-btn-sec" onclick="exportChannelsM3u()">&#11015; Export Playlist (.m3u)</button>
+            <button class="action-btn-sec" onclick="clearChannelCacheAndRescan()">&#9889; Clear Cache &amp; Re-Scan</button>
           </div>
           <div class="set-row" style="margin-top:8px;">
             <label class="set-label">Restore from Backup File (.json):</label>
@@ -2034,7 +2284,7 @@
 
       <!-- Factory Reset -->
       <div class="set-card" id="secSystemReset">
-        <div class="set-card-title">16. System Reset<span class="set-card-arrow">&#9660;</span></div>
+        <div class="set-card-title">Reset<span class="set-card-arrow">&#9660;</span></div>
         <div class="set-card-body">
         <p style="font-size:12px; color:#A9A9A9; margin-bottom:8px;">Restore default DishTV settings, PIN (0000), navigation bar, and built-in channel list.</p>
         <button class="action-btn-danger" onclick="confirmFactoryReset()">Factory Reset STB</button>
@@ -2170,7 +2420,7 @@
     parentalPin: '0000',
     prefLang: 'mr',
     m3uUrl: 'https://sanhubweb.github.io/LIVE/playlists/my-channels.m3u',
-    epgUrl: 'https://raw.githubusercontent.com/mitthu786/tvepg/main/epg.xml.gz',
+    epgUrl: 'https://iptv-org.github.io/epg/guides/in/dishtv.in.epg.xml.gz',
     filterWorking: false,
     hideDeadChannels: true,
     strictMode: false,
@@ -2254,7 +2504,7 @@
       moviPlayerEl = null;
     }
     var vid = document.getElementById('tvVideo');
-    if (vid) vid.style.display = '';
+    if (vid) { vid.style.display = ''; vid.setAttribute('poster', 'data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs='); }
   }
 
   function isMpegTsUrl(u) {
@@ -2410,11 +2660,19 @@
   function createCorsSafeHlsPlayer(useProxyMode) {
     if (typeof Hls === 'undefined' || !Hls.isSupported()) return null;
     var cfg = {
-      maxBufferLength: 3,
-      maxMaxBufferLength: 8,
-      manifestLoadingTimeOut: 4000,
-      levelLoadingTimeOut: 4000,
-      fragLoadingTimeOut: 5000,
+      maxBufferLength: 10,
+      maxMaxBufferLength: 24,
+      maxBufferHole: 0.5,
+      backBufferLength: 10,
+      liveSyncDurationCount: 3,
+      liveMaxLatencyDurationCount: 8,
+      fragLoadingMaxRetry: 4,
+      manifestLoadingMaxRetry: 3,
+      levelLoadingMaxRetry: 3,
+      abrEwmaDefaultEstimate: 1200000,
+      manifestLoadingTimeOut: 8000,
+      levelLoadingTimeOut: 8000,
+      fragLoadingTimeOut: 10000,
       startLevel: -1,
       enableWorker: true,
       xhrSetup: function(xhr, url) {
@@ -3449,8 +3707,10 @@
       fetchLiveEpgXml(stbSettings.epgUrl, true);
       if (!autoDiscoveryStarted) {
         autoDiscoveryStarted = true;
-        autoDiscoverFreeIptvSources(true);
-        setInterval(function() { autoDiscoverFreeIptvSources(true); }, 600000);
+        if (!isChannelCacheFresh()) {
+          autoDiscoverFreeIptvSources(true);
+        }
+        setInterval(function() { autoDiscoverFreeIptvSources(true); }, 6 * 3600 * 1000);
       }
     }, epgDelay);
   };
@@ -3464,32 +3724,52 @@
       var bar = document.getElementById('bootBarFill'); if (bar) bar.style.width = pct + '%';
     }
   }
+  var CH_CACHE_TS_KEY = 'dishtv_stb_ch_cache_ts';
+  var CH_CACHE_TTL_MS = 6 * 3600 * 1000; // 6 hours fast cache
+
+  function isChannelCacheFresh() {
+    try {
+      var ts = parseInt(localStorage.getItem(CH_CACHE_TS_KEY) || '0', 10);
+      return ts > 0 && (new Date().getTime() - ts) < CH_CACHE_TTL_MS;
+    } catch (e) { return false; }
+  }
+
+  function markChannelCacheFresh() {
+    try { localStorage.setItem(CH_CACHE_TS_KEY, String(new Date().getTime())); } catch (e) {}
+  }
+
+  function clearChannelCacheAndRescan() {
+    try {
+      localStorage.removeItem(CH_CACHE_TS_KEY);
+      localStorage.removeItem('dishtv_stb_channels');
+    } catch (e) {}
+    showToast('Cache cleared! Re-scanning all IPTV...');
+    autoScanAllIptvNow();
+  }
+
   function bootComplete(count, builtIn) {
     if (bootDone) return;
     bootDone = true;
     if (bootTimer) { clearInterval(bootTimer); bootTimer = null; }
-    bootSetStatus(count + (builtIn ? ' built-in channels ready' : ' channels loaded'), 100);
+    bootSetStatus(count + (builtIn ? ' built-in channels ready' : ' channels loaded (Fast Cache)'), 100);
     var sub = document.getElementById('bootSub'); if (sub) sub.innerHTML = 'Starting live TV...';
-    setTimeout(finishBoot, 350);
+    setTimeout(finishBoot, 120);
   }
   function bootSequence() {
-    var started = new Date().getTime();
     var hasSaved = channels.length > 0;
-    bootSetStatus('Loading channels...', 8);
+    bootSetStatus('Loading cached channels...', 35);
     bootTimer = setInterval(function() {
-      if (bootPct < 90) bootSetStatus('Loading channels...', bootPct + 3);
-    }, 300);
-    setTimeout(function() { if (!bootDone) bootComplete(channels.length || 0, true); }, 6000);
+      if (bootPct < 92) bootSetStatus('Loading channels...', bootPct + 12);
+    }, 120);
+    setTimeout(function() { if (!bootDone) bootComplete(channels.length || 0, true); }, 4500);
 
-    function done(count, builtIn) {
-      var wait = 900 - (new Date().getTime() - started);
-      setTimeout(function() { bootComplete(count, builtIn); }, wait > 0 ? wait : 0);
-    }
     if (hasSaved) {
-      done(channels.length, false);
+      // Instant boot from fast cache memory
+      bootComplete(channels.length, false);
     } else {
       fetchM3uPlaylist(stbSettings.m3uUrl, true, function(n) {
-        done(n, n === 0);
+        markChannelCacheFresh();
+        bootComplete(n, n === 0);
       });
     }
   }
@@ -4100,15 +4380,19 @@
 
         ch.liveNow = curProg.title;
         ch.liveNowTime = curProg.startStr + (curProg.stopStr ? ' - ' + curProg.stopStr : '');
+        ch.liveNowIcon = curProg.icon || ch.logo || '';
         ch.liveNext = nextProg ? nextProg.title : (ch.next || ('Next on ' + ch.cat));
         ch.liveNextTime = nextProg ? nextProg.startStr : formatShortTime(fallbackNextDt);
+        ch.liveNextIcon = (nextProg && nextProg.icon) ? nextProg.icon : (ch.logo || '');
         ch.liveProgress = pct;
         ch.hasRealEpg = true;
       } else {
         ch.liveNow = ch.now || ('Live ' + (ch.cat || 'TV'));
         ch.liveNowTime = 'LIVE';
+        ch.liveNowIcon = ch.logo || '';
         ch.liveNext = ch.next || 'Upcoming Program';
         ch.liveNextTime = '';
+        ch.liveNextIcon = ch.logo || '';
         ch.liveProgress = 35 + ((ch.num * 7) % 50);
         ch.hasRealEpg = false;
       }
@@ -4116,6 +4400,8 @@
   }
 
   var EPG_FALLBACK_URLS = [
+    'https://iptv-org.github.io/epg/guides/in/dishtv.in.epg.xml.gz',
+    'https://iptv-org.github.io/epg/guides/in/dishtv.in.epg.xml',
     'https://mitthu786.github.io/tvepg/epg.xml.gz',
     'https://raw.githubusercontent.com/mitthu786/tvepg/main/epg.xml.gz',
     'https://raw.githubusercontent.com/mitthu786/tvepg/main/jiotv/epg.xml.gz',
@@ -4246,7 +4532,9 @@
     var nowMs = new Date().getTime(), minStop = nowMs - 3600000, maxStart = nowMs + 36 * 3600000;
     var map = {}, count = 0;
     var pr = /<programme\s+([^>]*)>([\s\S]*?)<\/programme>/g, pm;
+    var steps = 0;
     while ((pm = pr.exec(xml)) !== null) {
+      steps++;
       var chRef = epgAttr(pm[1], 'channel');
       if (!wanted[chRef]) continue;
       var st = parseXmltvDate(epgAttr(pm[1], 'start')), sp = parseXmltvDate(epgAttr(pm[1], 'stop'));
@@ -4256,7 +4544,8 @@
       var tm = /<title[^>]*>([\s\S]*?)<\/title>/.exec(pm[2]);
       var title = tm ? epgUnescape(tm[1]) : '';
       if (!title || /^(no data|no information|n\/a|na|-)$/i.test(title)) continue;
-      var item = { title: title, start: stMs, stop: spMs, startStr: formatShortTime(st), stopStr: sp ? formatShortTime(sp) : '' };
+      var icm = /<icon\s+[^>]*src\s*=\s*"([^"]+)"/.exec(pm[2]);
+      var item = { title: title, icon: icm ? epgUnescape(icm[1]) : '', start: stMs, stop: spMs, startStr: formatShortTime(st), stopStr: sp ? formatShortTime(sp) : '' };
       var urls = idToUrls[chRef];
       for (var u = 0; u < urls.length; u++) {
         var mk = 'u:' + urls[u];
@@ -4267,9 +4556,18 @@
       if (!map[kRef]) map[kRef] = [];
       map[kRef].push(item);
       count++;
+      if (steps > 80000) break;
     }
     for (var mkey in map) if (map.hasOwnProperty(mkey)) map[mkey].sort(function(a, b) { return a.start - b.start; });
     return { map: map, count: count, matched: matched };
+  }
+
+  function epgParseAndMatchAsync(xml, doneCb) {
+    setTimeout(function() {
+      var res = null;
+      try { res = epgParseAndMatch(xml); } catch (e) { res = null; }
+      doneCb(res);
+    }, 0);
   }
 
   function epgUseMap(map, count, matched, label, silent, badgeTxt) {
@@ -4332,15 +4630,15 @@
       epgFetchBinary(sources[idx], 45000, function(buf) {
         epgDecode(buf, function(xml) {
           if (!xml || xml.indexOf('<programme') === -1) { trySource(idx + 1); return; }
-          var r;
-          try { r = epgParseAndMatch(xml); } catch (eP) { r = null; }
-          xml = null;
-          if (!r || r.count === 0) { trySource(idx + 1); return; }
-          epgFetching = false;
-          epgUseMap(r.map, r.count, r.matched, 'Live GitHub XMLTV (' + r.matched + ' channels, ' + r.count + ' shows)', silent, 'LIVE EPG');
-          epgSaveCache(r.map, r.count, r.matched);
-          if (!silent) showToast('Live EPG synced: ' + r.matched + ' channels');
-          if (callback) callback(true);
+          epgParseAndMatchAsync(xml, function(r) {
+            xml = null;
+            if (!r || r.count === 0) { trySource(idx + 1); return; }
+            epgFetching = false;
+            epgUseMap(r.map, r.count, r.matched, 'DishTV XMLTV Live (' + r.matched + ' channels, ' + r.count + ' shows)', silent, 'LIVE EPG');
+            epgSaveCache(r.map, r.count, r.matched);
+            if (!silent) showToast('Live EPG synced: ' + r.matched + ' channels');
+            if (callback) callback(true);
+          });
         });
       }, function() { trySource(idx + 1); });
     }
@@ -4376,7 +4674,7 @@
           }
         }
       }
-      if (!stbSettings.epgUrl || stbSettings.epgUrl.indexOf('iptv-org.github.io/epg') !== -1) stbSettings.epgUrl = defaultSettings.epgUrl;
+      if (!stbSettings.epgUrl || stbSettings.epgUrl.indexOf('mitthu786/tvepg/main/epg.xml.gz') !== -1) stbSettings.epgUrl = defaultSettings.epgUrl;
       try { localStorage.removeItem('dishtv_stb_epg_xml'); } catch (eOld) {}
       if (!stbSettings.perfV) { stbSettings.autoCheck = false; stbSettings.perfV = 1; }
     } catch (e) {}
@@ -4405,6 +4703,7 @@
   var IDB_STORE = 'kv';
   function saveChannelsToStorage(list) {
     var data = list || channels;
+    if (data && data.length > 0) markChannelCacheFresh();
     try {
       localStorage.setItem('dishtv_stb_channels', JSON.stringify(data));
     } catch (eQuota) {
@@ -5961,10 +6260,12 @@
       var nextTimeTag = ch.liveNextTime ? ('<span class="epg-time-tag">' + esc(ch.liveNextTime) + '</span>') : '';
       var focusCls = (i === 0) ? ' dpad-focus' : '';
 
+      var nowImg = ch.liveNowIcon ? '<div class="epg-prog-thumb"><img src="' + esc(ch.liveNowIcon) + '" onerror="this.parentNode.style.display=\'none\'"></div>' : '';
+      var nextImg = ch.liveNextIcon ? '<div class="epg-prog-thumb"><img src="' + esc(ch.liveNextIcon) + '" onerror="this.parentNode.style.display=\'none\'"></div>' : '';
       html += '<div class="epg-grid-row' + focusCls + '" id="epgRow_' + i + '" onclick="selectChannelFromList(' + chIdx + ')">';
-      html += '<div class="epg-cell-ch"><div class="epg-logo">' + logoTileHtml(ch, true) + '</div><span class="text-yellow">' + ch.num + '</span> ' + esc(ch.name) + '</div>';
-      html += '<div class="epg-cell-now">' + esc(nowProg) + nowTimeTag + '</div>';
-      html += '<div class="epg-cell-next">' + esc(nextProg) + nextTimeTag + '</div>';
+      html += '<div class="epg-cell-ch"><div class="epg-logo">' + logoTileHtml(ch, false) + '</div><span class="text-yellow">' + ch.num + '</span> ' + esc(ch.name) + '</div>';
+      html += '<div class="epg-cell-now"><div class="epg-prog-wrap">' + nowImg + '<div class="epg-prog-txt">' + esc(nowProg) + nowTimeTag + '</div></div></div>';
+      html += '<div class="epg-cell-next"><div class="epg-prog-wrap">' + nextImg + '<div class="epg-prog-txt">' + esc(nextProg) + nextTimeTag + '</div></div></div>';
       html += '</div>';
     }
     container.innerHTML = html;
@@ -7719,7 +8020,7 @@
       } else if (isChDown || isDown) {
         prevChannel();
       } else if (isRight) {
-        openCategoryStripOnly();
+        openAudioLangModal();
       } else if (isLeft) {
         miniOpen();
       } else if (isOk && dialBuffer.length > 0) {
@@ -8016,6 +8317,9 @@
 
   // ===== UNKNOWN CATEGORY & LANGUAGE FOLDER IN SETTINGS =====
   var unkPendingEdits = {};
+  var unkLimit = 50;
+  function unkShowMore() { unkLimit += 50; renderUnknownChannelsFolder(); }
+  function unkShowAllNow() { unkLimit = 999999; renderUnknownChannelsFolder(); }
   function isChannelUnknown(ch) {
     if (!ch) return false;
     var c = String(ch.cat || '').trim();
@@ -8039,7 +8343,7 @@
       return;
     }
     var html = '';
-    var shown = Math.min(unkIndices.length, 80);
+    var shown = Math.min(unkIndices.length, unkLimit);
     for (var r = 0; r < shown; r++) {
       var idx = unkIndices[r];
       var ch = channels[idx];
@@ -8056,9 +8360,13 @@
       html += '</div></div>';
     }
     if (unkIndices.length > shown) {
-      html += '<div style="font-size:11px; color:#A9A9A9; padding:6px;">Showing first ' + shown + ' of ' + unkIndices.length + ' unknown channels.</div>';
+      html += '<div style="font-size:11px; color:#6E6E73; padding:6px;">Showing ' + shown + ' of ' + unkIndices.length + ' unknown channels.</div>';
     }
     box.innerHTML = html;
+    var nBtn = document.getElementById('unkNextBtn');
+    var aBtn = document.getElementById('unkAllBtn');
+    if (nBtn) nBtn.style.display = (unkIndices.length > shown) ? 'inline-block' : 'none';
+    if (aBtn) aBtn.style.display = (unkIndices.length > shown) ? 'inline-block' : 'none';
   }
 
   function unkSet(idx, field, val) {
